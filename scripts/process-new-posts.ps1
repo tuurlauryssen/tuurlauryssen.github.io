@@ -902,7 +902,7 @@ function Write-PostFile {
   <div class="cursor-dot" id="cursorDot"></div>
   <div class="cursor-ring" id="cursorRing"></div>
 
-  <div class="article-topbar">
+  <header class="article-topbar">
     <div class="article-topbar-inner">
       <a href="$homeLink" class="article-brand" data-brand-lockup>INSPIRE</a>
       <div class="article-topbar-actions">
@@ -910,7 +910,7 @@ function Write-PostFile {
         <a class="article-action-link" href="$archiveLink">$($copy.Archive)</a>
       </div>
     </div>
-  </div>
+  </header>
 
   <main id="main" class="article-shell beehiiv-article-shell">
     <header class="article-header">
