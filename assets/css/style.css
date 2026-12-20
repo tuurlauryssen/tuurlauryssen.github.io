@@ -271,6 +271,14 @@ nav {
   gap: 4px;
 }
 
+/* On the narrowest phones the one-word NL tabs can't shrink and pushed
+   "Columns" 2px past a 320px screen; let the row wrap there instead. */
+@media (max-width: 359px) {
+  .filter-tabs {
+    flex-wrap: wrap;
+  }
+}
+
 .ftab {
   padding: 7px 18px;
   border: 1px solid var(--line);
@@ -2123,6 +2131,15 @@ footer {
   .footer-links {
     flex-wrap: wrap;
     justify-content: center;
+  }
+}
+
+/* Phone footer: the 28px gap pushed the fourth NL link ("Contact") onto
+   its own row with a 28px row gap on top of the 44px tap targets. Match
+   the tighter gap the home pages already use at this width. */
+@media (max-width: 480px) {
+  .footer-links {
+    gap: 10px 16px;
   }
 }
 
