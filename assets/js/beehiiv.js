@@ -814,10 +814,19 @@ function displayPostsWithPagination() {
 function setupFilters() {
   const filterButtons = document.querySelectorAll('.ftab');
 
+  // The active tab is only shown by colour, so expose it to screen readers too.
+  filterButtons.forEach((btn) => {
+    btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
+  });
+
   filterButtons.forEach((button) => {
     button.addEventListener('click', () => {
-      filterButtons.forEach((btn) => btn.classList.remove('active'));
+      filterButtons.forEach((btn) => {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-pressed', 'false');
+      });
       button.classList.add('active');
+      button.setAttribute('aria-pressed', 'true');
 
       currentFilter = button.dataset.filter;
       displayedCount = 9;
