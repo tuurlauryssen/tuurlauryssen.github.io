@@ -2066,6 +2066,14 @@ footer {
     padding: 34px 24px;
   }
 
+  /* Once the contact grid stacks, the desktop column divider becomes a stray
+     vertical line down the right edge; divide the stacked panels instead.
+     (The home pages handle this in their own inline styles.) */
+  .article-contact-section .ih-ct-left {
+    border-right: none;
+    border-bottom: 1px solid rgba(27, 44, 69, 0.12);
+  }
+
   .ih-ct-rows {
     gap: 12px;
   }
