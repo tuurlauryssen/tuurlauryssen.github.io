@@ -12,7 +12,7 @@ window.INSPIRE_PAGE_CONFIG = {
       submitting: 'Je inschrijving wordt opgeslagen...',
       failed: 'Inschrijven mislukt. Probeer het opnieuw.',
       success: 'Je staat op de lijst.',
-      submitLabel: 'Subscribe gratis'
+      submitLabel: 'Schrijf je in'
     },
     contact: {
       missingName: 'Voer je naam in.',
@@ -25,7 +25,7 @@ window.INSPIRE_PAGE_CONFIG = {
       submitting: 'Je bericht wordt verzonden...',
       failed: 'Bericht verzenden mislukt. Probeer het opnieuw.',
       success: 'Je bericht is verzonden.',
-      submitLabel: 'Bericht verzenden'
+      submitLabel: 'Verstuur'
     },
     meta: {
       locale: 'nl-BE',
@@ -46,14 +46,16 @@ window.INSPIRE_PAGE_CONFIG = {
     explained: 'Uitgelegd',
     thingsILearned: 'Columns',
     readEdition: 'Lees editie',
+    inEnglish: 'in het Engels',
+    viewAll: 'Bekijk alles',
     metricReadTime: 'Leestijd',
     metricLikes: 'Likes',
     metricReads: 'Reads',
-    noExplainedTitle: 'Nog geen uitleg gevonden.',
+    noExplainedTitle: 'Nog geen verhalen.',
     noExplainedDesc: 'Kom binnenkort terug voor de volgende.',
-    noEssaysTitle: 'Nog geen columns gevonden.',
+    noEssaysTitle: 'Nog geen columns.',
     noEssaysDesc: 'Kom binnenkort terug voor het volgende inzicht.',
-    noPostsTitle: 'Geen posts gevonden',
-    noPostsDesc: 'Kom binnenkort terug voor nieuwe edities.'
+    noPostsTitle: 'Nog niets te lezen.',
+    noPostsDesc: 'Lees intussen het archief in het Engels.'
   }
 };

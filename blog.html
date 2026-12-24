@@ -1,134 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!--
-  File role: Archive page that shows all editions.
-  Project relation: Shares style.css and main.js with the homepage and uses beehiiv.js
-  to render local processed posts from the project data files.
--->
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://jnhygvustbwwzfqrpklr.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
-<title>All Editions — INSPIRE</title>
-<link rel="canonical" href="https://tuurlauryssen.com/blog.html">
-<link rel="alternate" hreflang="en" href="https://tuurlauryssen.com/blog.html">
-<link rel="alternate" hreflang="nl" href="https://tuurlauryssen.com/nl/blog.html">
-<link rel="alternate" hreflang="x-default" href="https://tuurlauryssen.com/blog.html">
-
-<!-- Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,300;1,500;1,700&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
-
-<!-- Stylesheet -->
-<link rel="stylesheet" href="assets/css/style.css">
-
-<!-- SEO Meta Tags -->
-<meta name="description" content="Browse all editions of Inspire — clear explainers and ideas worth understanding.">
-<meta property="og:title" content="All Editions — INSPIRE">
-<meta property="og:description" content="Every explainer and insight, in one place.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://tuurlauryssen.com/blog.html">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://jnhygvustbwwzfqrpklr.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Stories — INSPIRE</title>
+  <meta name="description" content="All explainers and columns from INSPIRE, in one place.">
+  <link rel="canonical" href="https://tuurlauryssen.com/blog.html">
+  <link rel="alternate" hreflang="en" href="https://tuurlauryssen.com/blog.html">
+  <link rel="alternate" hreflang="nl" href="https://tuurlauryssen.com/nl/blog.html">
+  <link rel="alternate" hreflang="x-default" href="https://tuurlauryssen.com/blog.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Stories — INSPIRE">
+  <meta property="og:description" content="All explainers and columns from INSPIRE, in one place.">
+  <meta property="og:url" content="https://tuurlauryssen.com/blog.html">
+  <meta property="og:image" content="https://tuurlauryssen.com/assets/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="INSPIRE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-
-<!-- SCROLL PROGRESS -->
-<div class="progress-bar" id="progressBar"></div>
-
-<!-- CURSOR -->
-<div class="cursor-dot" id="cursorDot"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-
-<!-- ── NAV ── -->
-<nav>
-  <div class="nav-left">
-    <a href="index.html" class="nav-logo" data-brand-lockup>Inspire</a>
-    <div class="nav-divider"></div>
-    <div class="nav-tagline">Worth your attention</div>
-  </div>
-  <div class="nav-right">
-    <a class="nl-link" href="nl/blog.html">NL</a>
-    <button class="nav-cta" data-href="index.html#subscribe">Subscribe Free</button>
-  </div>
-</nav>
-
-<!-- ── BLOG HEADER ── -->
-<main>
-<section class="blog-header sr">
-  <div class="container">
-    <div class="eyebrow">Archive</div>
-    <h1 class="blog-title">All Editions</h1>
-    <p class="blog-subtitle">Every explainer and insight, in one place. Filter by type or browse chronologically.</p>
-    
-    <!-- Filter Tabs -->
-    <div class="filter-tabs">
-      <button class="ftab active" data-filter="all">All</button>
-      <button class="ftab" data-filter="explained">🔍 Explained</button>
-      <button class="ftab" data-filter="learned">📖 Columns</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <nav>
+    <a href="index.html">Inspire</a>
+    <div>
+      <a href="blog.html">Stories</a>
+      <a href="nl/blog.html" title="Bekijk de Nederlandse site">NL</a>
+      <a href="#subscribe">Subscribe</a>
     </div>
-  </div>
-</section>
+  </nav>
 
-<!-- ── ALL POSTS GRID ── -->
-<section class="all-posts-section" id="main">
-  <div class="container">
-    <div class="stories-grid" id="allPosts">
-      <div class="loading">Loading all editions...</div>
-    </div>
-    
-    <!-- Load More Button -->
-    <div class="load-more-wrap" style="display:none;">
-      <button class="load-more-btn" id="loadMoreBtn">Load More Editions</button>
-    </div>
-  </div>
-</section>
-
-<!-- ── PULL QUOTE ── -->
-<div class="pull-quote sr">
-  <div class="orb orb1"></div>
-  <div class="orb orb2"></div>
-  <div class="orb orb3"></div>
-  <p class="pq-text" data-quote-rotate>"Everyone is fighting for my attention. Almost nobody is asking me to think."</p>
-  <div class="pq-author">Tuur Lauryssen · Founder, Inspire</div>
-</div>
-
-<!-- ── SUBSCRIBE CTA ── -->
-<section class="subscribe-cta sr">
-  <div class="container">
-    <div class="cta-content">
-      <h2 class="cta-title">Never miss an edition</h2>
-      <p class="cta-desc">Join readers getting explainers and insights worth understanding, delivered in English and Dutch.</p>
-      <div class="subscribe-row-inline">
-        <form action="#" method="post" data-subscribe-form>
-          <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" maxlength="200" required>
-          <button type="submit">Subscribe Free</button>
-          <p class="cta-note" data-subscribe-feedback aria-live="polite"></p>
-        </form>
+  <main id="main">
+    <div class="page-head">
+      <h1>Stories</h1>
+      <div class="filter-tabs">
+        <button class="ftab active" data-filter="all">All</button>
+        <button class="ftab" data-filter="explained">Explained</button>
+        <button class="ftab" data-filter="learned">Columns</button>
       </div>
-      <p class="cta-note">Free · No spam · Unsubscribe anytime</p>
     </div>
+
+    <section class="wrap">
+      <div class="cards" id="allPosts"><p class="loading">Loading…</p></div>
+      <div class="load-more-wrap" style="display:none;">
+        <button class="button" id="loadMoreBtn">More stories</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="end">
+    <section class="join" id="subscribe">
+      <h2>Don’t miss the next one.</h2>
+      <form class="subscribe" action="#" method="post" data-subscribe-form>
+        <div class="subscribe-row">
+          <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" maxlength="200" required>
+          <button class="button" type="submit">Subscribe</button>
+        </div>
+        <p class="feedback" data-subscribe-feedback aria-live="polite"></p>
+      </form>
+    </section>
+    <footer>
+      <div>
+        <a href="index.html">Inspire</a>
+        <a href="blog.html">Stories</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <div><span>© 2026 Tuur Lauryssen</span><span class="footer-updated" data-last-updated></span></div>
+    </footer>
   </div>
-</section>
-</main>
 
-<!-- ── FOOTER ── -->
-<footer>
-  <div class="footer-logo">INSPIRE</div>
-  <div class="footer-links">
-    <a href="index.html#about">About</a>
-    <a href="index.html#latest">Formats</a>
-    <a href="blog.html">All Editions</a>
-    <a href="index.html#contact">Contact</a>
-  </div>
-  <div class="footer-copy">© 2026 Inspire by Tuur Lauryssen<span class="footer-updated" data-last-updated></span></div>
-</footer>
-
-<!-- Scripts -->
-<script src="assets/js/site-config.js"></script>
-<script src="assets/js/main.js"></script>
-<script src="assets/data/posts-data.js"></script>
-<script src="assets/js/beehiiv.js"></script>
-<script src="assets/js/blog-quotes.js"></script>
-<script src="assets/js/quote-rotate.js"></script>
-
-
+  <script src="assets/js/site-config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/data/posts-data.js"></script>
+  <script src="assets/js/beehiiv.js"></script>
 </body>
 </html>

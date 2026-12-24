@@ -21,6 +21,11 @@ flowchart LR
   R --> J2["assets/js/main.js<br/>forms, analytics, likes, reads, UI"]:::js
   R --> J3["assets/js/beehiiv.js<br/>post cards + counters"]:::js
   R --> J4["assets/js/page-config-nl.js<br/>Dutch strings"]:::js
+  R --> J6["assets/js/landscape.js<br/>homepage opening (WebGL)"]:::js
+  R --> J7["assets/js/skier.js<br/>tagline written in snow"]:::js
+  R --> J8["assets/js/eyes.js<br/>introduction: eyes into words"]:::js
+  R --> J9["assets/js/ending.js<br/>end of the homepage"]:::js
+  R --> J10["assets/js/dots.js<br/>helpers for pictures in dots"]:::js
   R --> J5["components/home-content(.nl).js<br/>editable homepage copy"]:::js
   R --> D1["assets/data/posts.json + posts-data.js<br/>post manifest"]:::data
   R --> D2["assets/data/authors.json"]:::data
@@ -42,11 +47,11 @@ flowchart TB
 
   subgraph Home["🏠 index.html / nl/index.html"]
     direction LR
-    h0["home-content(.nl).js"]:::data --> h1b["page-config-nl.js<br/>(NL only)"]:::cfg --> h1["site-config.js"]:::cfg --> h2["main.js"]:::core --> h3["posts-data.js"]:::data --> h4["beehiiv.js"]:::core --> h5["home.js<br/>copy, hero logo canvas"]:::core --> h6["quote-rotate.js"]:::core
+    h0["home-content(.nl).js"]:::data --> h1b["page-config-nl.js<br/>(NL only)"]:::cfg --> h1["site-config.js"]:::cfg --> h2["main.js"]:::core --> h3["posts-data.js"]:::data --> h4["beehiiv.js"]:::core --> h5["home.js<br/>copy + attention counter"]:::core --> h6["dots.js + eyes.js<br/>eyes that turn into words"]:::core --> h7["skier.js"]:::core --> h9["ending.js<br/>mountain in dots + counter"]:::core --> h8["landscape.js"]:::core
   end
   subgraph Blog["🗂️ blog.html / nl/blog.html"]
     direction LR
-    b1b["page-config-nl.js<br/>(NL only)"]:::cfg --> b1["site-config.js"]:::cfg --> b2["main.js"]:::core --> b3["posts-data.js"]:::data --> b4["beehiiv.js"]:::core --> b5["blog-quotes(.nl).js"]:::data --> b6["quote-rotate.js"]:::core
+    b1b["page-config-nl.js<br/>(NL only)"]:::cfg --> b1["site-config.js"]:::cfg --> b2["main.js"]:::core --> b3["posts-data.js"]:::data --> b4["beehiiv.js"]:::core
   end
   subgraph Article["📄 posts/…/slug.html"]
     direction LR
@@ -124,7 +129,7 @@ flowchart TB
   B -- no --> B2["fetch posts.json"]:::step --> C
   C --> D["keep posts where language = page language<br/>and visibility = public"]:::step
   D --> E{"homepage?"}
-  E -- yes --> F["2 latest Explained + 2 latest Columns"]:::step
+  E -- yes --> F["two columns side by side:<br/>4 latest Explained + 4 latest Columns<br/>(no stories in this language: show the others)"]:::step
   E -- no --> G["archive grid, 9 at a time,<br/>filter tabs: all / explained / learned"]:::step
   F --> H["render cards<br/>(titles, links, excerpts HTML-escaped)"]:::step
   G --> H
@@ -140,7 +145,7 @@ Counters start hidden. They only appear when the backend answers, so a backend o
 
 | Form | Where | Client-side checks | Sends to | Success message |
 |------|-------|--------------------|----------|-----------------|
-| **Subscribe** (`[data-subscribe-form]`) | Homepage + archive (EN + NL) | email pattern, ≤ 200 chars | `subscribe` with `{email, source:"website", language:<page lang>, metadata.page}` | "Subscription confirmed." / "You are on the list." |
+| **Subscribe** (`[data-subscribe-form]`) | Bottom of every page (EN + NL) | email pattern, ≤ 200 chars | `subscribe` with `{email, source:"website", language:<page lang>, metadata.page}` | "Subscription confirmed." / "You are on the list." |
 | **Contact** (`[data-contact-form]`) | Homepage contact section (built by `main.js`) | name 2–100, email ≤ 200, message 10–5000 | `contact-message` with `source:"website-contact"` | "Your message is on its way." |
 | **Reply to article** | Bottom of every article (same form, pre-filled subject + prompt) | same | `contact-message` | same |
 
