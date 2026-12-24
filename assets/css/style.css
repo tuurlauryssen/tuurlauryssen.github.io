@@ -74,11 +74,16 @@ nav div { display: flex; gap: clamp(18px, 2.4vw, 36px); }
 .lead-image { grid-column: 5 / -1; margin-top: clamp(32px, 5vw, 80px); }
 .lead-image img { width: 100%; }
 
-.more { list-style: none; margin: var(--space) 0 0; padding: 0; }
-.more a { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: baseline; padding: 20px 0 26px; border-top: 1px solid var(--line); text-decoration: none; }
-.more .meta { grid-column: 1 / span 4; }
-.more-title { grid-column: 5 / -1; font-size: clamp(24px, 2.9vw, 46px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05; }
-.more a:hover .more-title, .card:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+.format { margin-top: var(--space); }
+.format + .format { margin-top: clamp(64px, 8vw, 128px); }
+.format header { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.format h2 { font-size: clamp(28px, 2.9vw, 46px); }
+.format header .link { display: inline-flex; align-items: center; min-height: 44px; }
+.format-stories { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px var(--gap); margin-top: 28px; }
+.story { text-decoration: none; }
+.story img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.story h3 { margin: 18px 0 10px; font-size: clamp(24px, 2.2vw, 36px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05; text-wrap: balance; }
+.story:hover h3, .card:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
 
 .about img { grid-column: 1 / span 4; width: 100%; }
 .about div { grid-column: 5 / -1; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
@@ -184,11 +189,12 @@ footer div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 760px) {
-  .lead-side, .lead-image, .more .meta, .more-title, .about img, .about div, .subscribe,
+  .lead-side, .lead-image, .about img, .about div, .subscribe,
   .contact h2, .contact-topics, .contact-form, .card .meta, .card h2, .card-image { grid-column: 1 / -1; grid-row: auto; }
   .lead-side { margin-top: 24px; }
   .lead-side .meta, .lead-side .meta-stats { flex-direction: row; }
-  .more .meta, .card .meta { margin-bottom: 8px; }
+  .card .meta { margin-bottom: 8px; }
+  .format-stories { grid-template-columns: minmax(0, 1fr); }
   .about img { width: 62%; }
   .about div { margin-top: 28px; }
   .about p { order: 0; }

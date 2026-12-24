@@ -17,14 +17,14 @@ vec3 k3(vec3 a,vec3 b,vec3 c,vec3 d){return K<.5?mix(a,b,smoothstep(0.,.42,K)):K
 float RF=1.;
 float pine(float x,float y,float sc,float sd,float tp){float t=0.;for(int j=0;j<2;j++){float q=x*sc+float(j)*.5,c=floor(q),r=h1(c+sd+float(j)*17.),f=fract(q)-.5+(r-.5)*.3;
   float ht=(.55+.75*r)*2.6/sc*tp+.0001,v=y/ht;float w=(1.-v)*.36*sqrt(tp)*(.62+.38*fract(-v*7.+r));w+=(ns(vec2(q*22.,y*sc*14.))-.5)*.09*(1.-v);t=max(t,step(v,1.)*smoothstep(.03,-.03,abs(f)-w));}return t;}
-vec3 scene(vec2 p){float y=max(p.y,0.);
+vec3 scene(vec2 p){float y=max(p.y,0.),hw=max(R.x/R.y*.5,.23);
  vec3 zen=k3(vec3(.13,.26,.45),vec3(.07,.33,.62),vec3(.16,.16,.36),vec3(.012,.025,.075));
  vec3 hor=k3(vec3(1.,.66,.46),vec3(.66,.85,.95),vec3(1.,.47,.33),vec3(.09,.17,.30));
  vec3 lit=k3(vec3(1.,.72,.50),vec3(1.,.96,.88),vec3(1.,.50,.36),vec3(.42,.55,.80));
  vec3 dk=k3(vec3(.07,.13,.20),vec3(.05,.17,.18),vec3(.08,.07,.15),vec3(.008,.017,.04));
  float nt=smoothstep(.78,.97,K);
  vec3 c=mix(hor,zen,pow(clamp(y/.68,0.,1.),.62));
- vec2 sun=vec2(mix(.30,-.34,K/.8),.13+.62*sin(clamp(K/.8,0.,1.)*3.1416)-smoothstep(.62,.84,K)*.3);
+ vec2 sun=vec2(hw*mix(.70,-.70,K/.8),.13+.62*sin(clamp(K/.8,0.,1.)*3.1416)-smoothstep(.62,.84,K)*.3);
  float ds=distance(p,sun);c+=lit*(exp(-ds*4.2)*.42+exp(-ds*16.)*.5)*(1.-nt);c=mix(c,vec3(1.25,1.2,1.08),smoothstep(.041,.037,ds)*(1.-nt));
  vec2 sp=p*vec2(95.);vec2 si=floor(sp);float st=h2(si+3.7);vec2 so=fract(sp)-.5-(vec2(h2(si+1.1),h2(si+9.2))-.5)*.6;
  c+=nt*step(.90,st)*smoothstep(.13,.0,length(so))*(.45+.55*sin(T*1.4+st*400.))*smoothstep(.05,.35,y);
@@ -34,14 +34,17 @@ vec3 scene(vec2 p){float y=max(p.y,0.);
  float cs=clamp((cl-fb(cp*vec2(.9,1.5)+vec2(T*.022+.12,.14)))*4.+.55,0.,1.);
  c=mix(c,mix(mix(hor,zen,.45),mix(lit,vec3(1.),.25),cs)*mix(1.,.35,nt),cm*mix(.8,.45,nt)*smoothstep(.03,.12,ds+nt));
  // the name stands in the sky, behind the mountains
- float asp=R.x/R.y,tw=asp*.92,th=tw*.25*(asp<.8?1.35:1.);vec2 q=vec2(p.x/tw+.5,(p.y-.235-(asp<.8?.05:0.)+S)/th);
+ float asp=R.x/R.y,tw=asp*.92,th=tw*.25*(asp<.8?1.35:1.);vec2 q=vec2(p.x/tw+.5,(p.y-.245-(asp<.8?.10:0.)+S)/th);
  if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.)c=mix(c,vec3(1.,.985,.95),texture2D(X,vec2(q.x,1.-q.y)).r*.97*RF);
+ // one big peak in the back (i = 0), foothills in front of it
+ float bx=p.x+M.x*.006-hw*.10,bu=abs(bx)/hw;
  for(int i=0;i<4;i++){float f=float(i),z=f/3.;float fr=mix(1.7,3.1,z),am=mix(.66,.24,z),x=p.x+M.x*(.008+.03*z)+f*7.31;
   float ed=am*pow(rg(vec2(x*fr*.62,f*3.1+2.)),1.75)*(.66+.14*abs(p.x)/max(asp*.5,.35))+.012;
+  if(i==0)ed=(asp<.8?.40:.375)*(1.-pow(min(bu/(asp<.8?2.3:1.35),1.),asp<.8?.86:.74))+(rg(vec2(bx*(asp<.8?6.5:3.4)+4.,11.))-.62)*.13*smoothstep(.0,.35,bu)+(ns(vec2(bx*38.,2.))-.5)*.014;
   if(y<ed+.004){vec2 g=vec2(x*fr*2.6,(y-ed*.55)*fr*3.4);float a=rg(g+f),b=rg(g+vec2(.10*sign(sun.x-p.x),.09)+f);
-   float sh=clamp((a-b)*3.1+.46,0.,1.);vec3 m=mix(dk*1.25,mix(dk,lit,.62)*mix(1.,.30,nt),sh*mix(1.,.55,z));
-   float sn=smoothstep(.13,.27,y+(a-.5)*.13)*(1.-z)*smoothstep(.3,.62,sh);m=mix(m,mix(lit,vec3(1.),.45)*mix(1.,.34,nt),sn*.85);
-   vec3 hz=mix(hor,zen,.24);m=mix(m,hz,mix(.62,.12,z));
+   float sh=clamp((a-b)*3.1+.46,0.,1.);if(i==0)sh=clamp(sh*.75+.34*smoothstep(-.035,.035,bx+(fb(vec2(y*9.,3.))-.5)*.26*(1.-y*2.))-.06,0.,1.);vec3 m=mix(dk*1.25,mix(dk,lit,.62)*mix(1.,.30,nt),sh*mix(1.,.55,z));
+   float sn=i==0?smoothstep(.17,.27,y+(a-.5)*.22)*(.30+.70*smoothstep(.25,.6,sh)):0.;m=mix(m,mix(lit,vec3(1.),.45)*mix(1.,.34,nt),sn*.85);
+   vec3 hz=mix(hor,zen,.24);m=mix(m,hz,i==0?.30:mix(.62,.12,z));
    float mist=exp(-y*mix(15.,30.,z))*(.55+.6*fb(vec2(p.x*2.6+T*.028*(1.+f*.4)+f*5.,y*9.)));m=mix(m,mix(hz,lit,.22*(1.-nt)),clamp(mist,0.,1.)*.92);
    c=mix(c,m,smoothstep(.0025,-.0005,y-ed));}}
  float px=p.x+M.x*.055,sb=smoothstep(.05,.62,abs(p.x)/max(asp*.5,.3));float lo=.055*sb*(.6+.8*ns(vec2(px*4.,3.)));

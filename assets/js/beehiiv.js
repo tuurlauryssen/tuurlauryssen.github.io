@@ -19,6 +19,7 @@ const PAGE_STRINGS = {
   readEdition: 'Read edition',
   readStory: 'Read the story',
   inEnglish: 'in English',
+  viewAll: 'View all',
   metricReadTime: 'Read',
   metricLikes: 'Likes',
   metricReads: 'Reads',
@@ -654,6 +655,18 @@ function createPostCard(post) {
 // HOMEPAGE: LATEST STORY + MORE
 // =========================================
 
+const HOMEPAGE_STORIES_PER_FORMAT = 3;
+
+function createHomepageStory(post) {
+  return `
+    <a class="story" href="${escapeHtml(safeUrl(post.link, '#'))}">
+      <img src="${escapeHtml(safeUrl(extractFeaturedImage(post), PLACEHOLDER_IMAGE_PATH))}" alt="" loading="lazy" data-fallback-src="${escapeHtml(PLACEHOLDER_IMAGE_PATH)}">
+      <h3>${escapeHtml(getDisplayTitle(post))}</h3>
+      <span class="meta"><span>${formatDate(post.pubDate)}</span>${createPostMetricsHtml(post, 'meta')}</span>
+    </a>
+  `;
+}
+
 function renderHomepageStories(posts, isFallback) {
   const lead = document.getElementById('latestStory');
   const more = document.getElementById('moreStories');
@@ -681,14 +694,21 @@ function renderHomepageStories(posts, isFallback) {
     <a class="lead-image" href="${safeLink}" tabindex="-1" aria-hidden="true"><img src="${escapeHtml(safeUrl(extractFeaturedImage(latest), PLACEHOLDER_IMAGE_PATH))}" alt="" data-fallback-src="${escapeHtml(PLACEHOLDER_IMAGE_PATH)}"></a>
   `;
 
-  // The two latest of each format, without the one already shown large.
-  const latestOf = (type) => sorted.filter((post) => getPostType(post) === type).slice(0, 2);
-  const rest = [...latestOf('explained'), ...latestOf('learned')].filter((post) => post !== latest).sort(comparePosts);
-  more.hidden = rest.length === 0;
-  more.innerHTML = rest.map((post) => `
-    <li><a href="${escapeHtml(safeUrl(post.link, '#'))}"><span class="meta"><span>${escapeHtml(extractTags(post))}</span><span>${formatDate(post.pubDate)}</span></span><span class="more-title">${escapeHtml(getDisplayTitle(post))}</span></a></li>
-  `).join('');
+  // Below it, the latest of each format. A format appears with its first story.
+  const archive = isFallback ? resolvePostLink('blog.html') : 'blog.html';
+  more.innerHTML = [['explained', PAGE_STRINGS.explained], ['learned', PAGE_STRINGS.thingsILearned]].map(([type, name]) => {
+    const stories = sorted.filter((post) => post !== latest && getPostType(post) === type).slice(0, HOMEPAGE_STORIES_PER_FORMAT);
+    if (stories.length === 0) return '';
+    return `
+      <section class="format">
+        <header><h2>${escapeHtml(name)}</h2><a class="link" href="${archive}#${type}">${PAGE_STRINGS.viewAll}</a></header>
+        <div class="format-stories">${stories.map(createHomepageStory).join('')}</div>
+      </section>
+    `;
+  }).join('');
+  more.hidden = more.innerHTML.trim() === '';
 
+  hydratePostMetrics(more);
   hydratePostMetrics(lead);
   return true;
 }

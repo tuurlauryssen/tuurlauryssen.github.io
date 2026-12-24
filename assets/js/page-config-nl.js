@@ -48,6 +48,7 @@ window.INSPIRE_PAGE_CONFIG = {
     readEdition: 'Lees editie',
     readStory: 'Lees het verhaal',
     inEnglish: 'in het Engels',
+    viewAll: 'Bekijk alles',
     metricReadTime: 'Leestijd',
     metricLikes: 'Likes',
     metricReads: 'Reads',
