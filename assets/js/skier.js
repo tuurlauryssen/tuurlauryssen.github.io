@@ -8,10 +8,10 @@
 */
 
 (function () {
-  // The same picture as in landscape.js: .stage is 1.28 screens tall and the
-  // waterline lies at 73% of a screen.
-  const SCREENS = 1.28;
-  const WATER = 0.73;
+  // The same picture as in landscape.js: .stage is 1.12 screens tall and the
+  // waterline lies at 80% of a screen.
+  const SCREENS = 1.12;
+  const WATER = 0.80;
   const WAIT = 1500; // milliseconds in which only the landscape is there
   const DOWN = 3600; // milliseconds from the summit to the lake
   const ACROSS = 3800; // and along the words

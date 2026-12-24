@@ -11,8 +11,8 @@
      except the landscape itself and the skier. --ink is also the colour of INSPIRE. */
   --ink: #112646; /* navy: text, lines, buttons, dots, footer */
   --soft: #3e4f6b; /* quieter text */
-  --morning: #dde7f2;
-  --evening: #a9c4e2;
+  --morning: #eaf3fb;
+  --evening: #bfd9f2;
   --white: #fff;
   --red: #991e13; /* error messages */
   --line: var(--ink);
@@ -63,12 +63,12 @@ nav div { display: flex; gap: clamp(18px, 2.4vw, 36px); }
 .home nav { position: absolute; z-index: 5; inset: 0 0 auto; }
 
 /* ---------- Homepage opening ---------- */
-/* The picture is 1.28 screens tall; its lower part fades into the page. */
-.stage { position: relative; height: 128vh; height: 128lvh; overflow: hidden; color: var(--white); background: linear-gradient(var(--white) 20%, var(--morning) 48%, #2f5b3c 57%, #2a8a9c 74%, var(--white) 96%); }
+/* The picture is 1.12 screens tall; its lower part fades into the page. */
+.stage { position: relative; height: 112vh; height: 112lvh; overflow: hidden; color: var(--white); background: linear-gradient(var(--white) 20%, var(--morning) 48%, #4a6b80 72%, var(--evening) 84%, var(--white) 98%); }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s; }
 .stage canvas.is-ready { opacity: 1; }
 /* The skier writes the tagline over the first screen of the picture */
-.stage .skier { bottom: auto; height: calc(100% / 1.28); transition: none; pointer-events: none; }
+.stage .skier { bottom: auto; height: calc(100% / 1.12); transition: none; pointer-events: none; }
 .no-landscape .skier { display: none; }
 /* The visible name is drawn inside the landscape; this heading shows only without WebGL. */
 .stage h1 { position: absolute; top: 14%; left: var(--gutter); opacity: 0; color: var(--ink); font-size: 13vw; }
@@ -76,6 +76,7 @@ nav div { display: flex; gap: clamp(18px, 2.4vw, 36px); }
 .stage p { opacity: 0; position: absolute; top: calc(100vh - 74px); top: calc(100svh - 74px); left: var(--gutter); margin: 0; font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; }
 .no-landscape .stage h1, .no-landscape .stage p { opacity: 1; }
 .no-landscape .stage { background: linear-gradient(transparent 70%, var(--white) 96%), url("../img/hero/still.jpg") top / cover; }
+.no-landscape .stage p { color: var(--ink); }
 
 #latest { padding-top: 0; }
 /* Two formats side by side, up to four stories each */
@@ -149,7 +150,7 @@ input:focus, textarea:focus { outline: 0; box-shadow: 0 1px 0 var(--ink); }
 /* The end: the mountain in dots, on black ground, with how long the reader has been here */
 .ending { background: var(--ink); color: var(--white); }
 .ending canvas { display: none; width: 100%; height: min(clamp(320px, 48vw, 960px), 74vh); background: var(--evening); }
-.ending footer { border-top-color: rgba(169, 196, 226, 0.35); }
+.ending footer { border-top-color: rgba(191, 217, 242, 0.35); }
 .ending .footer-updated { color: var(--evening); }
 .attention { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px clamp(20px, 3vw, 48px); margin: 0 var(--gutter); padding: clamp(28px, 3vw, 48px) 0; }
 .attention b { font-size: clamp(120px, 21vw, 380px); font-weight: 600; letter-spacing: -0.07em; line-height: 0.76; font-variant-numeric: tabular-nums; margin-left: -0.03em; }

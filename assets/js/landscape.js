@@ -25,7 +25,7 @@ vec3 scene(vec2 p,float word){float y=max(p.y,0.);
  float z=max(mix(.84,.96,tall),hw/1.18),base=.42*z+.012,wide=asp*mix(.58,.76,tall),th=min(wide*mix(.178,.215,tall),K-base),tw=min(wide,th/.170);
  vec2 w=vec2(p.x/tw+.5,(p.y-base+S)/th);
  // clouds, thinner right behind the word and the menu so that both stay readable
- vec2 e=abs(w-.5);float behind=max((1.-smoothstep(.46,.56,e.x))*(1.-smoothstep(.40,.74,e.y)),smoothstep(.60,.68,y));
+ vec2 e=abs(w-.5);float behind=max((1.-smoothstep(.46,.56,e.x))*(1.-smoothstep(.40,.74,e.y)),smoothstep(.67,.75,y));
  vec2 q=vec2(p.x/3.0+.5+T*.0042-M*.002,1.-y/.98);
  q+=(vec2(fb(p*2.4+T*.022),fb(p*2.4+9.-T*.018))-.47)*vec2(.018,.030);
  q.x=1.-abs(mod(q.x,2.)-1.);vec4 k=texture2D(C,q);float lum=dot(k.rgb,vec3(.3,.5,.2));vec3 white=mix(vec3(.80,.88,.95),vec3(1.),smoothstep(.24,.62,lum));c=mix(c,mix(white,vec3(1.),smoothstep(.34,.52,y)),smoothstep(.0,.72,k.a)*mix(.97,.42,behind));
@@ -44,26 +44,26 @@ vec3 scene(vec2 p,float word){float y=max(p.y,0.);
   float a=(p.x+sw+M*.030+hw+mix(.042,wd-hw+.055,tall))/wd,b=(hw-p.x-sw-M*.030+mix(.042,wd-hw+.055,tall))/wd;float u=a<b?a:b;
   if(u>0.&&u<.998){vec4 t=texture2D(F,vec2(a<b?u*.5:1.-u*.5,1.-wy));c=mix(c,t.rgb,t.a);}}
  return c;}
-void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-.5*R.x)/R.y,(gl_FragCoord.y-O)/R.y-.27);vec3 c;
+void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-.5*R.x)/R.y,(gl_FragCoord.y-O)/R.y-.20);vec3 c;
  if(p.y>0.)c=scene(p,.98);
  else{float d=-p.y,z=1./(d+.030);vec2 w=vec2(p.x*z*1.9,z*3.6);
   float a=fb(w+vec2(T*.14,T*.62))-.47,b=fb(w*vec2(.30,.8)+vec2(9.-T*.05,T*.22))-.47,gust=smoothstep(.42,.70,fb(vec2(p.x*1.6+T*.03,d*9.)));
   float am=mix(.35,1.,gust);vec2 o=vec2(a*.040*am+b*.012,(a*.30+b*.22)*am*(d+.02));c=vec3(0.);
-  for(int i=0;i<3;i++){float j=(float(i)-1.)*(.012+.055*d)*(.35+am);c+=scene(vec2(p.x+o.x*(d*3.+.05),max(d*1.03+o.y+j*.55,.0005)),.16);}
-  c/=3.;c=mix(c*vec3(.84,.97,1.02),mix(vec3(.02,.36,.46),vec3(.08,.60,.66),smoothstep(.05,.34,d)),smoothstep(.0,.34,d)*.58+.08);
+  for(int i=0;i<3;i++){float j=(float(i)-1.)*(.012+.055*d)*(.35+am);c+=scene(vec2(p.x+o.x*(d*3.+.05),max(d*1.75+o.y+j*.55,.0005)),.16);}
+  c/=3.;c=mix(c*vec3(.84,.97,1.02),mix(vec3(.10,.34,.58),vec3(.46,.72,.92),smoothstep(.03,.20,d)),smoothstep(.0,.22,d)*.60+.10);
   c+=vec3(1.,.95,.82)*smoothstep(.20,.42,a)*am*.14*smoothstep(.0,.04,d);c=mix(c,vec3(.86,.94,.97),exp(-d*95.)*.42);
   // sunlight glittering on the ripples, most of all below the sun
   float path=.22+.78*exp(-pow((p.x-hw*.42+a*.10)/(hw*.34),2.));
   for(int i=0;i<2;i++){float n=float(i);vec2 g=vec2(p.x*z*(7.+4.*n)+a*.5,log(d+.03)*(24.+9.*n)-T*(.16+.10*n)),q=floor(g),f=fract(g)-.5;float r=hs(q+n*31.),l=pow(max(0.,sin(T*(1.6+2.2*r)+r*90.)),14.);
    c+=vec3(1.,.98,.90)*step(.62,hs(q+7.+n*13.))*l*exp(-dot(f*vec2(1.,2.1),f*vec2(1.,2.1))*11.)*path*(.35+.65*gust)*smoothstep(.004,.04,d)*smoothstep(.46,.22,d)*1.1;}}
  vec2 v=vec2(gl_FragCoord.x/R.x-.5,max(p.y-.23,-.5));c=pow(c,vec3(.92,.94,.95))*1.03;c*=1.-dot(v,v)*.30*smoothstep(.02,-.10,p.y);c+=(hs(gl_FragCoord.xy+fract(T))-.5)*.014;
- // below the first screen the lake dissolves into the white page
- float end=-p.y-.27;if(end>-.04)c=mix(c,vec3(1.),smoothstep(.0,1.,(end+.03+(fb(vec2(p.x*1.8+T*.02,p.y*5.-T*.015))-.47)*.12*smoothstep(.27,.17,end))/.25));
+ // around the bottom of the first screen the lake dissolves into the white page
+ float end=-p.y-.13;if(end>-.04)c=mix(c,vec3(1.),smoothstep(.0,1.,(end+.03+(fb(vec2(p.x*1.8+T*.02,p.y*5.-T*.015))-.47)*.08*smoothstep(.18,.11,end))/.17));
  gl_FragColor=vec4(c,1.);}`;
   const SPEED = 0.6;
   const SWAY = 0.5;
   const DROP = 0.6; // the word is gone after scrolling this part of a screen
-  const SCREENS = 1.28; // height of .stage in style.css, in screens
+  const SCREENS = 1.12; // height of .stage in style.css, in screens
   const VERTEX = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   const clamp = (value) => Math.min(1, Math.max(0, value));
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -168,7 +168,7 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
       gl.uniform2f(uniform.R, canvas.width, screen);
       gl.uniform1f(uniform.O, canvas.height - screen);
       // K is how high the word may reach: always below the menu, also on low screens.
-      gl.uniform1f(uniform.K, Math.min(0.64, 0.73 - 64 / (canvas.clientHeight / SCREENS)));
+      gl.uniform1f(uniform.K, Math.min(0.71, 0.80 - 64 / (canvas.clientHeight / SCREENS)));
       if (still) draw(0);
     }
 
