@@ -46,7 +46,6 @@ window.INSPIRE_PAGE_CONFIG = {
     explained: 'Uitgelegd',
     thingsILearned: 'Columns',
     readEdition: 'Lees editie',
-    readStory: 'Lees het verhaal',
     inEnglish: 'in het Engels',
     viewAll: 'Bekijk alles',
     metricReadTime: 'Leestijd',
@@ -54,7 +53,7 @@ window.INSPIRE_PAGE_CONFIG = {
     metricReads: 'Reads',
     noExplainedTitle: 'Nog geen verhalen.',
     noExplainedDesc: 'Kom binnenkort terug voor de volgende.',
-    noEssaysTitle: 'Nog geen columns gevonden.',
+    noEssaysTitle: 'Nog geen columns.',
     noEssaysDesc: 'Kom binnenkort terug voor het volgende inzicht.',
     noPostsTitle: 'Nog niets te lezen.',
     noPostsDesc: 'Lees intussen het archief in het Engels.'

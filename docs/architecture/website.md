@@ -125,7 +125,7 @@ flowchart TB
   B -- no --> B2["fetch posts.json"]:::step --> C
   C --> D["keep posts where language = page language<br/>and visibility = public"]:::step
   D --> E{"homepage?"}
-  E -- yes --> F["newest story large, then the<br/>3 latest Explained + 3 latest Columns<br/>(no stories in this language: show the others)"]:::step
+  E -- yes --> F["two columns side by side:<br/>4 latest Explained + 4 latest Columns<br/>(no stories in this language: show the others)"]:::step
   E -- no --> G["archive grid, 9 at a time,<br/>filter tabs: all / explained / learned"]:::step
   F --> H["render cards<br/>(titles, links, excerpts HTML-escaped)"]:::step
   G --> H

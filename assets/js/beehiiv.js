@@ -17,7 +17,6 @@ const PAGE_STRINGS = {
   explained: 'Explained',
   thingsILearned: 'Columns',
   readEdition: 'Read edition',
-  readStory: 'Read the story',
   inEnglish: 'in English',
   viewAll: 'View all',
   metricReadTime: 'Read',
@@ -25,7 +24,7 @@ const PAGE_STRINGS = {
   metricReads: 'Reads',
   noExplainedTitle: 'No stories yet.',
   noExplainedDesc: 'Check back soon for the next one.',
-  noEssaysTitle: 'No columns found yet.',
+  noEssaysTitle: 'No columns yet.',
   noEssaysDesc: 'Check back soon for the next idea worth understanding.',
   noPostsTitle: 'Nothing here yet.',
   noPostsDesc: 'The next story is on its way.'
@@ -655,7 +654,7 @@ function createPostCard(post) {
 // HOMEPAGE: LATEST STORY + MORE
 // =========================================
 
-const HOMEPAGE_STORIES_PER_FORMAT = 3;
+const HOMEPAGE_STORIES_PER_FORMAT = 4;
 
 function createHomepageStory(post) {
   return `
@@ -667,49 +666,37 @@ function createHomepageStory(post) {
   `;
 }
 
+// Two columns side by side, one per format, each with its newest stories.
 function renderHomepageStories(posts, isFallback) {
-  const lead = document.getElementById('latestStory');
-  const more = document.getElementById('moreStories');
-  if (!lead || !more) {
+  const container = document.getElementById('homeStories');
+  if (!container) {
     return false;
   }
 
-  if (posts.length === 0) {
-    lead.innerHTML = `<h2>${PAGE_STRINGS.noExplainedTitle}</h2>`;
-    return true;
-  }
-
   const sorted = posts.slice().sort(comparePosts);
-  const [latest] = sorted;
-  const languageNote = isFallback ? ` (${PAGE_STRINGS.inEnglish})` : '';
-
-  const safeLink = escapeHtml(safeUrl(latest.link, '#'));
-
-  lead.innerHTML = `
-    <h2${isFallback ? ' lang="en"' : ''}><a href="${safeLink}">${escapeHtml(getDisplayTitle(latest))}</a></h2>
-    <div class="lead-side">
-      <p class="meta"><span>${escapeHtml(extractTags(latest))}</span><span>${formatDate(latest.pubDate)}</span>${createPostMetricsHtml(latest, 'meta')}</p>
-      <a class="link" href="${safeLink}">${PAGE_STRINGS.readStory}${languageNote}</a>
-    </div>
-    <a class="lead-image" href="${safeLink}" tabindex="-1" aria-hidden="true"><img src="${escapeHtml(safeUrl(extractFeaturedImage(latest), PLACEHOLDER_IMAGE_PATH))}" alt="" data-fallback-src="${escapeHtml(PLACEHOLDER_IMAGE_PATH)}"></a>
-  `;
-
-  // Below it, the latest of each format. A format appears with its first story.
   const archive = isFallback ? resolvePostLink('blog.html') : 'blog.html';
-  more.innerHTML = [['explained', PAGE_STRINGS.explained], ['learned', PAGE_STRINGS.thingsILearned]].map(([type, name]) => {
-    const stories = sorted.filter((post) => post !== latest && getPostType(post) === type).slice(0, HOMEPAGE_STORIES_PER_FORMAT);
-    if (stories.length === 0) return '';
+  const languageNote = isFallback ? ` <small>${PAGE_STRINGS.inEnglish}</small>` : '';
+
+  container.innerHTML = [
+    ['explained', PAGE_STRINGS.explained, PAGE_STRINGS.noExplainedTitle],
+    ['learned', PAGE_STRINGS.thingsILearned, PAGE_STRINGS.noEssaysTitle]
+  ].map(([type, name, emptyText]) => {
+    const stories = sorted.filter((post) => getPostType(post) === type).slice(0, HOMEPAGE_STORIES_PER_FORMAT);
+    const hasStories = stories.length > 0;
     return `
       <section class="format">
-        <header><h2>${escapeHtml(name)}</h2><a class="link" href="${archive}#${type}">${PAGE_STRINGS.viewAll}</a></header>
-        <div class="format-stories">${stories.map(createHomepageStory).join('')}</div>
+        <header>
+          <h2>${escapeHtml(name)}${hasStories ? languageNote : ''}</h2>
+          ${hasStories ? `<a class="link" href="${archive}#${type}">${PAGE_STRINGS.viewAll}</a>` : ''}
+        </header>
+        ${hasStories
+          ? `<div class="format-stories"${isFallback ? ' lang="en"' : ''}>${stories.map(createHomepageStory).join('')}</div>`
+          : `<p class="format-empty">${emptyText}</p>`}
       </section>
     `;
   }).join('');
-  more.hidden = more.innerHTML.trim() === '';
 
-  hydratePostMetrics(more);
-  hydratePostMetrics(lead);
+  hydratePostMetrics(container);
   return true;
 }
 
@@ -846,7 +833,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // AUTO-INITIALIZE ON HOMEPAGE
 // =========================================
 
-if (document.getElementById('latestStory')) {
+if (document.getElementById('homeStories')) {
   document.addEventListener('DOMContentLoaded', () => {
     loadLatestPosts();
   });
