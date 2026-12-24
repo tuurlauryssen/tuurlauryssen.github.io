@@ -643,12 +643,9 @@ function createPostCard(post) {
 
   return `
     <a class="card" data-type="${type}" data-date="${escapeHtml(String(post.pubDate))}" href="${safeLink}">
+      <span class="meta"><span>${escapeHtml(extractTags(post))}</span><span>${formatDate(post.pubDate)}</span>${createPostMetricsHtml(post, 'meta')}</span>
+      <h2>${safeTitle}</h2>
       <span class="card-image"><img src="${safeImage}" alt="" loading="lazy" data-fallback-src="${escapeHtml(PLACEHOLDER_IMAGE_PATH)}"></span>
-      <span class="card-copy">
-        <span class="card-tag">${escapeHtml(extractTags(post))}</span>
-        <h2>${safeTitle}</h2>
-        <span class="card-meta"><span>${formatDate(post.pubDate)}</span>${createPostMetricsHtml(post, 'card')}</span>
-      </span>
     </a>
   `;
 }
@@ -676,12 +673,12 @@ function renderHomepageStories(posts, isFallback) {
   const safeLink = escapeHtml(safeUrl(latest.link, '#'));
 
   lead.innerHTML = `
-    <a class="lead-image" href="${safeLink}" tabindex="-1" aria-hidden="true"><img src="${escapeHtml(safeUrl(extractFeaturedImage(latest), PLACEHOLDER_IMAGE_PATH))}" alt="" data-fallback-src="${escapeHtml(PLACEHOLDER_IMAGE_PATH)}"></a>
-    <div class="lead-copy">
-      <h2${isFallback ? ' lang="en"' : ''}>${escapeHtml(getDisplayTitle(latest))}</h2>
-      <p class="card-meta"><span>${escapeHtml(extractTags(latest))}</span>${createPostMetricsHtml(latest, 'card')}</p>
-      <a class="pill" href="${safeLink}">${PAGE_STRINGS.readStory}${languageNote}</a>
+    <h2${isFallback ? ' lang="en"' : ''}><a href="${safeLink}">${escapeHtml(getDisplayTitle(latest))}</a></h2>
+    <div class="lead-side">
+      <p class="meta"><span>${escapeHtml(extractTags(latest))}</span><span>${formatDate(latest.pubDate)}</span>${createPostMetricsHtml(latest, 'meta')}</p>
+      <a class="link" href="${safeLink}">${PAGE_STRINGS.readStory}${languageNote}</a>
     </div>
+    <a class="lead-image" href="${safeLink}" tabindex="-1" aria-hidden="true"><img src="${escapeHtml(safeUrl(extractFeaturedImage(latest), PLACEHOLDER_IMAGE_PATH))}" alt="" data-fallback-src="${escapeHtml(PLACEHOLDER_IMAGE_PATH)}"></a>
   `;
 
   // The two latest of each format, without the one already shown large.
@@ -689,7 +686,7 @@ function renderHomepageStories(posts, isFallback) {
   const rest = [...latestOf('explained'), ...latestOf('learned')].filter((post) => post !== latest).sort(comparePosts);
   more.hidden = rest.length === 0;
   more.innerHTML = rest.map((post) => `
-    <li><a href="${escapeHtml(safeUrl(post.link, '#'))}"><span class="more-tag">${escapeHtml(extractTags(post))}</span><span class="more-title">${escapeHtml(getDisplayTitle(post))}</span></a></li>
+    <li><a href="${escapeHtml(safeUrl(post.link, '#'))}"><span class="meta"><span>${escapeHtml(extractTags(post))}</span><span>${formatDate(post.pubDate)}</span></span><span class="more-title">${escapeHtml(getDisplayTitle(post))}</span></a></li>
   `).join('');
 
   hydratePostMetrics(lead);

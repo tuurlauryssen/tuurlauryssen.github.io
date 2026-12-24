@@ -897,7 +897,7 @@ function Write-PostFile {
   <meta property="og:url" content="$canonicalUrl">$ogImageHtml
   <meta name="inspire:visibility" content="$Visibility">
   <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="$relativeStylesheet">
 </head>
 <body>
@@ -907,12 +907,11 @@ function Write-PostFile {
     <a href="$homeLink">Inspire</a>
     <div>
       <a href="$archiveLink">$($copy.Archive)</a>
-      <a class="pill" href="#subscribe">$($copy.Subscribe)</a>
+      <a href="#subscribe">$($copy.Subscribe)</a>
     </div>
   </nav>
 
-  <header class="scene article-header">
-    <canvas data-landscape data-sky="auto" aria-hidden="true"></canvas>
+  <header class="article-header">
     <div class="article-type-label">$typeLabel</div>
     <h1 class="article-page-title">$escapedTitle</h1>
     <p class="article-page-excerpt">$escapedExcerpt</p>
@@ -934,14 +933,13 @@ $BodyHtml
     </div>
   </main>
 
-  <div class="scene night join">
-    <canvas data-landscape data-sky="1" aria-hidden="true"></canvas>
-    <section class="join-copy" id="subscribe">
+  <div class="end">
+    <section class="join" id="subscribe">
       <h2>$($copy.JoinTitle)</h2>
       <form class="subscribe" action="#" method="post" data-subscribe-form>
         <div class="subscribe-row">
           <input type="email" name="email" placeholder="$($copy.EmailPlaceholder)" aria-label="$($copy.EmailPlaceholder)" autocomplete="email" maxlength="200" required>
-          <button class="pill" type="submit">$($copy.Subscribe)</button>
+          <button class="button" type="submit">$($copy.Subscribe)</button>
         </div>
         <p class="feedback" data-subscribe-feedback aria-live="polite"></p>
       </form>
@@ -959,7 +957,6 @@ $BodyHtml
 ${pageConfigScriptHtml}
   <script src="$relativeSiteConfigJs"></script>
   <script src="$relativeMainJs"></script>
-  <script src="../../../assets/js/landscape.js"></script>
 </body>
 </html>
 "@

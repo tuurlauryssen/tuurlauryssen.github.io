@@ -20,24 +20,27 @@
   <meta property="og:site_name" content="INSPIRE">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@600&text=INSPRE&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body class="home">
   <div class="progress-bar" id="progressBar"></div>
   <nav>
     <a href="index.html">Inspire</a>
     <div>
       <a href="blog.html">Stories</a>
       <a href="nl/index.html" title="Bekijk de Nederlandse site">NL</a>
-      <a class="pill" href="#subscribe">Subscribe</a>
+      <a href="#subscribe">Subscribe</a>
     </div>
   </nav>
 
   <main id="main">
-    <div class="scene hero" id="home">
-      <canvas data-landscape data-sky="0" data-word="INSPIRE" aria-hidden="true"></canvas>
-      <h1>Inspire</h1>
+    <div class="opening" id="home">
+      <div class="stage">
+        <canvas data-landscape data-word="INSPIRE" aria-hidden="true"></canvas>
+        <h1>Inspire</h1>
+      </div>
       <p data-copy="hero.tagline">Worth your attention.</p>
     </div>
 
@@ -47,7 +50,7 @@
       <noscript><a href="blog.html">Stories</a></noscript>
     </section>
 
-    <section class="wrap quote" id="about">
+    <section class="wrap about" id="about">
       <img src="assets/img/about/tuur-lauryssen-640.webp" width="640" height="640" loading="lazy" decoding="async" alt="Tuur Lauryssen">
       <div>
         <p data-copy="quote.author">Tuur Lauryssen, founder</p>
@@ -58,14 +61,13 @@
     <div data-shared-contact-home></div>
   </main>
 
-  <div class="scene night join">
-    <canvas data-landscape data-sky="1" aria-hidden="true"></canvas>
-    <section class="join-copy" id="subscribe">
+  <div class="end">
+    <section class="join" id="subscribe">
       <h2 data-copy="subscribe.title">Don’t miss the next one.</h2>
       <form class="subscribe" action="#" method="post" data-subscribe-form>
         <div class="subscribe-row">
           <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" maxlength="200" required>
-          <button class="pill" type="submit">Subscribe</button>
+          <button class="button" type="submit">Subscribe</button>
         </div>
         <p class="feedback" data-subscribe-feedback aria-live="polite"></p>
       </form>

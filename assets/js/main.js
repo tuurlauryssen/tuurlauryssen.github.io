@@ -114,7 +114,7 @@ function getSharedContactSectionCopy() {
   const language = (window.INSPIRE_PAGE_CONFIG?.language || document.documentElement.lang || "en").toLowerCase();
 
   return language.startsWith("nl") ? {
-    title: "Zeg eens dag.",
+    title: "Contact",
     articleTitle: "Wat denk jij?",
     explained: "Onderwerp voorstellen",
     idea: "Idee delen",
@@ -126,7 +126,7 @@ function getSharedContactSectionCopy() {
     messagePlaceholder: "Je bericht",
     submitLabel: "Verstuur",
   } : {
-    title: "Say hello.",
+    title: "Contact",
     articleTitle: "What do you think?",
     explained: "Suggest a topic",
     idea: "Share an idea",
@@ -189,7 +189,7 @@ function buildSharedContactSectionHtml(options = {}) {
         <input class="wide" type="text" name="subject" placeholder="${copy.subjectPlaceholder}" aria-label="${copy.subjectPlaceholder}" value="${subjectValue}" maxlength="${INSPIRE_MAX_SUBJECT_LENGTH}" ${articleMetadata ? "" : "required"}>
         <textarea class="wide" name="message" rows="5" placeholder="${copy.messagePlaceholder}" aria-label="${copy.messagePlaceholder}" maxlength="${INSPIRE_MAX_MESSAGE_LENGTH}" required></textarea>
         <p class="feedback" data-contact-feedback aria-live="polite"></p>
-        <button class="pill" type="submit">${copy.submitLabel}</button>
+        <button class="button" type="submit">${copy.submitLabel}</button>
       </form>
     </section>
   `;

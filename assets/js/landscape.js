@@ -1,15 +1,13 @@
 /*
-  File role: Draws the living landscape (sky, mountains, pines, lake) with WebGL.
-  Project relation: Used by every page. Any <canvas data-landscape> gets one:
-  - data-sky="0..1"   fixed time of day: 0 sunrise, .5 daylight, .77 dusk, 1 night
-  - data-sky="auto"   a daytime picked from the page address, so each article has its own light
-  - data-word="..."   a word standing in the sky behind the mountains
-  Motion is deliberately slow; tune it with SPEED and SWAY below.
-  Without WebGL the CSS gradient behind the canvas stays visible instead.
+  File role: Draws the homepage opening: INSPIRE behind a moving mountain lake (WebGL).
+  Project relation: Used by index.html and nl/index.html on <canvas data-landscape>.
+  While the reader scrolls through the surrounding .opening section, the word sinks
+  behind the mountains and mist rises until the picture has become the white page.
+  Without WebGL a CSS gradient and the plain heading are shown instead.
 */
 
 (function () {
-  const FRAGMENT = `precision highp float;uniform vec2 R,M;uniform float T,K,S;uniform sampler2D X;
+  const FRAGMENT = `precision highp float;uniform vec2 R,M;uniform float T,K,S,W;uniform sampler2D X;
 float h1(float n){return fract(sin(n*127.1)*43758.5453);}
 float h2(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
@@ -36,7 +34,7 @@ vec3 scene(vec2 p){float y=max(p.y,0.);
  float cs=clamp((cl-fb(cp*vec2(.9,1.5)+vec2(T*.022+.12,.14)))*4.+.55,0.,1.);
  c=mix(c,mix(mix(hor,zen,.45),mix(lit,vec3(1.),.25),cs)*mix(1.,.35,nt),cm*mix(.8,.45,nt)*smoothstep(.03,.12,ds+nt));
  // the name stands in the sky, behind the mountains
- float asp=R.x/R.y,tw=asp*(asp<.8?.80:.50),th=tw*.205;vec2 q=vec2(p.x/tw+.5,(p.y-(asp<.8?.30:.27)+S*.62)/th);
+ float asp=R.x/R.y,tw=asp*.92,th=tw*.25*(asp<.8?1.35:1.);vec2 q=vec2(p.x/tw+.5,(p.y-.235-(asp<.8?.05:0.)+S)/th);
  if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.)c=mix(c,vec3(1.,.985,.95),texture2D(X,vec2(q.x,1.-q.y)).r*.97*RF);
  for(int i=0;i<4;i++){float f=float(i),z=f/3.;float fr=mix(1.7,3.1,z),am=mix(.66,.24,z),x=p.x+M.x*(.008+.03*z)+f*7.31;
   float ed=am*pow(rg(vec2(x*fr*.62,f*3.1+2.)),1.75)*(.66+.14*abs(p.x)/max(asp*.5,.35))+.012;
@@ -56,19 +54,14 @@ void main(){vec2 p=vec2((gl_FragCoord.x-.5*R.x)/R.y,gl_FragCoord.y/R.y-.27);vec3
   c=scene(vec2(p.x+a*.05*d*1.3+b*.008,d*1.06+(a*.06+b*.04)*d+.001));
   vec3 deep=k3(vec3(.06,.14,.22),vec3(.03,.19,.27),vec3(.07,.07,.17),vec3(.008,.02,.05));c=mix(c*.93,deep,smoothstep(.0,.30,d)*.58);
   c+=smoothstep(.30,.62,a)*c*.35*smoothstep(.0,.05,d);c=mix(c,c*1.35+.02,exp(-d*160.)*.6);}
- vec2 v=gl_FragCoord.xy/R-.5;c*=1.-dot(v,v)*.42;c+=(h2(gl_FragCoord.xy+fract(T))-.5)*.022;gl_FragColor=vec4(c,1.);}`;
-  const SPEED = 0.45;
+ vec2 v=gl_FragCoord.xy/R-.5;c*=1.-dot(v,v)*.42;c+=(h2(gl_FragCoord.xy+fract(T))-.5)*.022;
+ if(W>0.){float uy=gl_FragCoord.y/R.y,m=fb(vec2(gl_FragCoord.x/R.y*1.7+T*.05,uy*3.2-T*.03));c=mix(c,vec3(1.),smoothstep(0.,1.,W*2.5-uy*1.1-.32*(1.-W)+(m-.5)*.62*(1.-W)));}gl_FragColor=vec4(c,1.);}`;
+  const SPEED = 0.6;
   const SWAY = 0.4;
   const VERTEX = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  const clamp = (value) => Math.min(1, Math.max(0, value));
+  const ease = (value) => value * value * (3 - 2 * value);
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-
-  function autoSky() {
-    const skies = [0, 0.16, 0.42, 0.74];
-    let hash = 0;
-    for (const letter of window.location.pathname.split('/').pop()) hash = (hash * 31 + letter.charCodeAt(0)) >>> 0;
-    return skies[hash % skies.length];
-  }
 
   function compile(gl, type, source) {
     const shader = gl.createShader(type);
@@ -99,7 +92,7 @@ void main(){vec2 p=vec2((gl_FragCoord.x-.5*R.x)/R.y,gl_FragCoord.y/R.y-.27);vec3
 
   function start(canvas) {
     const word = canvas.dataset.word || '';
-    const mode = canvas.dataset.sky;
+    const opening = canvas.closest('.opening');
     const fail = () => document.documentElement.classList.add('no-landscape');
     const gl = canvas.getContext('webgl', { antialias: false });
     if (!gl) return fail();
@@ -117,14 +110,16 @@ void main(){vec2 p=vec2((gl_FragCoord.x-.5*R.x)/R.y,gl_FragCoord.y/R.y-.27);vec3
     gl.enableVertexAttribArray(position);
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
     const uniform = {};
-    ['R', 'M', 'T', 'K', 'S'].forEach((name) => { uniform[name] = gl.getUniformLocation(program, name); });
+    ['R', 'M', 'T', 'K', 'S', 'W'].forEach((name) => { uniform[name] = gl.getUniformLocation(program, name); });
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, wordCanvas(word));
 
-    const sky = mode === 'auto' ? autoSky() : clamp(Number(mode) || 0, 0, 1);
+    // 0 at the top of the page, 1 once the opening has been scrolled through.
+    const scrolled = () => clamp(-opening.getBoundingClientRect().top / (opening.offsetHeight - canvas.clientHeight));
+    let progress = scrolled();
     let quality = Math.min(window.devicePixelRatio || 1, 1.5);
     let sway = 0;
     let swayTarget = 0;
@@ -142,10 +137,12 @@ void main(){vec2 p=vec2((gl_FragCoord.x-.5*R.x)/R.y,gl_FragCoord.y/R.y-.27);vec3
     }
 
     function draw(time) {
+      progress += (scrolled() - progress) * (still ? 1 : 0.14);
       sway += (swayTarget - sway) * 0.02;
       gl.uniform1f(uniform.T, 20 + time / 1000 * SPEED);
-      gl.uniform1f(uniform.K, sky);
-      gl.uniform1f(uniform.S, word ? 0 : 9);
+      gl.uniform1f(uniform.K, 0);
+      gl.uniform1f(uniform.S, ease(clamp(progress / 0.62)) * 0.75);
+      gl.uniform1f(uniform.W, clamp((progress - 0.28) / 0.6));
       gl.uniform2f(uniform.M, sway * SWAY, 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
@@ -174,7 +171,10 @@ void main(){vec2 p=vec2((gl_FragCoord.x-.5*R.x)/R.y,gl_FragCoord.y/R.y-.27);vec3
     canvas.addEventListener('webglcontextlost', () => { running = false; fail(); });
     resize();
 
-    if (still) return;
+    if (still) {
+      window.addEventListener('scroll', () => draw(0), { passive: true });
+      return;
+    }
 
     window.addEventListener('pointermove', (event) => { swayTarget = event.clientX / window.innerWidth * 2 - 1; }, { passive: true });
     // Only animate while the canvas is on screen.

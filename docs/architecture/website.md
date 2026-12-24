@@ -21,7 +21,7 @@ flowchart LR
   R --> J2["assets/js/main.js<br/>forms, analytics, likes, reads, UI"]:::js
   R --> J3["assets/js/beehiiv.js<br/>post cards + counters"]:::js
   R --> J4["assets/js/page-config-nl.js<br/>Dutch strings"]:::js
-  R --> J6["assets/js/landscape.js<br/>moving landscape (WebGL)"]:::js
+  R --> J6["assets/js/landscape.js<br/>homepage opening (WebGL)"]:::js
   R --> J5["components/home-content(.nl).js<br/>editable homepage copy"]:::js
   R --> D1["assets/data/posts.json + posts-data.js<br/>post manifest"]:::data
   R --> D2["assets/data/authors.json"]:::data
@@ -47,11 +47,11 @@ flowchart TB
   end
   subgraph Blog["🗂️ blog.html / nl/blog.html"]
     direction LR
-    b1b["page-config-nl.js<br/>(NL only)"]:::cfg --> b1["site-config.js"]:::cfg --> b2["main.js"]:::core --> b3["posts-data.js"]:::data --> b4["beehiiv.js"]:::core --> b5["landscape.js"]:::core
+    b1b["page-config-nl.js<br/>(NL only)"]:::cfg --> b1["site-config.js"]:::cfg --> b2["main.js"]:::core --> b3["posts-data.js"]:::data --> b4["beehiiv.js"]:::core
   end
   subgraph Article["📄 posts/…/slug.html"]
     direction LR
-    a1["site-config.js"]:::cfg --> a2["main.js"]:::core --> a3["landscape.js"]:::core
+    a1["site-config.js"]:::cfg --> a2["main.js"]:::core
   end
 ```
 

@@ -20,7 +20,7 @@
   <meta property="og:site_name" content="INSPIRE">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
@@ -30,13 +30,12 @@
     <div>
       <a href="blog.html">Verhalen</a>
       <a href="../blog.html" title="View the English site">EN</a>
-      <a class="pill" href="#subscribe">Schrijf je in</a>
+      <a href="#subscribe">Schrijf je in</a>
     </div>
   </nav>
 
   <main id="main">
-    <div class="scene banner">
-      <canvas data-landscape data-sky="0.42" aria-hidden="true"></canvas>
+    <div class="page-head">
       <h1>Verhalen</h1>
       <div class="filter-tabs">
         <button class="ftab active" data-filter="all">Alles</button>
@@ -48,19 +47,18 @@
     <section class="wrap">
       <div class="cards" id="allPosts"><p class="loading">Laden…</p></div>
       <div class="load-more-wrap" style="display:none;">
-        <button class="pill" id="loadMoreBtn">Meer verhalen</button>
+        <button class="button" id="loadMoreBtn">Meer verhalen</button>
       </div>
     </section>
   </main>
 
-  <div class="scene night join">
-    <canvas data-landscape data-sky="1" aria-hidden="true"></canvas>
-    <section class="join-copy" id="subscribe">
+  <div class="end">
+    <section class="join" id="subscribe">
       <h2>Mis de volgende niet.</h2>
       <form class="subscribe" action="#" method="post" data-subscribe-form>
         <div class="subscribe-row">
           <input type="email" name="email" placeholder="Je e-mailadres" aria-label="Je e-mailadres" autocomplete="email" maxlength="200" required>
-          <button class="pill" type="submit">Schrijf je in</button>
+          <button class="button" type="submit">Schrijf je in</button>
         </div>
         <p class="feedback" data-subscribe-feedback aria-live="polite"></p>
       </form>
@@ -80,6 +78,5 @@
   <script src="../assets/js/main.js"></script>
   <script src="../assets/data/posts-data.js"></script>
   <script src="../assets/js/beehiiv.js"></script>
-  <script src="../assets/js/landscape.js"></script>
 </body>
 </html>
