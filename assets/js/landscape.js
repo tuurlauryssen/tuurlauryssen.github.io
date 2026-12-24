@@ -3,7 +3,7 @@
   Project relation: Used by index.html and nl/index.html on <canvas data-landscape>.
   The mountain, pines and clouds are detailed renders (assets/img/hero/, made with
   scripts/landscape/); this file layers them and adds everything that moves: clouds,
-  mist, sunlight and water. The tagline is written on top of it by skier.js.
+  mist, sunlight and water. The tagline is written on top of it by snow.js.
   The canvas is taller than the screen. As the reader scrolls, the picture slides up
   with the page, the word slides down in front of the mountain, behind the pines, and
   the lake fades into the page. Without WebGL a still picture is shown (style.css).
@@ -209,7 +209,7 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
     canvas.addEventListener('webglcontextlost', () => { running = false; fail(); });
     resize();
     canvas.classList.add('is-ready');
-    canvas.dispatchEvent(new CustomEvent('landscape:ready', { bubbles: true })); // starts skier.js
+    canvas.dispatchEvent(new CustomEvent('landscape:ready', { bubbles: true })); // starts snow.js
 
     if (still) {
       window.addEventListener('scroll', () => draw(0), { passive: true });

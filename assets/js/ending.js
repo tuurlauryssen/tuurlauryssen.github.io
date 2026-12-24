@@ -1,8 +1,8 @@
 /*
   File role: The end of the homepage. The mountain from the opening comes back in dots,
   and the attention counter rises from behind it, the way INSPIRE sinks at the top.
-  Now and then the skier comes down once more.
-  Project relation: Loaded by index.html and nl/index.html after dots.js and skier.js.
+  Now and then a skier comes down.
+  Project relation: Loaded by index.html and nl/index.html after dots.js.
   The number comes from home.js, the pictures are the ones landscape.js already loaded.
   Without this script the number is shown as normal text on the black ground.
 */
@@ -22,6 +22,7 @@
   // The same choice as in landscape.js, so that nothing is loaded twice.
   const small = matchMedia('(max-width: 760px) and (max-aspect-ratio: 3/4)').matches;
   const INK = '#111';
+  const RED = '#d8412f';
   const FONT = '"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif';
   const PEAK = { x: small ? 0.525 : 0.509, y: 0.093 }; // where the summit is in the picture of the mountain
   const CHANGE = 320; // milliseconds for one digit to become the next
@@ -168,6 +169,41 @@
     return [mix(width * 0.33, width * 1.08, e * (0.75 + 0.25 * e)), base - Math.abs(Math.sin(e * 9.4)) * height * 0.012, 1];
   }
 
+  function drawSkier(x, y, high, { side, lean, crouch, now }) {
+    const down = crouch * 0.12;
+    const flutter = Math.sin(now / 70) * 0.04;
+    const line = (color, wide, ...points) => {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = wide;
+      ctx.beginPath();
+      points.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b)));
+      ctx.stroke();
+    };
+    ctx.save();
+    ctx.globalAlpha = 1;
+    ctx.translate(x, y);
+    ctx.scale(side * high, high);
+    ctx.rotate(lean);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    line('#fff3dc', 0.05, [-0.52, 0], [0.50, 0], [0.61, -0.07]); // skis
+    line('#9db0d3', 0.15, [-0.03, -0.05], [0.14 + down * 0.4, -0.27 + down * 0.4], [-0.13, -0.42 + down]); // legs
+    line('#dfe6f2', 0.03, [0.23, -0.52 + down], [-0.32, -0.20]); // pole
+    line(RED, 0.21, [-0.12, -0.47 + down], [0.10 + down * 0.5, -0.71 + down * 1.3]);
+    line(RED, 0.09, [0.08, -0.67 + down], [0.23, -0.50 + down]);
+    line('#fffdf8', 0.055, [0.10, -0.79 + down * 1.3], [-0.12, -0.83 + flutter + down], [-0.32, -0.78 - flutter * 1.6 + down]); // scarf
+    ctx.fillStyle = '#f2c9a4';
+    ctx.beginPath();
+    ctx.arc(0.19 + down * 0.5, -0.90 + down * 1.3, 0.105, 0, 6.3);
+    ctx.fill();
+    ctx.fillStyle = RED; // hat
+    ctx.beginPath();
+    ctx.arc(0.185 + down * 0.5, -0.915 + down * 1.3, 0.12, 2.9, 6.1);
+    ctx.fill();
+    line('#141a26', 0.05, [0.20 + down * 0.5, -0.90 + down * 1.3], [0.29 + down * 0.5, -0.89 + down * 1.3]); // goggles
+    ctx.restore();
+  }
+
   function drawRide(now) {
     const t = (now - ride) / RIDE;
     const [x, y, scale] = skiAt(t);
@@ -182,7 +218,7 @@
     }
     ctx.lineTo(x, y);
     ctx.stroke();
-    window.INSPIRE_SKIER(ctx, { size: Math.max(62, Math.min(stage.height * 0.19, 120)), narrow: false }, x, y, scale, {
+    drawSkier(x, y, Math.max(38, Math.min(stage.height * 0.118, 74)) * scale, {
       side: x >= lastX ? 1 : -1,
       lean: Math.min(0.5, Math.abs(y - lastY) / (Math.hypot(x - lastX, y - lastY) + 0.01) * 0.45),
       crouch: 0.4 + 0.4 * Math.sin(now / 210),
@@ -231,14 +267,12 @@
   }
 
   function run(now) {
-    if (window.INSPIRE_SKIER) {
-      if (ride < 0 && now > nextRide && risen() > 0.98) {
-        ride = now;
-      }
-      if (ride >= 0 && now - ride > RIDE) {
-        ride = -1;
-        nextRide = now + REST;
-      }
+    if (ride < 0 && now > nextRide && risen() > 0.98) {
+      ride = now;
+    }
+    if (ride >= 0 && now - ride > RIDE) {
+      ride = -1;
+      nextRide = now + REST;
     }
     draw(now);
     frame = requestAnimationFrame(run);

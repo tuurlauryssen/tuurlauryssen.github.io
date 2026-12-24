@@ -58,17 +58,17 @@ nav div { display: flex; gap: clamp(18px, 2.4vw, 36px); }
 .stage { position: relative; height: 128vh; height: 128lvh; overflow: hidden; color: #fff; background: linear-gradient(#22426b, #a88a92 48%, #f0a87e 56%, #54505f 57%, #2c4055 76%, #fff 96%); }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.7s; }
 .stage canvas.is-ready { opacity: 1; }
-/* The skier writes the tagline over the first screen of the picture */
-.stage .skier { bottom: auto; height: calc(100% / 1.28); transition: none; pointer-events: none; }
-.no-landscape .skier { display: none; }
+/* Snow settles into the tagline over the first screen of the picture */
+.stage .snow { bottom: auto; height: calc(100% / 1.28); transition: none; pointer-events: none; }
+.no-landscape .snow { display: none; }
 /* The visible name is drawn inside the landscape; this heading shows only without WebGL. */
 .stage h1 { position: absolute; top: 14%; left: var(--gutter); opacity: 0; font-size: 21vw; }
-/* Shown only without WebGL; otherwise skier.js writes this line in snow */
+/* Shown only without WebGL; otherwise snow.js writes this line */
 .stage p { opacity: 0; position: absolute; top: calc(100vh - 74px); top: calc(100svh - 74px); left: var(--gutter); margin: 0; font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; }
 .no-landscape .stage h1, .no-landscape .stage p { opacity: 1; }
 .no-landscape .stage { background: linear-gradient(transparent 70%, #fff 96%), url("../img/hero/still.jpg") top / cover; }
 
-#latest { padding-top: clamp(24px, 4vw, 72px); }
+#latest { padding-top: 0; }
 /* Two formats side by side, up to four stories each */
 .formats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--gap) * 2); }
 .format { position: relative; }
@@ -88,7 +88,12 @@ nav div { display: flex; gap: clamp(18px, 2.4vw, 36px); }
 .story:first-child:nth-last-child(odd) h3 { font-size: clamp(26px, 2.9vw, 50px); letter-spacing: -0.04em; line-height: 1.02; }
 .story:hover h3, .card:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
 
-.about { padding: 0 var(--gutter) var(--space); }
+/* The idea in two sentences, right below the landscape */
+.concept { padding: clamp(24px, 5vw, 90px) var(--gutter) clamp(72px, 10vw, 160px); }
+.concept h2 { max-width: 15.5em; font-size: clamp(40px, 7vw, 124px); line-height: 1; text-wrap: pretty; }
+.concept h2 > :last-child { display: block; }
+
+.about { padding: 0 var(--gutter) clamp(72px, 10vw, 160px); }
 .about canvas { display: none; width: calc(100% + 2 * var(--gutter)); height: min(clamp(330px, 46vw, 780px), 84vh); margin: 0 calc(-1 * var(--gutter)); }
 .about h2, .about p { max-width: 20em; font-size: clamp(32px, 5.4vw, 88px); font-weight: 500; letter-spacing: -0.045em; line-height: 1.08; }
 .about p { margin: 0; }
@@ -122,9 +127,21 @@ input:focus, textarea:focus { outline: 0; box-shadow: 0 1px 0 var(--ink); }
 .subscribe .button { min-height: 64px; }
 .subscribe .feedback { margin-top: 12px; }
 
+/* The page follows the light of the opening: white, morning blue, sunrise. Each colour
+   starts as small dots that grow until they close (assets/img/dots.svg is the mask). */
+.home { --morning: #dde7f2; --sunrise: #f8dccb; }
+.home .about { padding-bottom: 300px; }
+.home #latest, .home .contact { background: var(--morning); }
+.home #latest { padding-top: clamp(16px, 2vw, 32px); }
+.home .contact { padding-bottom: calc(260px + clamp(40px, 6vw, 96px)); }
+.home .join { margin: 0; padding: clamp(16px, 2vw, 32px) var(--gutter) clamp(72px, 9vw, 150px); border: 0; background: var(--sunrise); }
+.home :is(.join, .contact) { --soft: #555; }
+.home #latest, .home .join { position: relative; }
+.home #latest::before, .home .join::before { content: ""; position: absolute; right: 0; bottom: calc(100% - 1px); left: 0; height: 260px; background: inherit; -webkit-mask: url("../img/dots.svg") 50% 100% repeat-x; mask: url("../img/dots.svg") 50% 100% repeat-x; pointer-events: none; }
+
 /* The end: the mountain in dots, on black ground, with how long the reader has been here */
 .ending { background: var(--ink); color: #fff; }
-.ending canvas { display: none; width: 100%; height: min(clamp(320px, 48vw, 960px), 74vh); background: #fff; }
+.ending canvas { display: none; width: 100%; height: min(clamp(320px, 48vw, 960px), 74vh); background: var(--sunrise); }
 .ending footer { border-top-color: rgba(255, 255, 255, 0.3); }
 .ending .footer-updated { color: #aaa; }
 .attention { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px clamp(20px, 3vw, 48px); margin: 0 var(--gutter); padding: clamp(28px, 3vw, 48px) 0; }

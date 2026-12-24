@@ -1,7 +1,7 @@
 /*
-  File role: The tagline of the homepage opening. A skier comes down the summit and
-  writes the line in powder along the far shore; scrolling lets the wind take it away.
-  Project relation: Used by index.html and nl/index.html on <canvas data-skier>, which
+  File role: The tagline of the homepage opening. Snow falls out of the clouds and
+  settles into the line above the lake; scrolling lets the wind take it away.
+  Project relation: Used by index.html and nl/index.html on <canvas data-snow>, which
   lies over the picture of landscape.js and starts when that one is ready. The text
   comes from the paragraph next to it, so it follows components/home-content(.nl).js.
   With reduced motion the finished line is shown; without WebGL the plain text is.
@@ -12,16 +12,14 @@
   // waterline lies at 73% of a screen.
   const SCREENS = 1.28;
   const WATER = 0.73;
-  const DOWN = 2400; // milliseconds from the summit to the lake
-  const ACROSS = 2500; // and along the words
-  const END = DOWN + ACROSS;
+  const FALL = 2300; // milliseconds in which the flakes leave the clouds
+  const SWEEP = 1300; // of which this much goes from the first letter to the last
+  const END = FALL + 1200;
   const LEAVE = [0.05, 0.17]; // the wind takes the words in this part of a screen of scrolling
   const SNOW = '#fffdf8';
-  const JACKET = '#d8412f';
 
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const random = (from, to) => from + Math.random() * (to - from);
-  const mix = (from, to, t) => from + (to - from) * t;
   const smooth = (from, to, value) => {
     const t = Math.min(1, Math.max(0, (value - from) / (to - from)));
     return t * t * (3 - 2 * t);
@@ -82,78 +80,22 @@
       width, height, scale, narrow, water, size, words, top, flakes,
       from: left - size * 0.6,
       to: width - left + size * 0.6,
-      summit: { x: width * (narrow ? 0.515 : 0.507), y: water - height * (narrow ? 0.385 : 0.35) },
     };
   }
 
-  // Where the skis are: a few turns down the mountain, then along the waterline.
-  function position(stage, time) {
-    const { width, water, size, narrow, summit, from, to } = stage;
-    if (time < DOWN) {
-      const t = Math.max(0, time / DOWN);
-      const e = t * t * (1.7 - 0.7 * t);
-      const turn = Math.sin(e * 6.2832 * 3.5) * width * (narrow ? 0.05 : 0.026) * Math.sin(Math.min(1, e * 1.2) * 2.827);
-      return [summit.x + (from - summit.x) * Math.pow(e, 2.3) + turn, mix(summit.y, water, e), 0.3 + 0.7 * Math.pow(e, 1.6)];
-    }
-    const t = (time - DOWN) / ACROSS;
-    return [mix(from, to, t), water - Math.abs(Math.sin(t * 9.4248)) * size * 0.05, 1];
-  }
-
-  // Every flake is thrown up when the skis pass its letter, and then falls into place.
-  function throwFlakes(stage, time) {
-    const { size, from, to } = stage;
+  // Every flake starts somewhere above its place in a letter; the line fills from left to right.
+  function dropFlakes(stage, time) {
+    const { size, top, height, width } = stage;
     stage.flakes.forEach((flake) => {
-      const met = DOWN + (flake.homeX - from) / (to - from) * ACROSS;
-      const [x, y] = position(stage, met);
-      flake.from = met + random(0, 160);
-      flake.home = met + random(260, 900);
-      if (flake.home + 900 < time) {
+      flake.from = flake.homeX / width * SWEEP + random(0, FALL - SWEEP);
+      flake.home = flake.from + random(450, 900);
+      if (flake.home + 1300 < time) {
         Object.assign(flake, { x: flake.homeX, y: flake.homeY, vx: 0, vy: 0, rest: 1 });
       } else {
-        Object.assign(flake, { x: x - random(0, size * 0.3), y: y - random(0, size * 0.12), vx: random(-1.5, 3.4), vy: -Math.pow(Math.random(), 0.7) * size * 0.105, rest: 0 });
+        Object.assign(flake, { x: flake.homeX + random(-1.6, 0.8) * size, y: top - random(0.10, 0.42) * height, vx: random(0, 1), vy: random(1, 3), rest: 0 });
       }
     });
   }
-
-  function drawSkier(ctx, stage, x, y, scale, { side, lean, crouch, now }) {
-    // Phones get a bigger skier, or nobody would see one.
-    const high = stage.size * 0.62 * scale * (stage.narrow ? 1.5 : 1);
-    const down = crouch * 0.12;
-    const flutter = Math.sin(now / 70) * 0.04;
-    const line = (color, wide, ...points) => {
-      ctx.strokeStyle = color;
-      ctx.lineWidth = wide;
-      ctx.beginPath();
-      points.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b)));
-      ctx.stroke();
-    };
-    ctx.save();
-    ctx.globalAlpha = 1;
-    ctx.translate(x, y);
-    ctx.scale(side * high, high);
-    ctx.rotate(lean);
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    line('#fff3dc', 0.05, [-0.52, 0], [0.50, 0], [0.61, -0.07]); // skis
-    line('#9db0d3', 0.15, [-0.03, -0.05], [0.14 + down * 0.4, -0.27 + down * 0.4], [-0.13, -0.42 + down]); // legs
-    line('#dfe6f2', 0.03, [0.23, -0.52 + down], [-0.32, -0.20]); // pole
-    line(JACKET, 0.21, [-0.12, -0.47 + down], [0.10 + down * 0.5, -0.71 + down * 1.3]);
-    line(JACKET, 0.09, [0.08, -0.67 + down], [0.23, -0.50 + down]);
-    line(SNOW, 0.055, [0.10, -0.79 + down * 1.3], [-0.12, -0.83 + flutter + down], [-0.32, -0.78 - flutter * 1.6 + down]); // scarf
-    ctx.fillStyle = '#f2c9a4';
-    ctx.beginPath();
-    ctx.arc(0.19 + down * 0.5, -0.90 + down * 1.3, 0.105, 0, 6.3);
-    ctx.fill();
-    ctx.fillStyle = JACKET; // hat
-    ctx.beginPath();
-    ctx.arc(0.185 + down * 0.5, -0.915 + down * 1.3, 0.12, 2.9, 6.1);
-    ctx.fill();
-    line('#141a26', 0.05, [0.20 + down * 0.5, -0.90 + down * 1.3], [0.29 + down * 0.5, -0.89 + down * 1.3]); // goggles
-    ctx.restore();
-  }
-
-  // The same skier comes back at the end of the page (ending.js).
-  window.INSPIRE_SKIER = drawSkier;
 
   function start(canvas) {
     const opening = canvas.closest('.opening');
@@ -162,7 +104,6 @@
     const puff = createPuff();
     const pointer = { x: -999, y: -999 };
     let stage;
-    let powder = []; // thrown up by the skis
     let snowfall = [];
     let settled = null; // a picture of the finished line, so that it costs nothing to show
     let time = still ? 60000 : 0;
@@ -183,8 +124,7 @@
       canvas.width = Math.round(stage.width * stage.scale);
       canvas.height = Math.round(stage.height * stage.scale);
       settled = null;
-      powder = [];
-      throwFlakes(stage, time);
+      dropFlakes(stage, time);
       snowfall = Array.from({ length: stage.narrow ? 30 : 60 }, () => {
         const near = Math.pow(Math.random(), 2.4);
         return { x: random(0, stage.width), y: random(0, stage.height), near, r: 1.3 + near * 5.5, seed: random(0, 6.28) };
@@ -270,57 +210,19 @@
       });
     }
 
-    function drawTrack(gone) {
-      const alpha = 0.85 * (1 - smooth(END, END + 3500, time)) * (1 - gone);
-      if (alpha <= 0.01) return;
-      ctx.strokeStyle = SNOW;
-      ctx.lineCap = 'round';
-      ctx.globalAlpha = alpha;
-      let [fromX, fromY] = position(stage, 0);
-      for (let t = 40; t < Math.min(time, DOWN); t += 40) {
-        const [x, y, scale] = position(stage, t);
-        ctx.lineWidth = Math.max(0.8, 2.6 * scale);
-        ctx.beginPath();
-        ctx.moveTo(fromX, fromY);
-        ctx.lineTo(x, y);
-        ctx.stroke();
-        fromX = x;
-        fromY = y;
-      }
-    }
-
-    // The line left on the ice, so that the words stand on something.
+    // A line of snow on the ice, so that the words stand on something.
     function drawShore(gone) {
       const { from, to, water } = stage;
-      const until = Math.min(to, position(stage, Math.max(DOWN, time))[0]);
-      const alpha = 0.8 * smooth(DOWN, DOWN + 300, time) * (1 - gone);
-      if (until <= from || alpha <= 0.01) return;
-      const glow = ctx.createLinearGradient(from, 0, until, 0);
+      const alpha = 0.8 * smooth(FALL * 0.5, END, time) * (1 - gone);
+      if (alpha <= 0.01) return;
+      const glow = ctx.createLinearGradient(from, 0, to, 0);
       glow.addColorStop(0, 'rgba(255,253,248,0)');
       glow.addColorStop(0.12, 'rgba(255,253,248,.55)');
       glow.addColorStop(0.9, 'rgba(255,253,248,.55)');
       glow.addColorStop(1, 'rgba(255,253,248,0)');
       ctx.globalAlpha = alpha;
       ctx.fillStyle = glow;
-      ctx.fillRect(from, water - 0.6, until - from, 2);
-    }
-
-    function drawRide(step, now) {
-      const { size, water } = stage;
-      const [x, y, scale] = position(stage, time);
-      const [lastX, lastY] = position(stage, Math.max(0, time - 40));
-      const heading = Math.atan2(y - lastY, x - lastX);
-      if (x < stage.width + size) {
-        for (let i = Math.max(1, Math.round(5 * step)); i > 0; i -= 1) {
-          powder.push({ x: x - Math.cos(heading) * size * 0.1 * scale, y, vx: (-Math.cos(heading) * random(0, 2.4) + random(-0.5, 0.5)) * scale, vy: -random(0.6, 3.4) * scale, r: random(2, 9) * scale, born: time, floor: Math.max(y, water) + 2 });
-        }
-        drawSkier(ctx, stage, x, y, scale, {
-          side: x >= lastX ? 1 : -1,
-          lean: Math.min(0.5, Math.abs(Math.sin(heading)) * 0.45) * (y >= lastY ? 1 : -1),
-          crouch: 0.4 + 0.4 * Math.sin(time / 210),
-          now,
-        });
-      }
+      ctx.fillRect(from, water - 0.6, to - from, 2);
     }
 
     function draw(now, step) {
@@ -329,21 +231,11 @@
       ctx.setTransform(stage.scale, 0, 0, stage.scale, 0, 0);
       ctx.globalAlpha = 1;
       ctx.clearRect(0, 0, stage.width, stage.height);
-      drawTrack(gone);
       drawShore(gone);
       drawLine(step, gone, now);
       if (still) return;
-      if (time < END + 1100) drawRide(step, now);
-      powder = powder.filter((part) => time - part.born < 900);
-      powder.forEach((part) => {
-        const age = (time - part.born) / 900;
-        part.vy += 0.11 * step;
-        part.x += part.vx * step;
-        part.y = Math.min(part.floor, part.y + part.vy * step);
-        stamp(part.x, part.y, part.r * (0.6 + age), 0.6 * (1 - age));
-      });
-      // Afterwards a little snow keeps falling; it melts into the lake.
-      const strength = 0.6 * smooth(END, END + 2000, time);
+      // A little snow keeps falling all the time; it melts into the lake.
+      const strength = 0.6 * smooth(0, 1200, time);
       if (strength > 0.01) {
         snowfall.forEach((flake) => {
           flake.y += (0.55 + flake.near * 1.9) * step;
@@ -362,7 +254,7 @@
       if (!running) return;
       const passed = before ? Math.min(250, now - before) : 16.7;
       before = now;
-      // Wait at the summit when the page opens further down.
+      // Wait for the reader when the page opens further down.
       if (time > 0 || scrolled() < LEAVE[0]) time += passed;
       draw(now, Math.min(4, Math.max(0.1, passed / 16.7)));
       window.requestAnimationFrame(frame);
@@ -405,7 +297,7 @@
     }).observe(canvas);
   }
 
-  document.querySelectorAll('canvas[data-skier]').forEach((canvas) => {
+  document.querySelectorAll('canvas[data-snow]').forEach((canvas) => {
     canvas.closest('.opening').addEventListener('landscape:ready', () => {
       const font = document.fonts && document.fonts.load
         ? Promise.race([document.fonts.load('600 100px "Schibsted Grotesk"'), new Promise((resolve) => setTimeout(resolve, 2500))])

@@ -7,13 +7,18 @@ window.INSPIRE_HOME_CONTENT = {
   hero: {
     tagline: 'Worth your attention.'
   },
+  // Right below the landscape: the idea behind the newsletter.
+  concept: {
+    text: 'Everyone is fighting for your attention. Almost nobody asks you to think.',
+    answer: 'Inspire does.'
+  },
   // The eyes on the homepage turn into the name and then into these lines, one by one.
   about: {
     name: 'I’m Tuur.',
     lines: [
-      'I studied engineering for five years.',
-      'Understanding people is harder.',
-      'So now I look for ideas worth your attention.'
+      'Every story starts with a question.',
+      'I go and find out.',
+      'You get what’s worth knowing.'
     ]
   },
   subscribe: {

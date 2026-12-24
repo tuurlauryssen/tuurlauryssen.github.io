@@ -7,13 +7,18 @@ window.INSPIRE_HOME_CONTENT = {
   hero: {
     tagline: 'Jouw aandacht waard.'
   },
+  // Right below the landscape: the idea behind the newsletter.
+  concept: {
+    text: 'Iedereen vecht om je aandacht. Bijna niemand vraagt je om na te denken.',
+    answer: 'Inspire wel.'
+  },
   // The eyes on the homepage turn into the name and then into these lines, one by one.
   about: {
     name: 'Ik ben Tuur.',
     lines: [
-      'Ik studeerde vijf jaar techniek.',
-      'Mensen begrijpen is moeilijker.',
-      'Dus zoek ik nu ideeën die je aandacht waard zijn.'
+      'Elk verhaal begint met een vraag.',
+      'Ik zoek het uit.',
+      'Jij krijgt wat het weten waard is.'
     ]
   },
   subscribe: {
