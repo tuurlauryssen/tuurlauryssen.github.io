@@ -2,7 +2,8 @@
   File role: Fills the homepage copy from INSPIRE_HOME_CONTENT, lets the idea below the
   landscape darken word by word while scrolling, and runs the counter at the bottom,
   which shows how long the reader has been on the page.
-  Project relation: Loaded by index.html and nl/index.html. Kept in a file
+  Project relation: Loaded by index.html, blog.html (for the counter) and their
+  Dutch versions. Kept in a file
   rather than inline so the Content-Security-Policy can forbid inline scripts.
 */
 

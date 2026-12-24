@@ -1,6 +1,8 @@
 /*
-  File role: Draws the homepage opening: INSPIRE above a mountain lake (WebGL).
-  Project relation: Used by index.html and nl/index.html on <canvas data-landscape>.
+  File role: Draws the opening of the homepage and the stories page: a word (data-word)
+  above a mountain lake (WebGL).
+  Project relation: Used by index.html, blog.html and their Dutch versions on
+  <canvas data-landscape>.
   The mountain, pines and clouds are detailed renders (assets/img/hero/, made with
   scripts/landscape/); this file layers them and adds everything that moves: clouds,
   mist, sunlight and water. The tagline is written on top of it by skier.js.
@@ -63,7 +65,8 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
   const SPEED = 0.6;
   const SWAY = 0.5;
   const DROP = 0.6; // the word is gone after scrolling this part of a screen
-  const SCREENS = 1.12; // height of .stage in style.css, in screens
+  const SCREENS = 1.12; // height of .stage in style.css, in screens (on the stories page a lower one)
+  const STRETCH = 0.806; // how wide INSPIRE is drawn compared to how tall
   const VERTEX = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   const clamp = (value) => Math.min(1, Math.max(0, value));
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -89,7 +92,10 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
       ctx.letterSpacing = '-6px';
       const box = ctx.measureText(word);
       const width = box.actualBoundingBoxLeft + box.actualBoundingBoxRight;
-      ctx.setTransform(2030 / width, 0, 0, 500 / box.actualBoundingBoxAscent, 9 + box.actualBoundingBoxLeft * 2030 / width, 506);
+      // INSPIRE fills the canvas. Another word keeps the same proportions, a little smaller.
+      const tall = Math.min((word === 'INSPIRE' ? 500 : 390) / box.actualBoundingBoxAscent, 2030 / width / STRETCH);
+      const wide = Math.min(2030 / width, tall * STRETCH);
+      ctx.setTransform(wide, 0, 0, tall, 1024 - width * wide / 2 + box.actualBoundingBoxLeft * wide, 506);
       ctx.fillText(word, 0, 0);
     }
     return canvas;

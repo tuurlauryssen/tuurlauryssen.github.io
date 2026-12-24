@@ -784,6 +784,8 @@ function setupFilters() {
   if (requested) {
     filterButtons.forEach((btn) => btn.classList.toggle('active', btn === requested));
     currentFilter = requested.dataset.filter;
+    // Skip the landscape: this reader asked for the stories.
+    document.getElementById('stories')?.scrollIntoView({ behavior: 'instant' });
   }
 
   // The active tab is only shown by colour, so expose it to screen readers too.
