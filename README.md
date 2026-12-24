@@ -16,7 +16,7 @@ Public site for INSPIRE. This repo serves the homepage, archive, bilingual artic
 - `assets/css/style.css`: shared styles
 - `assets/js/site-config.js`: public backend endpoint URLs and other runtime config (`window.INSPIRE_SITE_CONFIG`) — public values only, no secrets
 - `assets/js/main.js`: shared UI, forms, analytics, contact, and article community behavior
-- `assets/js/skier.js`: the skier who writes the tagline (`hero.tagline` in the home content) in snow over the homepage opening; timing via `DOWN` and `ACROSS`
+- `assets/js/skier.js`: the skier who writes the tagline (`hero.tagline` in the home content) in snow over the homepage opening; timing via `DOWN` and `ACROSS`, birds via `BIRDS` and `CROSSING`
 - `assets/js/eyes.js`: the introduction, where a pair of eyes made of dots turns into words, line by line; text via `about` in the home content, picture `assets/img/about/eyes.webp`, timing via `HOLD` and `MOVE`
 - `assets/js/ending.js`: the end of the homepage, where the attention counter rises from behind the mountain, drawn in dots; shares `assets/js/dots.js` with the eyes
 - Homepage colours: `--morning` and `--evening` in `assets/css/style.css`; `assets/img/dots.svg` is the dotted edge between them

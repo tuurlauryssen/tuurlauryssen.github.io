@@ -16,6 +16,8 @@
   const DOWN = 3600; // milliseconds from the summit to the lake
   const ACROSS = 3800; // and along the words
   const END = DOWN + ACROSS;
+  const BIRDS = 38000; // the birds come back after this time
+  const CROSSING = 21000; // and need this long to cross the picture
   const LEAVE = [0.05, 0.24]; // the wind takes the words in this part of a screen of scrolling
   const SNOW = '#fffdf8';
   const JACKET = '#d8412f';
@@ -162,6 +164,8 @@
     let stage;
     let powder = []; // thrown up by the skis
     let snowfall = [];
+    // A few birds, crossing the valley in a loose line every now and then.
+    const flock = Array.from({ length: 6 }, (_, i) => ({ back: i * 1.5 + random(0, 0.7), up: Math.abs(i - 1.6) * 0.55 + random(-0.2, 0.2), beat: random(0, 6.28), size: random(0.8, 1.15) }));
     let settled = null; // a picture of the finished line, so that it costs nothing to show
     let time = still ? 60000 : -WAIT;
     let before = 0;
@@ -321,6 +325,41 @@
       }
     }
 
+    function drawBird(x, y, wing, beat) {
+      const lift = Math.sin(beat) * 0.55 + 0.12;
+      const tip = y - lift * wing;
+      const bend = y - lift * wing * 0.9 - wing * 0.2;
+      // Two pointed wings with a small body between them.
+      ctx.beginPath();
+      ctx.moveTo(x - wing, tip);
+      ctx.quadraticCurveTo(x - wing * 0.42, bend, x, y - wing * 0.05);
+      ctx.quadraticCurveTo(x + wing * 0.42, bend, x + wing, tip);
+      ctx.quadraticCurveTo(x + wing * 0.36, bend + wing * 0.30, x, y + wing * 0.16);
+      ctx.quadraticCurveTo(x - wing * 0.36, bend + wing * 0.30, x - wing, tip);
+      ctx.fill();
+    }
+
+    function drawBirds(now) {
+      const t = (time - END * 0.75) % BIRDS / CROSSING;
+      if (time < END * 0.75 || t > 1) return;
+      const { width, height, water, narrow } = stage;
+      const wing = Math.max(6, Math.min(height * 0.0115, 13));
+      const spread = wing * 3.4;
+      ctx.fillStyle = '#1c2b42';
+      flock.forEach((bird) => {
+        const x = mix(-spread, width + spread * 11, t) - bird.back * spread;
+        const y = water - height * ((narrow ? 0.12 : 0.15) + 0.07 * t) - bird.up * spread + Math.sin(now / 1500 + bird.beat) * wing * 0.6;
+        // Some wing beats, then a glide.
+        const glide = smooth(0.1, 0.6, Math.sin(now / 1900 + bird.beat));
+        const beat = mix(now / 135 + bird.beat, 0.35, glide > 0.98 ? 1 : 0);
+        const size = wing * bird.size;
+        ctx.globalAlpha = 0.88;
+        drawBird(x, y, size, beat);
+        ctx.globalAlpha = 0.22;
+        drawBird(x, 2 * water - y, size, beat + Math.PI);
+      });
+    }
+
     function draw(now, step) {
       scroll += (scrolled() - scroll) * (still ? 1 : 1 - Math.exp(-step * 16.7 / 90));
       const gone = smooth(LEAVE[0], LEAVE[1], scroll);
@@ -331,6 +370,7 @@
       drawShore(gone);
       drawLine(step, gone, now);
       if (still) return;
+      drawBirds(now);
       if (time > 0 && time < END + 1600) drawRide(step, now);
       powder = powder.filter((part) => time - part.born < 900);
       powder.forEach((part) => {
