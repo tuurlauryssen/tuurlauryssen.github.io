@@ -7,14 +7,10 @@ window.INSPIRE_HOME_CONTENT = {
   hero: {
     tagline: 'Jouw aandacht waard.'
   },
-  quote: {
-    quotes: [
-      '"Iedereen vecht om mijn aandacht. Bijna niemand vraagt me om na te denken."',
-      '"Sommige mensen noemen het geluk. Ik noem het serendipiteit. Het soort dat gebeurt wanneer je oprecht nieuwsgierig bent naar de mensen om je heen."',
-      '"Ik heb vijf jaar techniek gestudeerd. Niemand heeft me gewaarschuwd dat mensen begrijpen moeilijker zou zijn."',
-      '"Hoe meer ik leer, hoe meer ik besef hoeveel ik nog niet weet. Vroeger stoorde me dat. Nu is het het punt."'
-    ],
-    author: 'Tuur Lauryssen, oprichter'
+  // The eyes on the homepage turn into these two lines.
+  about: {
+    name: 'Ik ben Tuur.',
+    text: 'Ik zoek ideeën die je aandacht waard zijn.'
   },
   subscribe: {
     title: 'Mis de volgende niet.'

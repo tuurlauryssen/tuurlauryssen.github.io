@@ -88,10 +88,13 @@ nav div { display: flex; gap: clamp(18px, 2.4vw, 36px); }
 .story:first-child:nth-last-child(odd) h3 { font-size: clamp(26px, 2.9vw, 50px); letter-spacing: -0.04em; line-height: 1.02; }
 .story:hover h3, .card:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
 
-.about img { grid-column: 1 / span 4; width: 100%; }
-.about div { grid-column: 5 / -1; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
-.about blockquote { margin: 0; min-height: 4.2em; font-size: clamp(28px, 4vw, 66px); font-weight: 500; letter-spacing: -0.045em; line-height: 1.04; }
-.about p { order: 2; margin: 0; color: var(--soft); }
+.about { padding: 0 var(--gutter) var(--space); }
+.about canvas { display: none; width: calc(100% + 2 * var(--gutter)); height: min(clamp(330px, 46vw, 780px), 84vh); margin: 0 calc(-1 * var(--gutter)); }
+.about h2, .about p { max-width: 12em; font-size: clamp(40px, 8vw, 130px); font-weight: 500; letter-spacing: -0.045em; line-height: 1; }
+.about p { margin: 0; }
+/* While the eyes are running, the same words stay available to screen readers. */
+.about.live canvas { display: block; }
+.about.live h2, .about.live p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* ---------- Forms ---------- */
 input, textarea { width: 100%; padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); background: none; }
@@ -198,16 +201,12 @@ footer div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 760px) {
-  .about img, .about div, .subscribe,
+  .subscribe,
   .contact h2, .contact-topics, .contact-form, .card .meta, .card h2, .card-image { grid-column: 1 / -1; grid-row: auto; }
   .card .meta { margin-bottom: 8px; }
   .formats { grid-template-columns: minmax(0, 1fr); row-gap: 72px; }
   .format + .format { padding-top: 20px; border-top: 1px solid var(--line); }
   .format + .format::before { display: none; }
-  .about img { width: 62%; }
-  .about div { margin-top: 28px; }
-  .about p { order: 0; }
-  .about blockquote { min-height: 0; }
   .contact-topics { margin-bottom: 20px; }
   .contact-form { grid-template-columns: minmax(0, 1fr); }
   .contact-form .button { justify-self: stretch; }

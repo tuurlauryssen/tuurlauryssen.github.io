@@ -23,6 +23,7 @@ flowchart LR
   R --> J4["assets/js/page-config-nl.js<br/>Dutch strings"]:::js
   R --> J6["assets/js/landscape.js<br/>homepage opening (WebGL)"]:::js
   R --> J7["assets/js/skier.js<br/>tagline written in snow"]:::js
+  R --> J8["assets/js/eyes.js<br/>introduction: eyes into words"]:::js
   R --> J5["components/home-content(.nl).js<br/>editable homepage copy"]:::js
   R --> D1["assets/data/posts.json + posts-data.js<br/>post manifest"]:::data
   R --> D2["assets/data/authors.json"]:::data
@@ -44,7 +45,7 @@ flowchart TB
 
   subgraph Home["🏠 index.html / nl/index.html"]
     direction LR
-    h0["home-content(.nl).js"]:::data --> h1b["page-config-nl.js<br/>(NL only)"]:::cfg --> h1["site-config.js"]:::cfg --> h2["main.js"]:::core --> h3["posts-data.js"]:::data --> h4["beehiiv.js"]:::core --> h5["home.js<br/>copy + attention counter"]:::core --> h6["quote-rotate.js"]:::core --> h7["skier.js"]:::core --> h8["landscape.js"]:::core
+    h0["home-content(.nl).js"]:::data --> h1b["page-config-nl.js<br/>(NL only)"]:::cfg --> h1["site-config.js"]:::cfg --> h2["main.js"]:::core --> h3["posts-data.js"]:::data --> h4["beehiiv.js"]:::core --> h5["home.js<br/>copy + attention counter"]:::core --> h6["eyes.js<br/>eyes that turn into words"]:::core --> h7["skier.js"]:::core --> h8["landscape.js"]:::core
   end
   subgraph Blog["🗂️ blog.html / nl/blog.html"]
     direction LR
