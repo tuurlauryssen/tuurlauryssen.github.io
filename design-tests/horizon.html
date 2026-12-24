@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Inspire, the horizon</title>
+<meta name="claude:search" content="Test homepage for the Inspire newsletter. A full-screen moving landscape of misty mountains, pines and a lake; scrolling takes it from sunrise through daylight to a starry night, with very little text.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;background:#1d2f45}
+body{margin:0;color:#fff;font:500 17px/1.45 Geist,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a,button{color:inherit}:focus-visible{outline:2px solid #fff;outline-offset:4px}
+#gl{position:fixed;inset:0;width:100%;height:100vh;height:100lvh}
+header{position:fixed;z-index:4;inset:0 0 auto;display:flex;justify-content:space-between;padding:18px clamp(16px,3vw,40px)}
+header a,header button{display:inline-flex;align-items:center;min-height:44px;border:0;background:none;padding:0 6px;font:500 16px Geist,sans-serif;text-decoration:none;cursor:pointer}
+header div{display:flex;gap:14px}
+header .cta,.go,form button{background:#fff;color:#10202c;border-radius:99px;padding:0 22px;transition:transform .3s}
+header .cta:hover,.go:hover,form button:hover{transform:scale(1.05)}
+main,footer{position:relative}
+section{min-height:100vh;min-height:100svh;display:grid;justify-items:center;text-align:center;padding:0 16px}
+#top{align-content:end;padding-bottom:7vh}
+h1{position:absolute;margin:0;top:26vh;font-size:20vw;line-height:1;font-weight:600;letter-spacing:-.06em}
+.gl h1{opacity:0}
+#top p{margin:0;font-size:clamp(20px,1.9vw,28px);letter-spacing:-.02em}
+h2{margin:0;font-weight:500;font-size:clamp(42px,7.2vw,116px);line-height:.98;letter-spacing:-.055em;text-wrap:balance;max-width:12em;text-shadow:0 0 50px rgba(8,30,50,.35)}
+#story{align-content:start;padding-top:19vh;gap:34px;margin-top:55vh}
+.go{display:inline-flex;align-items:center;min-height:58px;padding:0 30px;text-decoration:none}
+#join{align-content:start;padding-top:22vh;gap:34px;margin-top:55vh}
+form{display:flex;width:min(500px,100%);padding:7px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4)}
+form:focus-within{background:rgba(255,255,255,.26);border-color:#fff}
+input{flex:1;border:0;background:none;color:#fff;font:400 17px Geist,sans-serif;padding:0 18px;min-height:50px;outline:0}input:focus-visible{outline:0}input::placeholder{color:#e3ebf5}
+form button{border:0;font:500 16px Geist,sans-serif;cursor:pointer}
+#note{margin:0;min-height:1.5em}
+footer{display:flex;justify-content:space-between;padding:20px clamp(16px,3vw,40px);font-size:15px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header><a href="#top">Inspire</a><div><button id="lang" data-nl="EN">NL</button><a class="cta" href="#join" data-nl="Schrijf je in">Subscribe</a></div></header>
+<main><section id="top"><h1>Inspire</h1><p data-nl="Jouw aandacht waard.">Worth your attention.</p></section>
+<section id="story"><h2 data-nl="AI valt op. Mensen worden aangenomen.">AI gets noticed. People get hired.</h2><a class="go" target="_blank" rel="noopener" href="https://tuurlauryssen.com/posts/explained/en/1-ai-might-get-you-noticed-but-people-skills-get-you-hired.html" data-nl="Lees het verhaal">Read the story</a></section>
+<section id="join"><h2 data-nl="Blijf kijken.">Keep looking up.</h2><form id="form"><input id="email" type="email" required aria-label="Email" placeholder="your@email.com"><button data-nl="Schrijf je in">Subscribe</button></form><p id="note" role="status"></p></section></main>
+<footer><span>Tuur Lauryssen</span><span>2026</span></footer>
+<script src="shared.js"></script>
+<script>
+{
+const cv=document.getElementById('gl'),gl=cv.getContext('webgl',{antialias:false}),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// k = time of day: 0 sunrise, .5 daylight, 1 night
+const FS=`precision highp float;uniform vec2 R,M;uniform float T,K,S;uniform sampler2D X;
+float h1(float n){return fract(sin(n*127.1)*43758.5453);}
+float h2(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
+float rg(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*(1.-abs(ns(p)*2.-1.));p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.48;}return s;}
+vec3 k3(vec3 a,vec3 b,vec3 c,vec3 d){return K<.5?mix(a,b,smoothstep(0.,.42,K)):K<.78?mix(b,c,smoothstep(.55,.78,K)):mix(c,d,smoothstep(.78,.96,K));}
+float RF=1.;
+float pine(float x,float y,float sc,float sd,float tp){float t=0.;for(int j=0;j<2;j++){float q=x*sc+float(j)*.5,c=floor(q),r=h1(c+sd+float(j)*17.),f=fract(q)-.5+(r-.5)*.3;
+  float ht=(.55+.75*r)*2.6/sc*tp+.0001,v=y/ht;float w=(1.-v)*.36*sqrt(tp)*(.62+.38*fract(-v*7.+r));w+=(ns(vec2(q*22.,y*sc*14.))-.5)*.09*(1.-v);t=max(t,step(v,1.)*smoothstep(.03,-.03,abs(f)-w));}return t;}
+vec3 scene(vec2 p){float y=max(p.y,0.);
+ vec3 zen=k3(vec3(.13,.26,.45),vec3(.07,.33,.62),vec3(.16,.16,.36),vec3(.012,.025,.075));
+ vec3 hor=k3(vec3(1.,.66,.46),vec3(.66,.85,.95),vec3(1.,.47,.33),vec3(.09,.17,.30));
+ vec3 lit=k3(vec3(1.,.72,.50),vec3(1.,.96,.88),vec3(1.,.50,.36),vec3(.42,.55,.80));
+ vec3 dk=k3(vec3(.07,.13,.20),vec3(.05,.17,.18),vec3(.08,.07,.15),vec3(.008,.017,.04));
+ float nt=smoothstep(.78,.97,K);
+ vec3 c=mix(hor,zen,pow(clamp(y/.68,0.,1.),.62));
+ vec2 sun=vec2(mix(.30,-.34,K/.8),.13+.62*sin(clamp(K/.8,0.,1.)*3.1416)-smoothstep(.62,.84,K)*.3);
+ float ds=distance(p,sun);c+=lit*(exp(-ds*4.2)*.42+exp(-ds*16.)*.5)*(1.-nt);c=mix(c,vec3(1.25,1.2,1.08),smoothstep(.041,.037,ds)*(1.-nt));
+ vec2 sp=p*vec2(95.);vec2 si=floor(sp);float st=h2(si+3.7);vec2 so=fract(sp)-.5-(vec2(h2(si+1.1),h2(si+9.2))-.5)*.6;
+ c+=nt*step(.90,st)*smoothstep(.13,.0,length(so))*(.45+.55*sin(T*1.4+st*400.))*smoothstep(.05,.35,y);
+ c+=nt*vec3(.16,.20,.34)*pow(fb(p*vec2(2.2,2.2)+vec2(p.y*2.6,7.)),2.6)*smoothstep(.1,.5,y)*1.5;
+ vec2 mo=vec2(R.x/R.y*.36,.56);float dm=distance(p,mo+vec2(0.,-.3*(1.-nt)));float md=smoothstep(.040,.0375,dm);c+=nt*(vec3(.35,.45,.65)*exp(-dm*7.)*.55);c=mix(c,vec3(.94,.95,.92)*(.82+.22*fb(p*30.)),md*nt);
+ vec2 cp=vec2(p.x/(y+.22),1.6/(y+.22));float cl=fb(cp*vec2(.9,1.5)+vec2(T*.022,0.));float cm=smoothstep(.47,.78,cl)*smoothstep(.04,.2,y);
+ float cs=clamp((cl-fb(cp*vec2(.9,1.5)+vec2(T*.022+.12,.14)))*4.+.55,0.,1.);
+ c=mix(c,mix(mix(hor,zen,.45),mix(lit,vec3(1.),.25),cs)*mix(1.,.35,nt),cm*mix(.8,.45,nt)*smoothstep(.03,.12,ds+nt));
+ // the name stands behind the mountains and sinks away on scroll
+ float asp=R.x/R.y,tw=asp*.92,th=tw*.25*(asp<.8?1.9:1.);vec2 q=vec2(p.x/tw+.5,(p.y-.235-(asp<.8?.05:0.)+S*.62)/th);
+ if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.)c=mix(c,vec3(1.,.985,.95),texture2D(X,vec2(q.x,1.-q.y)).r*.97*RF);
+ for(int i=0;i<4;i++){float f=float(i),z=f/3.;float fr=mix(1.7,3.1,z),am=mix(.66,.24,z),x=p.x+M.x*(.008+.03*z)+f*7.31;
+  float ed=am*pow(rg(vec2(x*fr*.62,f*3.1+2.)),1.75)*(.66+.14*abs(p.x)/max(asp*.5,.35))+.012;
+  if(y<ed+.004){vec2 g=vec2(x*fr*2.6,(y-ed*.55)*fr*3.4);float a=rg(g+f),b=rg(g+vec2(.10*sign(sun.x-p.x),.09)+f);
+   float sh=clamp((a-b)*3.1+.46,0.,1.);vec3 m=mix(dk*1.25,mix(dk,lit,.62)*mix(1.,.30,nt),sh*mix(1.,.55,z));
+   float sn=smoothstep(.13,.27,y+(a-.5)*.13)*(1.-z)*smoothstep(.3,.62,sh);m=mix(m,mix(lit,vec3(1.),.45)*mix(1.,.34,nt),sn*.85);
+   vec3 hz=mix(hor,zen,.24);m=mix(m,hz,mix(.62,.12,z));
+   float mist=exp(-y*mix(15.,30.,z))*(.55+.6*fb(vec2(p.x*2.6+T*.028*(1.+f*.4)+f*5.,y*9.)));m=mix(m,mix(hz,lit,.22*(1.-nt)),clamp(mist,0.,1.)*.92);
+   c=mix(c,m,smoothstep(.0025,-.0005,y-ed));}}
+ float px=p.x+M.x*.055,sb=smoothstep(.05,.62,abs(p.x)/max(asp*.5,.3));float lo=.055*sb*(.6+.8*ns(vec2(px*4.,3.)));
+ float t1=max(step(y,lo*.8),pine(px,y-lo*.8,26.,3.,smoothstep(.0,.40,sb)));c=mix(c,mix(dk*1.1,hor,.20*(1.-nt)+.03),t1*step(.001,sb));
+ float px2=p.x+M.x*.085,sb2=smoothstep(.42,1.02,abs(p.x)/max(asp*.5,.2));float lo2=.085*sb2;
+ float t2=max(step(y,lo2),pine(px2,y-lo2*.9,13.,41.,smoothstep(.0,.34,sb2))*step(.004,sb2));c=mix(c,dk*.55,t2*step(.004,sb2));
+ return c;}
+void main(){vec2 p=vec2((gl_FragCoord.x-.5*R.x)/R.y,gl_FragCoord.y/R.y-.27);vec3 c;
+ if(p.y>0.)c=scene(p);else{RF=.4;float d=-p.y,z=1./(d+.035);vec2 w=vec2(p.x*z*2.2,z*3.4);float a=ns(w+vec2(T*.25,T*.55))+.5*ns(w*2.3+vec2(-T*.4,T*.8))-.75,b=ns(w*vec2(.35,1.)+vec2(9.,T*.35))-.5;
+  c=scene(vec2(p.x+a*.05*d*1.9+b*.008,d*1.06+(a*.085+b*.05)*d+.001));
+  vec3 deep=k3(vec3(.06,.14,.22),vec3(.03,.19,.27),vec3(.07,.07,.17),vec3(.008,.02,.05));c=mix(c*.93,deep,smoothstep(.0,.30,d)*.58);
+  c+=smoothstep(.30,.62,a)*c*.35*smoothstep(.0,.05,d);c=mix(c,c*1.35+.02,exp(-d*160.)*.6);}
+ vec2 v=gl_FragCoord.xy/R-.5;c*=1.-dot(v,v)*.42;c+=(h2(gl_FragCoord.xy+fract(T))-.5)*.022;gl_FragColor=vec4(c,1.);}`;
+if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);const U=n=>gl.getUniformLocation(pr,n),u={R:U('R'),M:U('M'),T:U('T'),K:U('K'),S:U('S')};
+gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+function word(){const c=document.createElement('canvas');c.width=2048;c.height=512;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,2048,512);x.fillStyle='#fff';x.font='600 400px Geist,Arial';x.letterSpacing='-20px';
+  let b=x.measureText('INSPIRE');const l=b.actualBoundingBoxLeft,w=l+b.actualBoundingBoxRight,h=b.actualBoundingBoxAscent;x.setTransform(2030/w,0,0,500/h,9+l*2030/w,506);x.fillText('INSPIRE',0,0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c)}
+// Resolution adapts so the picture stays smooth on slower phones and laptops.
+let q=Math.min(devicePixelRatio||1,1.5),mx=0,mt=0,k=0,s=0,prev=0,slow=0,n=0;
+function size(){cv.width=Math.round(cv.clientWidth*q);cv.height=Math.round(cv.clientHeight*q);gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(u.R,cv.width,cv.height)}
+addEventListener('pointermove',e=>mt=e.clientX/innerWidth*2-1);
+function frame(ms){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight),e=still?1:.09;
+  k+=(scrollY/max-k)*e;s+=(scrollY/innerHeight-s)*(still?1:.16);mx+=(mt-mx)*.04;
+  if(prev&&ms-prev<400){slow+=ms-prev;if(++n===40){if(slow/n>26&&q>.55){q=Math.max(.55,q*.8);size()}slow=n=0}}prev=ms;
+  gl.uniform1f(u.T,still?20:20+ms/1000);gl.uniform1f(u.K,k);gl.uniform1f(u.S,s);gl.uniform2f(u.M,still?0:mx,0);gl.drawArrays(gl.TRIANGLES,0,3);requestAnimationFrame(frame)}
+document.fonts.load('600 100px Geist').catch(()=>{}).then(()=>{word();size();document.body.classList.add('gl');addEventListener('resize',size);requestAnimationFrame(frame)});
+}}
+}
+</script></body></html>

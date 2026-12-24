@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Inspire design tests</title>
-<meta name="claude:search" content="Three interactive test homepages for the Inspire newsletter, side by side in one viewer with tabs: The eye, The pile and The liquid. A design comparison or style picker.">
+<meta name="claude:search" content="Four interactive test homepages for the Inspire newsletter, side by side in one viewer with tabs: The horizon, The eye, The pile and The liquid. A design comparison or style picker.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<style>*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:#111;font:600 15px system-ui,sans-serif}
-nav{display:flex;justify-content:center;gap:4px;padding:6px}nav a{color:#fff;text-decoration:none;padding:0 18px;min-height:44px;display:flex;align-items:center;border-radius:99px}nav a[aria-current]{background:#fff;color:#111}nav a:focus-visible{outline:3px solid #8dffcf}
+<style>*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:#111;font:600 14px system-ui,sans-serif}
+nav{display:flex;justify-content:center;gap:4px;padding:6px}nav a{color:#fff;text-decoration:none;padding:0 clamp(9px,2vw,18px);white-space:nowrap;min-height:44px;display:flex;align-items:center;border-radius:99px}nav a[aria-current]{background:#fff;color:#111}nav a:focus-visible{outline:3px solid #8dffcf}
 iframe{flex:1;border:0;width:100%;background:#111}</style></head><body>
-<nav aria-label="Designs"><a href="#eye">The eye</a><a href="#gravity">The pile</a><a href="#liquid">The liquid</a></nav><iframe id="view" title="Test homepage"></iframe>
-<script>{const show=()=>{const k=['eye','gravity','liquid'].includes(location.hash.slice(1))?location.hash.slice(1):'eye';document.getElementById('view').src=k+'.html';document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};addEventListener('hashchange',show);show()}</script></body></html>
+<nav aria-label="Designs"><a href="#horizon">The horizon</a><a href="#eye">The eye</a><a href="#gravity">The pile</a><a href="#liquid">The liquid</a></nav><iframe id="view" title="Test homepage"></iframe>
+<script>{const show=()=>{const k=['horizon','eye','gravity','liquid'].includes(location.hash.slice(1))?location.hash.slice(1):'horizon';document.getElementById('view').src=k+'.html';document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};addEventListener('hashchange',show);show()}</script></body></html>
