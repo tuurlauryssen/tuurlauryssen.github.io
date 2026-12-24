@@ -19,8 +19,8 @@ static float g(int x,int y,int s,float fx,float fy){float a=hsh(x,y,s)*(6.283185
 static float pn(float x,float y,int s){int i=floorf(x),j=floorf(y);float u=x-i,v=y-j,a=u*u*u*(u*(u*6-15)+10),b=v*v*v*(v*(v*6-15)+10);float p=g(i,j,s,u,v),q=g(i+1,j,s,u-1,v),r=g(i,j+1,s,u,v-1),t=g(i+1,j+1,s,u-1,v-1);return 1.5f*(p+(q-p)*a+(r-p)*b+(p-q-r+t)*a*b);}
 static float fbm(float x,float y,int o,int s){float a=.5,t=0;for(int i=0;i<o;i++){t+=a*pn(x,y,s+i);float n=1.6f*x+1.2f*y;y=-1.2f*x+1.6f*y;x=n;a*=.5f;}return t;}
 static float bl(float*M,float x,float z){float u=(x+10)/C,v=z/C;if(u<1)u=1;if(v<1)v=1;if(u>W-3)u=W-3;if(v>D-3)v=D-3;int i=u,j=v;u-=i;v-=j;float*p=M+(size_t)j*W+i;return (p[0]*(1-u)+p[1]*u)*(1-v)+(p[W]*(1-u)+p[W+1]*u)*v;}
-static const V L={.760f,.420f,-.496f}; static const V SUN={3.95f,3.20f,2.35f}, AMB={.26f,.39f,.66f};
-static V skyh(float px){float s=ss(-1.1f,1.0f,px);return mx(v3(.42f,.58f,.78f),v3(.95f,.80f,.62f),s);}
+static const V L={.760f,.420f,-.496f}; static const V SUN={4.05f,3.62f,3.00f}, AMB={.22f,.38f,.72f};
+static V skyh(float px){float s=ss(-1.1f,1.0f,px);return mx(v3(.60f,.74f,.90f),v3(.84f,.90f,.96f),s);}
 static V haze(V c,float d,float h,float px,float lit){float k=1-expf(-fmaxf(0,d-1.0f)*(.016f+.040f*expf(-h*3.0f)));V a=skyh(px);a=mx(a,v3(.46f,.50f,.62f),ss(.1f,1.6f,h)*.65f);return mx(c,a,k);}
 static float tone(float x){x*=.86f;x=(x*(2.51f*x+.03f))/(x*(2.43f*x+.59f)+.14f);return powf(cl(x),1/2.2f);}
 /* ---- conifer sprites ---- */
@@ -66,10 +66,10 @@ int main(int c,char**v){FILE*f;if(c<2){/* any argument: clouds only */size_t N=(
    float e=C*.75f,e2=.0016f;V n;float gx=(bl(H,x+e,z)-bl(H,x-e,z))/(2*e),gz=(bl(H,x,z+e)-bl(H,x,z-e))/(2*e);float slope=sqrtf(gx*gx+gz*gz);
    float rough=.25f+.75f*ss(.45f,1.1f,slope);float b0=fbm(x*60,z*60+h*50,5,200),b1=fbm((x+e2)*60,z*60+h*50,5,200),b2=fbm(x*60,(z+e2)*60+h*50,5,200);
    float nx=-gx-(b1-b0)/e2*.0055f*rough,nz=-gz-(b2-b0)/e2*.0055f*rough;n=nrm(v3(nx,1,nz));
-   float st=fbm(x*3+h*2,h*26+z*1.5f+x*2,4,300),br=fbm(x*14,z*14,4,320);V rock=mx(v3(.042f,.046f,.056f),v3(.150f,.146f,.148f),cl(.5f+st*.9f+b0*.55f));
+   float st=fbm(x*3+h*2,h*26+z*1.5f+x*2,4,300),br=fbm(x*14,z*14,4,320);V rock=mx(v3(.022f,.028f,.040f),v3(.082f,.086f,.100f),cl(.5f+st*.9f+b0*.55f));
    V grass=sc(mx(v3(.026f,.060f,.016f),v3(.085f,.125f,.034f),cl(.35f+br*.9f+h*.45f)),.35f+.65f*ss(1.2f,2.4f,z));V scree=mx(v3(.17f,.15f,.135f),v3(.27f,.235f,.205f),cl(.5f+b0));
    V co=mx(grass,scree,ss(.62f,1.15f,h+br*.25f));co=mx(co,rock,ss(.55f,.95f,slope+b0*.35f+br*.15f));
-   float fl=ss(1.2f,3.6f,logf(1+bl(F,x,z)));float sn=ss(.70f,1.12f,h+br*.42f+.20f*fl)*ss(1.86f,1.20f,slope+b0*.55f-.62f*ss(1.1f,2.2f,h)-.22f*fl);sn=ss(.20f,.58f,sn);co=mx(co,v3(.92f,.935f,.96f),sn);
+   float fl=ss(1.2f,3.6f,logf(1+bl(F,x,z)));float sn=ss(.62f,.98f,h+br*.34f+.22f*fl)*ss(1.95f,1.42f,slope+b0*.16f-.50f*ss(1.1f,2.2f,h)-.30f*fl);sn=ss(.05f,.30f,sn);co=mx(co,v3(.97f,.98f,1.0f),sn);
    float sh=bl(SH,x,z),ao=bl(AO,x,z);float nl=cl(dt(n,L));if(sn>0)nl=nl*(1-.25f*sn)+.25f*sn*sqrtf(nl);
    V lt=add(sc(SUN,nl*sh),add(sc(AMB,ao*(.55f+.45f*n.y)*1.05f),sc(v3(.30f,.19f,.13f),ao*cl(.4f-.6f*n.z)*.55f)));V o=mul(co,lt);o=haze(o,z,h,p,1);
    for(int y=yy;y<top;y++){float*q=im+((size_t)y*iw+X)*4;q[0]=o.x;q[1]=o.y;q[2]=o.z;q[3]=1;dep[(size_t)y*iw+X]=z;}top=yy;}}

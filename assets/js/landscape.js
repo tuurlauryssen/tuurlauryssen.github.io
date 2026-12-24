@@ -18,9 +18,9 @@ float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=mat2(1.6,1.2,
 float asp,hw,tall;
 // everything above the waterline; p is in screen heights, 0,0 is the middle of the far shore
 vec3 scene(vec2 p,float word){float y=max(p.y,0.);
- vec3 hor=mix(vec3(.66,.84,.95),vec3(1.,.87,.70),smoothstep(-hw*1.2,hw,p.x));
- vec3 c=mix(hor,vec3(.40,.68,.90),smoothstep(.02,.26,y));c=mix(c,vec3(.05,.30,.62),smoothstep(.14,.74,y));
- float glow=distance(p*vec2(1.,1.5),vec2(hw*.92,.10));c+=vec3(.26,.17,.05)*exp(-glow*3.6);
+ vec3 hor=vec3(.93,.97,1.);
+ // the sky is the white of the page, with a breath of blue behind the mountain so that its snow stands out
+ vec3 c=mix(vec3(1.),vec3(.62,.82,.95),exp(-pow(p.x/min(hw*.80,.72),2.))*exp(-pow((y-.20)/.20,2.)));
  // the word starts in the sky, just above the summit (at .42 of the mountain's scale z)
  float z=max(mix(.84,.96,tall),hw/1.18),base=.42*z+.012,wide=asp*mix(.58,.76,tall),th=min(wide*mix(.178,.215,tall),K-base),tw=min(wide,th/.170);
  vec2 w=vec2(p.x/tw+.5,(p.y-base+S)/th);
@@ -28,16 +28,16 @@ vec3 scene(vec2 p,float word){float y=max(p.y,0.);
  vec2 e=abs(w-.5);float behind=max((1.-smoothstep(.46,.56,e.x))*(1.-smoothstep(.40,.74,e.y)),smoothstep(.60,.68,y));
  vec2 q=vec2(p.x/3.0+.5+T*.0042-M*.002,1.-y/.98);
  q+=(vec2(fb(p*2.4+T*.022),fb(p*2.4+9.-T*.018))-.47)*vec2(.018,.030);
- q.x=1.-abs(mod(q.x,2.)-1.);vec4 k=texture2D(C,q);float lum=dot(k.rgb,vec3(.3,.5,.2));vec3 white=mix(vec3(.66,.77,.90),vec3(1.),smoothstep(.20,.66,lum));c=mix(c,white*mix(1.,.84,smoothstep(.54,.72,y)),smoothstep(.0,.72,k.a)*mix(.97,.42,behind));
+ q.x=1.-abs(mod(q.x,2.)-1.);vec4 k=texture2D(C,q);float lum=dot(k.rgb,vec3(.3,.5,.2));vec3 white=mix(vec3(.80,.88,.95),vec3(1.),smoothstep(.24,.62,lum));c=mix(c,mix(white,vec3(1.),smoothstep(.34,.52,y)),smoothstep(.0,.72,k.a)*mix(.97,.42,behind));
  // the mountain, with cloud shadows sliding over it
  vec2 m=vec2((p.x+M*.004)/z,y/z/.46667);
  if(m.y<1.&&abs(m.x)<E){vec4 r=texture2D(P,vec2(m.x/E*.5+.5,1.-m.y));
   float sun=smoothstep(.34,.60,fb(vec2(m.x*2.6-T*.055,m.y*1.6+T*.012)));c=mix(c,r.rgb*mix(vec3(.60,.70,.86),vec3(1.12,1.10,1.06),sun),r.a);}
  // the word slides down in front of the mountain, behind the mist and the pines
- if(w.x>0.&&w.x<1.&&w.y>0.&&w.y<1.)c=mix(c,vec3(1.,.985,.955),texture2D(X,vec2(w.x,1.-w.y)).r*word);
+ if(w.x>0.&&w.x<1.&&w.y>0.&&w.y<1.)c=mix(c,vec3(.035,.115,.235),texture2D(X,vec2(w.x,1.-w.y)).r*word);
  // morning mist over the far shore
  float mi=exp(-y*17.)*(.30+.95*fb(vec2(p.x*2.4+T*.060,y*10.-T*.022)))+exp(-pow((y-.075)*26.,2.))*.42*smoothstep(.40,.75,fb(vec2(p.x*1.7-T*.022,y*7.+3.)));
- c=mix(c,mix(hor,vec3(.95,.97,1.),.55),clamp(mi,0.,1.)*.66);
+ c=mix(c,vec3(.95,.98,1.),clamp(mi,0.,1.)*.66);
  // pines on both banks, moving a little in the wind
  float ts=mix(.94,.74,tall),wd=.64*ts,wy=y/(.48*ts);if(wy<1.){float gust=.45+.9*ns(vec2(p.x*1.3-T*.35,T*.12));
   float sw=(sin(T*1.25+p.x*12.)+.40*sin(T*2.7+p.x*25.))*.0165*gust*pow(wy,1.4);
@@ -45,7 +45,7 @@ vec3 scene(vec2 p,float word){float y=max(p.y,0.);
   if(u>0.&&u<.998){vec4 t=texture2D(F,vec2(a<b?u*.5:1.-u*.5,1.-wy));c=mix(c,t.rgb,t.a);}}
  return c;}
 void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-.5*R.x)/R.y,(gl_FragCoord.y-O)/R.y-.27);vec3 c;
- if(p.y>0.)c=scene(p,.94);
+ if(p.y>0.)c=scene(p,.98);
  else{float d=-p.y,z=1./(d+.030);vec2 w=vec2(p.x*z*1.9,z*3.6);
   float a=fb(w+vec2(T*.14,T*.62))-.47,b=fb(w*vec2(.30,.8)+vec2(9.-T*.05,T*.22))-.47,gust=smoothstep(.42,.70,fb(vec2(p.x*1.6+T*.03,d*9.)));
   float am=mix(.35,1.,gust);vec2 o=vec2(a*.040*am+b*.012,(a*.30+b*.22)*am*(d+.02));c=vec3(0.);
@@ -56,7 +56,7 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
   float path=.22+.78*exp(-pow((p.x-hw*.42+a*.10)/(hw*.34),2.));
   for(int i=0;i<2;i++){float n=float(i);vec2 g=vec2(p.x*z*(7.+4.*n)+a*.5,log(d+.03)*(24.+9.*n)-T*(.16+.10*n)),q=floor(g),f=fract(g)-.5;float r=hs(q+n*31.),l=pow(max(0.,sin(T*(1.6+2.2*r)+r*90.)),14.);
    c+=vec3(1.,.98,.90)*step(.62,hs(q+7.+n*13.))*l*exp(-dot(f*vec2(1.,2.1),f*vec2(1.,2.1))*11.)*path*(.35+.65*gust)*smoothstep(.004,.04,d)*smoothstep(.46,.22,d)*1.1;}}
- vec2 v=vec2(gl_FragCoord.x/R.x-.5,max(p.y-.23,-.5));c=pow(c,vec3(.92,.94,.95))*1.03;c*=1.-dot(v,v)*.30;c+=(hs(gl_FragCoord.xy+fract(T))-.5)*.014;
+ vec2 v=vec2(gl_FragCoord.x/R.x-.5,max(p.y-.23,-.5));c=pow(c,vec3(.92,.94,.95))*1.03;c*=1.-dot(v,v)*.30*smoothstep(.02,-.10,p.y);c+=(hs(gl_FragCoord.xy+fract(T))-.5)*.014;
  // below the first screen the lake dissolves into the white page
  float end=-p.y-.27;if(end>-.04)c=mix(c,vec3(1.),smoothstep(.0,1.,(end+.03+(fb(vec2(p.x*1.8+T*.02,p.y*5.-T*.015))-.47)*.12*smoothstep(.27,.17,end))/.25));
  gl_FragColor=vec4(c,1.);}`;
