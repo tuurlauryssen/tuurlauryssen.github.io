@@ -33,7 +33,7 @@ vec3 scene(vec2 p,float word){float y=max(p.y,0.);
  vec2 m=vec2((p.x+M*.004)/z,y/z/.46667);
  if(m.y<1.&&abs(m.x)<E){vec4 r=texture2D(P,vec2(m.x/E*.5+.5,1.-m.y));
   float sun=smoothstep(.34,.60,fb(vec2(m.x*2.6-T*.055,m.y*1.6+T*.012)));c=mix(c,r.rgb*mix(vec3(.60,.70,.86),vec3(1.12,1.10,1.06),sun),r.a);}
- // the word slides down in front of the mountain, behind the mist and the pines
+ // the word, in the --ink of style.css once graded, slides down in front of the mountain, behind the mist and the pines
  if(w.x>0.&&w.x<1.&&w.y>0.&&w.y<1.)c=mix(c,vec3(.035,.115,.235),texture2D(X,vec2(w.x,1.-w.y)).r*word);
  // morning mist over the far shore
  float mi=exp(-y*17.)*(.30+.95*fb(vec2(p.x*2.4+T*.060,y*10.-T*.022)))+exp(-pow((y-.075)*26.,2.))*.42*smoothstep(.40,.75,fb(vec2(p.x*1.7-T*.022,y*7.+3.)));

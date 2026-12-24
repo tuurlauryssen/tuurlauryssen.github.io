@@ -19,7 +19,7 @@ Public site for INSPIRE. This repo serves the homepage, archive, bilingual artic
 - `assets/js/skier.js`: the skier who writes the tagline (`hero.tagline` in the home content) in snow over the homepage opening; timing via `DOWN` and `ACROSS`, birds via `BIRDS` and `CROSSING`
 - `assets/js/eyes.js`: the introduction, where a pair of eyes made of dots turns into words, line by line; text via `about` in the home content, picture `assets/img/about/eyes.webp`, timing via `HOLD` and `MOVE`
 - `assets/js/ending.js`: the end of the homepage, where the attention counter rises from behind the mountain, drawn in dots; shares `assets/js/dots.js` with the eyes
-- Homepage colours: `--morning` and `--evening` in `assets/css/style.css`; `assets/img/dots.svg` is the dotted edge between them
+- Colours: one palette at the top of `assets/css/style.css` (`--ink`, `--soft`, `--morning`, `--evening`, `--white`, `--red`), which the scripts read too; `assets/img/dots.svg` is the dotted edge between two backgrounds
 - `assets/js/landscape.js`: the homepage opening. Layers the rendered mountain, pines and clouds from `assets/img/hero/` (made with `scripts/landscape/`) around INSPIRE and animates clouds, mist, light and water; calmness via `SPEED` and `SWAY`
 - `assets/js/beehiiv.js`: Beehiiv-related archive rendering
 - `assets/data/posts.json`: post manifest used by the site
