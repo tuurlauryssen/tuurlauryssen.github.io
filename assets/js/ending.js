@@ -20,7 +20,7 @@
   const base = document.currentScript.src.replace(/js\/ending\.js.*$/, 'img/hero/');
   // The same choice as in landscape.js, so that nothing is loaded twice.
   const small = matchMedia('(max-width: 760px) and (max-aspect-ratio: 3/4)').matches;
-  const INK = '#111';
+  const INK = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim(); // from style.css
   const FONT = '"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif';
   const PEAK = { x: small ? 0.525 : 0.509, y: 0.093 }; // where the summit is in the picture of the mountain
   const CHANGE = 320; // milliseconds for one digit to become the next

@@ -8,10 +8,10 @@
 */
 
 (function () {
-  // The same picture as in landscape.js: .stage is 1.28 screens tall and the
-  // waterline lies at 73% of a screen.
-  const SCREENS = 1.28;
-  const WATER = 0.73;
+  // The same picture as in landscape.js: .stage is 1.12 screens tall and the
+  // waterline lies at 80% of a screen.
+  const SCREENS = 1.12;
+  const WATER = 0.80;
   const WAIT = 1500; // milliseconds in which only the landscape is there
   const DOWN = 3600; // milliseconds from the summit to the lake
   const ACROSS = 3800; // and along the words
@@ -19,7 +19,8 @@
   const BIRDS = 38000; // the birds come back after this time
   const CROSSING = 21000; // and need this long to cross the picture
   const LEAVE = [0.05, 0.24]; // the wind takes the words in this part of a screen of scrolling
-  const SNOW = '#fffdf8';
+  const SNOW = '#fff';
+  const INK = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim(); // from style.css
   const JACKET = '#d8412f';
 
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -37,9 +38,9 @@
     puff.height = 64;
     const pen = puff.getContext('2d');
     const glow = pen.createRadialGradient(32, 32, 0, 32, 32, 32);
-    glow.addColorStop(0, 'rgba(255,253,248,1)');
-    glow.addColorStop(0.35, 'rgba(255,253,248,.75)');
-    glow.addColorStop(1, 'rgba(255,253,248,0)');
+    glow.addColorStop(0, 'rgba(255,255,255,1)');
+    glow.addColorStop(0.35, 'rgba(255,255,255,.75)');
+    glow.addColorStop(1, 'rgba(255,255,255,0)');
     pen.fillStyle = glow;
     pen.fillRect(0, 0, 64, 64);
     return puff;
@@ -151,7 +152,7 @@
     ctx.beginPath();
     ctx.arc(0.185 + down * 0.5, -0.915 + down * 1.3, 0.12, 2.9, 6.1);
     ctx.fill();
-    line('#141a26', 0.05, [0.20 + down * 0.5, -0.90 + down * 1.3], [0.29 + down * 0.5, -0.89 + down * 1.3]); // goggles
+    line(INK, 0.05, [0.20 + down * 0.5, -0.90 + down * 1.3], [0.29 + down * 0.5, -0.89 + down * 1.3]); // goggles
     ctx.restore();
   }
 
@@ -298,10 +299,10 @@
       const alpha = 0.8 * smooth(DOWN, DOWN + 300, time) * (1 - gone);
       if (until <= from || alpha <= 0.01) return;
       const glow = ctx.createLinearGradient(from, 0, until, 0);
-      glow.addColorStop(0, 'rgba(255,253,248,0)');
-      glow.addColorStop(0.12, 'rgba(255,253,248,.55)');
-      glow.addColorStop(0.9, 'rgba(255,253,248,.55)');
-      glow.addColorStop(1, 'rgba(255,253,248,0)');
+      glow.addColorStop(0, 'rgba(255,255,255,0)');
+      glow.addColorStop(0.12, 'rgba(255,255,255,.55)');
+      glow.addColorStop(0.9, 'rgba(255,255,255,.55)');
+      glow.addColorStop(1, 'rgba(255,255,255,0)');
       ctx.globalAlpha = alpha;
       ctx.fillStyle = glow;
       ctx.fillRect(from, water - 0.6, until - from, 2);
@@ -345,7 +346,7 @@
       const { width, height, water, narrow } = stage;
       const wing = Math.max(6, Math.min(height * 0.0115, 13));
       const spread = wing * 3.4;
-      ctx.fillStyle = '#1c2b42';
+      ctx.fillStyle = INK;
       flock.forEach((bird) => {
         const x = mix(-spread, width + spread * 11, t) - bird.back * spread;
         const y = water - height * ((narrow ? 0.12 : 0.15) + 0.07 * t) - bird.up * spread + Math.sin(now / 1500 + bird.beat) * wing * 0.6;

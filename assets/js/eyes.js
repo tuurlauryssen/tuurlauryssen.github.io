@@ -18,7 +18,7 @@
   const { mix, smooth, sheet, honeycomb } = window.INSPIRE_DOTS;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const base = document.currentScript.src.replace(/js\/eyes\.js.*$/, '');
-  const INK = '#111';
+  const INK = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim(); // from style.css
   const FONT = '"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif';
   const LINES = [...section.querySelectorAll('h2, p')].map((line) => line.textContent.trim());
   // How long the eyes and every line stay: longer lines get more time to read.

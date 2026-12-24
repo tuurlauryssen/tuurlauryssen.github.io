@@ -7,20 +7,26 @@
 
 /* ---------- Base ---------- */
 :root {
-  --ink: #111;
-  --soft: #666;
-  --line: #111;
+  /* The whole palette, taken from the landscape. Nothing on the site uses another colour,
+     except the landscape itself and the skier. --ink is also the colour of INSPIRE. */
+  --ink: #112646; /* navy: text, lines, buttons, dots, footer */
+  --soft: #3e4f6b; /* quieter text */
+  --morning: #eaf3fb;
+  --evening: #bfd9f2;
+  --white: #fff;
+  --red: #991e13; /* error messages */
+  --line: var(--ink);
   --gutter: clamp(20px, 3.2vw, 48px);
   /* Empty space beside everything below the menu; the content is at most 1240px wide. */
   --side: max(28px, 11vw, (100vw - 1240px) / 2);
   --gap: clamp(16px, 2vw, 32px);
-  --hair: rgba(17, 17, 17, 0.22);
+  --hair: rgba(17, 38, 70, 0.22);
   --space: clamp(96px, 12vw, 180px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: #fff; color: var(--ink); font: 400 17px/1.45 "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif; overflow-x: clip; }
+body { margin: 0; background: var(--white); color: var(--ink); font: 400 17px/1.45 "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif; overflow-x: clip; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 button, input, textarea { font: inherit; color: inherit; border-radius: 0; }
@@ -38,13 +44,13 @@ h2 { font-size: clamp(32px, 3.6vw, 56px); }
 
 .link { font-weight: 500; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .link:hover, nav a:hover, footer a:hover { text-decoration: none; }
-.button { min-height: 52px; padding: 0 28px; border: 1px solid var(--ink); background: var(--ink); color: #fff; font-weight: 500; white-space: nowrap; }
-.button:hover { background: #fff; color: var(--ink); }
+.button { min-height: 52px; padding: 0 28px; border: 1px solid var(--ink); background: var(--ink); color: var(--white); font-weight: 500; white-space: nowrap; }
+.button:hover { background: var(--white); color: var(--ink); }
 .meta, .meta-stats { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 0; }
 .meta { color: var(--soft); }
 .meta strong { font-weight: 400; }
 
-.skip-link { position: fixed; z-index: 20; top: 0; left: 0; padding: 14px 20px; background: var(--ink); color: #fff; transform: translateY(-110%); }
+.skip-link { position: fixed; z-index: 20; top: 0; left: 0; padding: 14px 20px; background: var(--ink); color: var(--white); transform: translateY(-110%); }
 .skip-link:focus { transform: none; }
 .progress-bar { position: fixed; z-index: 10; inset: 0 0 auto; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left; }
 .home .progress-bar { display: none; }
@@ -54,22 +60,23 @@ nav a, footer a { display: inline-flex; align-items: center; min-height: 44px; t
 nav a { font-weight: 500; }
 nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 5px; }
 nav div { display: flex; gap: clamp(18px, 2.4vw, 36px); }
-.home nav { position: absolute; z-index: 5; inset: 0 0 auto; color: #fff; }
+.home nav { position: absolute; z-index: 5; inset: 0 0 auto; }
 
 /* ---------- Homepage opening ---------- */
-/* The picture is 1.28 screens tall; its lower part fades into the page. */
-.stage { position: relative; height: 128vh; height: 128lvh; overflow: hidden; color: #fff; background: linear-gradient(#13509c, #6fb0e2 44%, #cfe8f2 54%, #2f5b3c 57%, #2a8a9c 74%, #fff 96%); }
+/* The picture is 1.12 screens tall; its lower part fades into the page. */
+.stage { position: relative; height: 112vh; height: 112lvh; overflow: hidden; color: var(--white); background: linear-gradient(var(--white) 20%, var(--morning) 48%, #4a6b80 72%, var(--evening) 84%, var(--white) 98%); }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s; }
 .stage canvas.is-ready { opacity: 1; }
 /* The skier writes the tagline over the first screen of the picture */
-.stage .skier { bottom: auto; height: calc(100% / 1.28); transition: none; pointer-events: none; }
+.stage .skier { bottom: auto; height: calc(100% / 1.12); transition: none; pointer-events: none; }
 .no-landscape .skier { display: none; }
 /* The visible name is drawn inside the landscape; this heading shows only without WebGL. */
-.stage h1 { position: absolute; top: 14%; left: var(--gutter); opacity: 0; font-size: 13vw; }
+.stage h1 { position: absolute; top: 14%; left: var(--gutter); opacity: 0; color: var(--ink); font-size: 13vw; }
 /* Shown only without WebGL; otherwise skier.js writes this line */
 .stage p { opacity: 0; position: absolute; top: calc(100vh - 74px); top: calc(100svh - 74px); left: var(--gutter); margin: 0; font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; }
 .no-landscape .stage h1, .no-landscape .stage p { opacity: 1; }
-.no-landscape .stage { background: linear-gradient(transparent 70%, #fff 96%), url("../img/hero/still.jpg") top / cover; }
+.no-landscape .stage { background: linear-gradient(transparent 70%, var(--white) 96%), url("../img/hero/still.jpg") top / cover; }
+.no-landscape .stage p { color: var(--ink); }
 
 #latest { padding-top: 0; }
 /* Two formats side by side, up to four stories each */
@@ -109,7 +116,7 @@ input, textarea { width: 100%; padding: 14px 0; border: 0; border-bottom: 1px so
 input:focus, textarea:focus { outline: 0; box-shadow: 0 1px 0 var(--ink); }
 ::placeholder { color: var(--soft); opacity: 1; }
 .feedback { margin: 0; min-height: 1.5em; font-size: 16px; }
-.is-error { color: #b3261e; }
+.is-error { color: var(--red); }
 
 .contact { padding: 0 var(--side) var(--space); scroll-margin-top: 40px; grid-template-rows: auto 1fr; }
 .contact h2 { grid-column: 1 / span 4; }
@@ -132,23 +139,19 @@ input:focus, textarea:focus { outline: 0; box-shadow: 0 1px 0 var(--ink); }
 
 /* The page follows the light of the opening: white, morning blue, evening blue. Each colour
    starts as small dots that grow until they close (assets/img/dots.svg is the mask). */
-.home { --morning: #dde7f2; --evening: #a9c4e2; }
 .home .about { padding-bottom: 300px; }
 .home #latest, .home .contact { background: var(--morning); }
 .home #latest { padding-top: clamp(16px, 2vw, 32px); }
 .home .contact { padding-bottom: calc(260px + clamp(40px, 6vw, 96px)); }
 .home .join { margin: 0; padding: clamp(16px, 2vw, 32px) var(--side) clamp(72px, 9vw, 150px); border: 0; background: var(--evening); }
-.home .contact { --soft: #555; }
-.home .join { --soft: #3c4654; }
-.home .join .is-error { color: #8a1510; }
 .home #latest, .home .join { position: relative; }
 .home #latest::before, .home .join::before { content: ""; position: absolute; right: 0; bottom: calc(100% - 1px); left: 0; height: 260px; background: inherit; -webkit-mask: url("../img/dots.svg") 50% 100% repeat-x; mask: url("../img/dots.svg") 50% 100% repeat-x; pointer-events: none; }
 
 /* The end: the mountain in dots, on black ground, with how long the reader has been here */
-.ending { background: var(--ink); color: #fff; }
+.ending { background: var(--ink); color: var(--white); }
 .ending canvas { display: none; width: 100%; height: min(clamp(320px, 48vw, 960px), 74vh); background: var(--evening); }
-.ending footer { border-top-color: rgba(255, 255, 255, 0.3); }
-.ending .footer-updated { color: #aaa; }
+.ending footer { border-top-color: rgba(191, 217, 242, 0.35); }
+.ending .footer-updated { color: var(--evening); }
 .attention { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px clamp(20px, 3vw, 48px); margin: 0 var(--gutter); padding: clamp(28px, 3vw, 48px) 0; }
 .attention b { font-size: clamp(120px, 21vw, 380px); font-weight: 600; letter-spacing: -0.07em; line-height: 0.76; font-variant-numeric: tabular-nums; margin-left: -0.03em; }
 .attention i { font-style: normal; font-variant-numeric: normal; }
