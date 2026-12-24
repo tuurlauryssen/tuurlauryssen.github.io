@@ -16,7 +16,7 @@ Public site for INSPIRE. This repo serves the homepage, archive, bilingual artic
 - `assets/css/style.css`: shared styles
 - `assets/js/site-config.js`: public backend endpoint URLs and other runtime config (`window.INSPIRE_SITE_CONFIG`) — public values only, no secrets
 - `assets/js/main.js`: shared UI, forms, analytics, contact, and article community behavior
-- `assets/js/landscape.js`: draws the homepage opening on `<canvas data-landscape>`: INSPIRE sinks behind the mountains while mist turns the picture into the white page; calmness via `SPEED` and `SWAY`
+- `assets/js/landscape.js`: the homepage opening. Layers the rendered mountain, pines and clouds from `assets/img/hero/` (made with `scripts/landscape/`) around INSPIRE and animates clouds, mist, light and water; calmness via `SPEED` and `SWAY`
 - `assets/js/beehiiv.js`: Beehiiv-related archive rendering
 - `assets/data/posts.json`: post manifest used by the site
 - `assets/data/posts-data.js`: same manifest inlined as `window.INSPIRE_LOCAL_POSTS` for a faster initial load

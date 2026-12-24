@@ -23,6 +23,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@600&text=INSPRE&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="preload" as="image" href="../assets/img/hero/mountain.webp" media="(min-width: 761px)">
+  <link rel="preload" as="image" href="../assets/img/hero/trees.webp" media="(min-width: 761px)">
+  <link rel="preload" as="image" href="../assets/img/hero/mountain-small.webp" media="(max-width: 760px)">
+  <link rel="preload" as="image" href="../assets/img/hero/trees-small.webp" media="(max-width: 760px)">
+  <link rel="preload" as="image" href="../assets/img/hero/clouds.webp">
 </head>
 <body class="home">
   <div class="progress-bar" id="progressBar"></div>
@@ -38,7 +43,7 @@
   <main id="main">
     <div class="opening" id="home">
       <div class="stage">
-        <canvas data-landscape data-word="INSPIRE" aria-hidden="true"></canvas>
+        <canvas data-landscape="../assets/img/hero/" data-word="INSPIRE" aria-hidden="true"></canvas>
         <h1>Inspire</h1>
       </div>
       <p data-copy="hero.tagline">Jouw aandacht waard.</p>
