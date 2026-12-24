@@ -1,7 +1,7 @@
 /*
   File role: The introduction on the homepage. A pair of eyes made of dots turns into
   "I'm Tuur.", then into a few short lines, and at the end back into the eyes.
-  Project relation: Loaded by index.html and nl/index.html. The words come from the
+  Project relation: Loaded by index.html and nl/index.html after dots.js. The words come from the
   #about section (components/home-content.js), the eyes from assets/img/about/eyes.webp.
   Without this script, or without canvas, the section simply shows the lines as text.
   With reduced motion it shows the eyes, standing still, above that text.
@@ -11,10 +11,11 @@
   const section = document.getElementById('about');
   const canvas = section && section.querySelector('canvas');
   const ctx = canvas && canvas.getContext('2d', { alpha: true });
-  if (!ctx || !('IntersectionObserver' in window)) {
+  if (!ctx || !window.INSPIRE_DOTS || !('IntersectionObserver' in window)) {
     return;
   }
 
+  const { mix, smooth, sheet, honeycomb } = window.INSPIRE_DOTS;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const base = document.currentScript.src.replace(/js\/eyes\.js.*$/, '');
   const INK = '#111';
@@ -37,25 +38,6 @@
   let frame = 0;
   let drawn = '';
 
-  const mix = (from, to, t) => from + (to - from) * t;
-  const smooth = (from, to, value) => { const t = Math.min(1, Math.max(0, (value - from) / (to - from))); return t * t * (3 - 2 * t); };
-
-  function sheet(w, h) {
-    const plan = document.createElement('canvas');
-    plan.width = Math.round(w);
-    plan.height = Math.round(h);
-    return plan.getContext('2d', { willReadFrequently: true });
-  }
-
-  // The dots sit in a honeycomb, so that the darkest parts close up completely.
-  function honeycomb(gap, high, add) {
-    for (let row = 0, y = gap / 2; y < high; y += gap * 0.866, row += 1) {
-      for (let x = row % 2 ? gap : gap / 2; x < width; x += gap) {
-        add(x, y);
-      }
-    }
-  }
-
   function eyeDots() {
     const gap = Math.max(3.8, width / 175);
     const high = Math.min(height * 0.84, width * 0.54);
@@ -70,7 +52,7 @@
     pen.drawImage(photo, (wide - EYES.width) / 2 * scale, (tall / 2 - EYES.middle) * scale, EYES.width * scale, EYES.height * scale);
     const data = pen.getImageData(0, 0, cols, rows).data;
     const dots = [];
-    honeycomb(gap, high, (x, y) => {
+    honeycomb(gap, width, high, (x, y) => {
       const i = (Math.min(rows - 1, Math.floor(y / high * rows)) * cols + Math.min(cols - 1, Math.floor(x / width * cols))) * 4;
       const dark = Math.min(1, Math.max(0, (0.90 - data[i] / 255) / 0.72));
       if (dark > 0.02) {
@@ -116,7 +98,7 @@
     const data = pen.getImageData(0, 0, pen.canvas.width, pen.canvas.height).data;
     const gap = Math.min(Math.max(3.8, width / 175), Math.max(2.4, best.size / 19));
     const dots = [];
-    honeycomb(gap, height, (x, y) => {
+    honeycomb(gap, width, height, (x, y) => {
       if (data[(Math.min(pen.canvas.height - 1, Math.floor(y)) * pen.canvas.width + Math.floor(x)) * 4 + 3] > 120) {
         dots.push([x, y, gap * 0.5]);
       }

@@ -106,7 +106,7 @@ input:focus, textarea:focus { outline: 0; box-shadow: 0 1px 0 var(--ink); }
 .contact { padding: 0 var(--gutter) var(--space); scroll-margin-top: 40px; grid-template-rows: auto 1fr; }
 .contact h2 { grid-column: 1 / span 4; }
 .contact-topics { grid-column: 1 / span 4; display: flex; flex-direction: column; align-items: flex-start; margin-top: 22px; }
-.contact-topics button { min-height: 44px; padding: 0; border: 0; background: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.contact-topics button { min-height: 44px; padding: 0; border: 0; background: none; font-size: clamp(22px, 2.2vw, 36px); font-weight: 500; letter-spacing: -0.035em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .contact-topics button:hover { text-decoration: none; }
 .contact-form { grid-column: 5 / -1; grid-row: 1 / span 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px var(--gap); }
 .contact-form textarea { resize: vertical; }
@@ -122,11 +122,18 @@ input:focus, textarea:focus { outline: 0; box-shadow: 0 1px 0 var(--ink); }
 .subscribe .button { min-height: 64px; }
 .subscribe .feedback { margin-top: 12px; }
 
-/* How long the reader has been here */
-.attention { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px clamp(20px, 3vw, 48px); margin: 0 var(--gutter); padding: clamp(28px, 3vw, 48px) 0; border-top: 1px solid var(--line); }
+/* The end: the mountain in dots, on black ground, with how long the reader has been here */
+.ending { background: var(--ink); color: #fff; }
+.ending canvas { display: none; width: 100%; height: min(clamp(320px, 48vw, 960px), 74vh); background: #fff; }
+.ending footer { border-top-color: rgba(255, 255, 255, 0.3); }
+.ending .footer-updated { color: #aaa; }
+.attention { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px clamp(20px, 3vw, 48px); margin: 0 var(--gutter); padding: clamp(28px, 3vw, 48px) 0; }
 .attention b { font-size: clamp(120px, 21vw, 380px); font-weight: 600; letter-spacing: -0.07em; line-height: 0.76; font-variant-numeric: tabular-nums; margin-left: -0.03em; }
 .attention i { font-style: normal; font-variant-numeric: normal; }
-.attention > span { flex: 0 1 auto; max-width: 9.5em; font-size: clamp(28px, 4vw, 66px); font-weight: 500; letter-spacing: -0.045em; line-height: 1; }
+.attention > span { font-size: clamp(28px, 5.1vw, 92px); font-weight: 500; letter-spacing: -0.045em; line-height: 1; text-wrap: balance; }
+.ending.live canvas { display: block; }
+.ending.live b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ending.live .attention { justify-content: center; padding-top: clamp(4px, 1vw, 16px); text-align: center; }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 28px; margin: 0 var(--gutter); padding: 14px 0 22px; border-top: 1px solid var(--line); font-size: 15px; }
 footer div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }

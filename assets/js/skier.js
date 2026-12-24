@@ -152,6 +152,9 @@
     ctx.restore();
   }
 
+  // The same skier comes back at the end of the page (ending.js).
+  window.INSPIRE_SKIER = drawSkier;
+
   function start(canvas) {
     const opening = canvas.closest('.opening');
     const text = opening.querySelector('p').textContent.trim();
