@@ -1,11 +1,12 @@
 /*
-  File role: Draws the homepage opening: INSPIRE between mountain and lake (WebGL).
+  File role: Draws the homepage opening: INSPIRE above a mountain lake (WebGL).
   Project relation: Used by index.html and nl/index.html on <canvas data-landscape>.
   The mountain, pines and clouds are detailed renders (assets/img/hero/, made with
   scripts/landscape/); this file layers them and adds everything that moves: clouds,
   mist, sunlight, water and the tagline, which gathers itself out of the ripples.
   The canvas is taller than the screen. As the reader scrolls, the picture slides up
-  with the page, the word sinks into the lake and the lake fades into the page. Without WebGL a still picture is shown (style.css).
+  with the page, the word slides down in front of the mountain, behind the pines, and
+  the lake fades into the page. Without WebGL a still picture is shown (style.css).
 */
 
 (function () {
@@ -20,18 +21,19 @@ vec3 scene(vec2 p,float word){float y=max(p.y,0.);
  vec3 hor=mix(vec3(.68,.61,.68),vec3(1.,.75,.57),smoothstep(-hw*1.2,hw,p.x));
  vec3 c=mix(hor,vec3(.15,.28,.48),pow(clamp(y/.70,0.,1.),.55));
  float glow=distance(p*vec2(1.,1.5),vec2(hw*.92,.10));c+=vec3(.40,.20,.07)*exp(-glow*3.6);
- // clouds, thinner behind the menu so that it stays readable
- float behind=smoothstep(.60,.68,y);
+ // the word starts in the sky, just above the summit (at .42 of the mountain's scale z)
+ float z=max(mix(.84,.96,tall),hw/1.18),base=.42*z-.010,th=min(asp*.92*mix(.200,.335,tall),.640-base),tw=min(asp*.92,th/.185);
+ vec2 w=vec2(p.x/tw+.5,(p.y-base+S)/th);
+ // clouds, thinner right behind the word and the menu so that both stay readable
+ vec2 e=abs(w-.5);float behind=max((1.-smoothstep(.46,.56,e.x))*(1.-smoothstep(.40,.74,e.y)),smoothstep(.60,.68,y));
  vec2 q=vec2(p.x/3.0+.5+T*.0016-M*.002,1.-y/.98);
  q+=(vec2(fb(p*2.4+T*.022),fb(p*2.4+9.-T*.018))-.47)*vec2(.018,.030);
  q.x=1.-abs(mod(q.x,2.)-1.);vec4 k=texture2D(C,q);float lum=dot(k.rgb,vec3(.3,.5,.2));vec3 white=mix(vec3(.50,.56,.68),vec3(1.,.995,.98),smoothstep(.22,.74,lum));c=mix(c,white*mix(1.,.84,smoothstep(.54,.72,y)),smoothstep(.0,.72,k.a)*mix(.97,.42,behind));
  // the mountain, with cloud shadows sliding over it
- float z=max(mix(.84,.96,tall),hw/1.18);vec2 m=vec2((p.x+M*.004)/z,y/z/.46667);
+ vec2 m=vec2((p.x+M*.004)/z,y/z/.46667);
  if(m.y<1.&&abs(m.x)<E){vec4 r=texture2D(P,vec2(m.x/E*.5+.5,1.-m.y));
   float sun=smoothstep(.34,.60,fb(vec2(m.x*2.6-T*.020,m.y*1.6+T*.005)));c=mix(c,r.rgb*mix(vec3(.60,.65,.78),vec3(1.10,1.07,1.03),sun),r.a);}
- // the word stands in the valley: in front of the mountain, behind the mist
- // and the pines, and just narrow enough to stay readable between the two banks
- float base=mix(.084,.078,tall),tw=mix(max(min(asp-.70,1.12),asp*.5),asp*.82,tall),th=tw*mix(.205,.315,tall);vec2 w=vec2(p.x/tw+.5,(p.y-base+S)/th);
+ // the word slides down in front of the mountain, behind the mist and the pines
  if(w.x>0.&&w.x<1.&&w.y>0.&&w.y<1.)c=mix(c,vec3(1.,.985,.955),texture2D(X,vec2(w.x,1.-w.y)).r*word);
  // morning mist over the far shore
  float mi=exp(-y*17.)*(.30+.95*fb(vec2(p.x*2.4+T*.030,y*10.-T*.012)))+exp(-pow((y-.075)*26.,2.))*.42*smoothstep(.40,.75,fb(vec2(p.x*1.7-T*.022,y*7.+3.)));
@@ -194,7 +196,7 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
       drawn = time;
       sway += (swayTarget - sway) * 0.02;
       gl.uniform1f(uniform.T, 20 + time / 1000 * SPEED);
-      gl.uniform1f(uniform.S, progress * 0.55);
+      gl.uniform1f(uniform.S, progress * 0.75);
       gl.uniform1f(uniform.M, sway * SWAY);
       // Only draw what is on screen, plus a margin for fast scrolling.
       const box = canvas.getBoundingClientRect();
