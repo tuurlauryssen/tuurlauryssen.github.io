@@ -18,5 +18,12 @@ window.INSPIRE_HOME_CONTENT = {
   },
   subscribe: {
     title: 'Mis de volgende niet.'
+  },
+  // The counter at the bottom of the page: "42 seconden van je aandacht. De moeite waard."
+  attention: {
+    second: 'seconde',
+    seconds: 'seconden',
+    minutes: 'minuten',
+    text: 'van je aandacht. De moeite waard.'
   }
 };

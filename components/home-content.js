@@ -18,5 +18,12 @@ window.INSPIRE_HOME_CONTENT = {
   },
   subscribe: {
     title: 'Don’t miss the next one.'
+  },
+  // The counter at the bottom of the page: "42 seconds of your attention. Worth it."
+  attention: {
+    second: 'second',
+    seconds: 'seconds',
+    minutes: 'minutes',
+    text: 'of your attention. Worth it.'
   }
 };

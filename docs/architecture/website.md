@@ -43,7 +43,7 @@ flowchart TB
 
   subgraph Home["🏠 index.html / nl/index.html"]
     direction LR
-    h0["home-content(.nl).js"]:::data --> h1b["page-config-nl.js<br/>(NL only)"]:::cfg --> h1["site-config.js"]:::cfg --> h2["main.js"]:::core --> h3["posts-data.js"]:::data --> h4["beehiiv.js"]:::core --> h5["home.js<br/>copy"]:::core --> h6["quote-rotate.js"]:::core --> h7["landscape.js"]:::core
+    h0["home-content(.nl).js"]:::data --> h1b["page-config-nl.js<br/>(NL only)"]:::cfg --> h1["site-config.js"]:::cfg --> h2["main.js"]:::core --> h3["posts-data.js"]:::data --> h4["beehiiv.js"]:::core --> h5["home.js<br/>copy + attention counter"]:::core --> h6["quote-rotate.js"]:::core --> h7["landscape.js"]:::core
   end
   subgraph Blog["🗂️ blog.html / nl/blog.html"]
     direction LR
