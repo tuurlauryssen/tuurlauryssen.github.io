@@ -20,13 +20,14 @@ vec3 scene(vec2 p,float word){float y=max(p.y,0.);
  vec3 hor=mix(vec3(.68,.61,.68),vec3(1.,.75,.57),smoothstep(-hw*1.2,hw,p.x));
  vec3 c=mix(hor,vec3(.15,.28,.48),pow(clamp(y/.70,0.,1.),.55));
  float glow=distance(p*vec2(1.,1.5),vec2(hw*.92,.10));c+=vec3(.40,.20,.07)*exp(-glow*3.6);
- vec2 q=vec2(p.x/3.0+.5+T*.0016-M*.002,1.-y/.98);
- q+=(vec2(fb(p*2.4+T*.022),fb(p*2.4+9.-T*.018))-.47)*vec2(.018,.030);
- q.x=1.-abs(mod(q.x,2.)-1.);vec4 k=texture2D(C,q);c=mix(c,k.rgb*mix(1.06,.80,smoothstep(.50,.72,y)),smoothstep(.0,.80,k.a)*.96);
- // the word stands in the sky
- // fully visible: the summit (at .42 of the mountain's scale z) only touches its lower edge
+ // the word stands in the sky, fully visible: the summit (at .42 of the mountain's scale z) only touches its lower edge
  float z=max(mix(.84,.96,tall),hw/1.18),base=.42*z-.010,th=min(asp*.92*mix(.200,.335,tall),.640-base),tw=min(asp*.92,th/.185);
  vec2 w=vec2(p.x/tw+.5,(p.y-base+S)/th);
+ // clouds, thinner right behind the word and the menu so that both stay readable
+ vec2 e=abs(w-.5);float behind=(1.-smoothstep(.46,.56,e.x))*(1.-smoothstep(.40,.74,e.y));behind=max(behind,smoothstep(.60,.68,y));
+ vec2 q=vec2(p.x/3.0+.5+T*.0016-M*.002,1.-y/.98);
+ q+=(vec2(fb(p*2.4+T*.022),fb(p*2.4+9.-T*.018))-.47)*vec2(.018,.030);
+ q.x=1.-abs(mod(q.x,2.)-1.);vec4 k=texture2D(C,q);float lum=dot(k.rgb,vec3(.3,.5,.2));vec3 white=mix(vec3(.50,.56,.68),vec3(1.,.995,.98),smoothstep(.22,.74,lum));c=mix(c,white*mix(1.,.84,smoothstep(.54,.72,y)),smoothstep(.0,.72,k.a)*mix(.97,.42,behind));
  if(w.x>0.&&w.x<1.&&w.y>0.&&w.y<1.)c=mix(c,vec3(1.,.985,.955),texture2D(X,vec2(w.x,1.-w.y)).r*word);
  // the mountain, with cloud shadows sliding over it
  vec2 m=vec2((p.x+M*.004)/z,y/z/.46667);
@@ -51,11 +52,11 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
   c+=vec3(1.,.72,.50)*smoothstep(.20,.42,a)*am*.10*smoothstep(.0,.04,d);c=mix(c,vec3(.80,.74,.76),exp(-d*95.)*.42);}
  vec2 v=vec2(gl_FragCoord.x/R.x-.5,max(p.y-.23,-.5));c=pow(c,vec3(.92,.94,.95))*1.03;c*=1.-dot(v,v)*.30;c+=(hs(gl_FragCoord.xy+fract(T))-.5)*.014;
  // below the first screen the lake dissolves into the white page
- float end=-p.y-.27;if(end>-.04)c=mix(c,vec3(1.),smoothstep(.0,1.,(end+.02+(fb(vec2(p.x*1.8+T*.02,p.y*5.-T*.015))-.47)*.16*smoothstep(.40,.26,end))/.34));
+ float end=-p.y-.27;if(end>-.04)c=mix(c,vec3(1.),smoothstep(.0,1.,(end+.03+(fb(vec2(p.x*1.8+T*.02,p.y*5.-T*.015))-.47)*.12*smoothstep(.27,.17,end))/.25));
  gl_FragColor=vec4(c,1.);}`;
   const SPEED = 1;
   const SWAY = 1;
-  const SCREENS = 1.45; // height of .stage in style.css, in screens
+  const SCREENS = 1.28; // height of .stage in style.css, in screens
   const VERTEX = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   const clamp = (value) => Math.min(1, Math.max(0, value));
   const ease = (value) => value * value * (3 - 2 * value);

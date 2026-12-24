@@ -54,16 +54,16 @@ nav div { display: flex; gap: clamp(18px, 2.4vw, 36px); }
 .home nav { position: absolute; z-index: 5; inset: 0 0 auto; color: #fff; }
 
 /* ---------- Homepage opening ---------- */
-/* The picture is 1.45 screens tall: it stays put for 0.6 screen, then slides up. */
-.opening { position: relative; height: 205vh; height: 205lvh; }
-.stage { position: sticky; top: 0; height: 145vh; height: 145lvh; overflow: hidden; color: #fff; background: linear-gradient(#22426b, #a88a92 43%, #f0a87e 50%, #54505f 51%, #2c4055 69%, #fff 94%); }
+/* The picture is 1.28 screens tall: it stays put for 0.32 screen, then slides up. */
+.opening { position: relative; height: 160vh; height: 160lvh; }
+.stage { position: sticky; top: 0; height: 128vh; height: 128lvh; overflow: hidden; color: #fff; background: linear-gradient(#22426b, #a88a92 48%, #f0a87e 56%, #54505f 57%, #2c4055 76%, #fff 96%); }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.7s; }
 .stage canvas.is-ready { opacity: 1; }
 /* The visible name is drawn inside the landscape; this heading shows only without WebGL. */
 .stage h1 { position: absolute; top: 14%; left: var(--gutter); opacity: 0; font-size: 21vw; }
 .stage p { position: absolute; top: calc(100vh - 74px); top: calc(100svh - 74px); left: var(--gutter); margin: 0; font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; }
 .no-landscape .stage h1 { opacity: 1; }
-.no-landscape .stage { background: linear-gradient(transparent 62%, #fff 94%), url("../img/hero/still.jpg") top / cover; }
+.no-landscape .stage { background: linear-gradient(transparent 70%, #fff 96%), url("../img/hero/still.jpg") top / cover; }
 .no-landscape .opening { height: auto; }
 
 #latest { padding-top: clamp(24px, 4vw, 72px); }
