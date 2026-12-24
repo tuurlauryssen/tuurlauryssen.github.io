@@ -3,9 +3,9 @@
   Project relation: Used by index.html and nl/index.html on <canvas data-landscape>.
   The mountain, pines and clouds are detailed renders (assets/img/hero/, made with
   scripts/landscape/); this file layers them and adds everything that moves: clouds,
-  mist, sunlight, water. The canvas is taller than the screen. While the reader
-  scrolls through the surrounding .opening section the picture first stays put and the
-  word drops behind the mountain; then it slides up and its lake fades into the page. Without WebGL a still picture is shown (style.css).
+  mist, sunlight, water. The canvas is taller than the screen. As the reader
+  scrolls, the picture slides up with the page while the word drops behind the mountain,
+  and its lake fades into the page. Without WebGL a still picture is shown (style.css).
 */
 
 (function () {
@@ -56,10 +56,10 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
  gl_FragColor=vec4(c,1.);}`;
   const SPEED = 1;
   const SWAY = 1;
+  const DROP = 0.48; // the word is gone after scrolling this part of a screen
   const SCREENS = 1.28; // height of .stage in style.css, in screens
   const VERTEX = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   const clamp = (value) => Math.min(1, Math.max(0, value));
-  const ease = (value) => value * value * (3 - 2 * value);
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function compile(gl, type, source) {
@@ -132,7 +132,7 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
     });
 
     // 0 at the top of the page, 1 once the opening has been scrolled through.
-    const scrolled = () => clamp(-opening.getBoundingClientRect().top / (opening.offsetHeight - canvas.clientHeight));
+    const scrolled = () => clamp(-opening.getBoundingClientRect().top / (canvas.clientHeight / SCREENS * DROP));
     let progress = scrolled();
     let quality = Math.min(window.devicePixelRatio || 1, 2);
     let sway = 0;
@@ -157,7 +157,7 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
       progress += (scrolled() - progress) * (still ? 1 : 0.14);
       sway += (swayTarget - sway) * 0.02;
       gl.uniform1f(uniform.T, 20 + time / 1000 * SPEED);
-      gl.uniform1f(uniform.S, ease(clamp(progress / 0.95)) * 0.75);
+      gl.uniform1f(uniform.S, progress * 0.75);
       gl.uniform1f(uniform.M, sway * SWAY);
       // Only draw what is on screen, plus a margin for fast scrolling.
       const box = canvas.getBoundingClientRect();
