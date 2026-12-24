@@ -11,7 +11,7 @@
 
 (function () {
   const FRAGMENT = `precision highp float;
-uniform vec2 R;uniform float T,S,O,M,E;uniform vec3 D;uniform float A,H;uniform sampler2D G;uniform sampler2D X,P,F,C;
+uniform vec2 R;uniform float T,S,O,M,E,K;uniform vec3 D;uniform float A,H;uniform sampler2D G;uniform sampler2D X,P,F,C;
 float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
@@ -22,7 +22,7 @@ vec3 scene(vec2 p,float word){float y=max(p.y,0.);
  vec3 c=mix(hor,vec3(.15,.28,.48),pow(clamp(y/.70,0.,1.),.55));
  float glow=distance(p*vec2(1.,1.5),vec2(hw*.92,.10));c+=vec3(.40,.20,.07)*exp(-glow*3.6);
  // the word starts in the sky, just above the summit (at .42 of the mountain's scale z)
- float z=max(mix(.84,.96,tall),hw/1.18),base=.42*z-.010,th=min(asp*.92*mix(.200,.335,tall),.640-base),tw=min(asp*.92,th/.185);
+ float z=max(mix(.84,.96,tall),hw/1.18),base=.42*z-.010,th=min(asp*.92*mix(.200,.335,tall),K-base),tw=min(asp*.92,th/.185);
  vec2 w=vec2(p.x/tw+.5,(p.y-base+S)/th);
  // clouds, thinner right behind the word and the menu so that both stay readable
  vec2 e=abs(w-.5);float behind=max((1.-smoothstep(.46,.56,e.x))*(1.-smoothstep(.40,.74,e.y)),smoothstep(.60,.68,y));
@@ -146,7 +146,7 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
     gl.enableVertexAttribArray(position);
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
     const uniform = {};
-    ['R', 'M', 'T', 'S', 'O', 'E', 'A', 'D', 'H', 'X', 'P', 'F', 'C', 'G'].forEach((name) => { uniform[name] = gl.getUniformLocation(program, name); });
+    ['R', 'K', 'M', 'T', 'S', 'O', 'E', 'A', 'D', 'H', 'X', 'P', 'F', 'C', 'G'].forEach((name) => { uniform[name] = gl.getUniformLocation(program, name); });
     gl.uniform1f(uniform.E, extent);
     gl.uniform1f(uniform.H, 0.25);
     [['X', wordCanvas(word)], ['P', mountain], ['F', trees], ['C', clouds], ['G', taglineCanvas(tagline ? tagline.textContent.trim() : '')]].forEach(([name, source], unit) => {
@@ -158,6 +158,16 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
       gl.uniform1i(uniform[name], unit);
     });
+
+    // Swaps in the full-width mountain and pines.
+    function widen([fullMountain, fullTrees], fullExtent) {
+      [[1, fullMountain], [2, fullTrees]].forEach(([unit, source]) => {
+        gl.activeTexture(gl.TEXTURE0 + unit);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+      });
+      gl.uniform1f(uniform.E, fullExtent);
+      if (still) draw(0);
+    }
 
     // 0 at the top of the page, 1 once the opening has been scrolled through.
     const scrolled = () => clamp(-opening.getBoundingClientRect().top / (canvas.clientHeight / SCREENS * DROP));
@@ -181,6 +191,8 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
       const screen = canvas.height / SCREENS;
       gl.uniform2f(uniform.R, canvas.width, screen);
       gl.uniform1f(uniform.O, canvas.height - screen);
+      // K is how high the word may reach: always below the menu, also on low screens.
+      gl.uniform1f(uniform.K, Math.min(0.64, 0.73 - 64 / (canvas.clientHeight / SCREENS)));
       if (still) draw(0);
     }
 
@@ -234,7 +246,7 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
 
     if (still) {
       window.addEventListener('scroll', () => draw(0), { passive: true });
-      return;
+      return widen;
     }
 
     window.addEventListener('pointermove', (event) => {
@@ -260,6 +272,7 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
         running = false;
       }
     }).observe(canvas);
+    return widen;
   }
 
   const canvases = document.querySelectorAll('canvas[data-landscape]');
@@ -267,12 +280,21 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
   const fontReady = document.fonts && document.fonts.load
     ? Promise.race([Promise.all([document.fonts.load('600 100px Geist'), document.fonts.load('500 100px "Schibsted Grotesk"')]), new Promise((resolve) => setTimeout(resolve, 2500))])
     : Promise.resolve();
-  // Phones load a narrower cut of the same mountain. The extents are half its width.
-  const wide = window.matchMedia('(min-width: 761px)').matches;
-  const files = wide ? ['mountain.webp', 'trees.webp', 'clouds.webp'] : ['mountain-small.webp', 'trees-small.webp', 'clouds.webp'];
+  // Upright phones load a narrower cut of the same mountain. The extents are half its width.
+  const upright = window.matchMedia('(max-width: 760px) and (max-aspect-ratio: 3/4)');
+  const load = (canvas, small) => Promise.all((small ? ['mountain-small.webp', 'trees-small.webp', 'clouds.webp'] : ['mountain.webp', 'trees.webp', 'clouds.webp'])
+    .map((file) => loadImage(canvas.dataset.landscape + file)));
   canvases.forEach((canvas) => {
-    Promise.all([Promise.all(files.map((file) => loadImage(canvas.dataset.landscape + file))), fontReady.catch(() => {})])
-      .then(([images]) => start(canvas, images, wide ? 1.2 : 0.4333))
+    const small = upright.matches;
+    Promise.all([load(canvas, small), fontReady.catch(() => {})])
+      .then(([images]) => {
+        const widen = start(canvas, images, small ? 0.4333 : 1.2);
+        if (!small || !widen) return;
+        // Turned on its side, a phone needs the full width of the mountain.
+        const turned = () => load(canvas, false).then((full) => widen(full, 1.2)).catch(() => {});
+        if (upright.matches) upright.addEventListener('change', turned, { once: true });
+        else turned();
+      })
       .catch(() => document.documentElement.classList.add('no-landscape'));
   });
 })();
