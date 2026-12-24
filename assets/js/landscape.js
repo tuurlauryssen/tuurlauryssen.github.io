@@ -3,7 +3,7 @@
   Project relation: Used by index.html and nl/index.html on <canvas data-landscape>.
   The mountain, pines and clouds are detailed renders (assets/img/hero/, made with
   scripts/landscape/); this file layers them and adds everything that moves: clouds,
-  mist, sunlight, water and the tagline, which gathers itself out of the ripples.
+  mist, sunlight and water. The tagline is written on top of it by skier.js.
   The canvas is taller than the screen. As the reader scrolls, the picture slides up
   with the page, the word slides down in front of the mountain, behind the pines, and
   the lake fades into the page. Without WebGL a still picture is shown (style.css).
@@ -11,7 +11,7 @@
 
 (function () {
   const FRAGMENT = `precision highp float;
-uniform vec2 R;uniform float T,S,O,M,E,K;uniform vec3 D;uniform float A,H;uniform sampler2D G;uniform sampler2D X,P,F,C;
+uniform vec2 R;uniform float T,S,O,M,E,K;uniform sampler2D X,P,F,C;
 float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
@@ -51,13 +51,7 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
   float am=mix(.35,1.,gust);vec2 o=vec2(a*.040*am+b*.012,(a*.30+b*.22)*am*(d+.02));c=vec3(0.);
   for(int i=0;i<3;i++){float j=(float(i)-1.)*(.012+.055*d)*(.35+am);c+=scene(vec2(p.x+o.x*(d*3.+.05),max(d*1.03+o.y+j*.55,.0005)),.16);}
   c/=3.;c=mix(c*vec3(.88,.94,1.02),vec3(.05,.11,.18),smoothstep(.0,.36,d)*.52+.04);
-  c+=vec3(1.,.72,.50)*smoothstep(.20,.42,a)*am*.10*smoothstep(.0,.04,d);c=mix(c,vec3(.80,.74,.76),exp(-d*95.)*.42);
-  // the tagline lies in the water: A is how broken up it is, D where a finger or mouse stirs it
-  float gw=mix(min(max(asp*.36,.46),.70),asp*.78,tall),gh=gw*H;vec2 g=vec2(p.x,p.y+mix(.158,.112,tall));
-  float rd=distance(p,D.xy),st=D.z*exp(-rd*rd*60.),br=A+st*.75;
-  float wave=sin(p.y*150.+T*2.6+b*9.)*.6+sin(p.y*67.-T*1.7+a*7.)*.8+a*2.2;
-  g+=vec2(wave*(.00038+.060*br),(b*1.4+sin(p.x*22.+T*1.5)*.25)*.050*br)+normalize(p-D.xy+.0001)*sin(rd*85.-T*9.)*st*.006;
-  g=g/vec2(gw,gh)+.5;if(g.x>0.&&g.x<1.&&g.y>0.&&g.y<1.)c=mix(c,vec3(1.,.985,.955),texture2D(G,vec2(g.x,1.-g.y)).r*(1.-.72*smoothstep(.0,1.,br)));}
+  c+=vec3(1.,.72,.50)*smoothstep(.20,.42,a)*am*.10*smoothstep(.0,.04,d);c=mix(c,vec3(.80,.74,.76),exp(-d*95.)*.42);}
  vec2 v=vec2(gl_FragCoord.x/R.x-.5,max(p.y-.23,-.5));c=pow(c,vec3(.92,.94,.95))*1.03;c*=1.-dot(v,v)*.30;c+=(hs(gl_FragCoord.xy+fract(T))-.5)*.014;
  // below the first screen the lake dissolves into the white page
  float end=-p.y-.27;if(end>-.04)c=mix(c,vec3(1.),smoothstep(.0,1.,(end+.03+(fb(vec2(p.x*1.8+T*.02,p.y*5.-T*.015))-.47)*.12*smoothstep(.27,.17,end))/.25));
@@ -97,24 +91,6 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
     return canvas;
   }
 
-  function taglineCanvas(text) {
-    const canvas = document.createElement('canvas');
-    canvas.width = 2048;
-    canvas.height = 512;
-    const ctx = canvas.getContext('2d');
-    ctx.fillRect(0, 0, 2048, 512);
-    ctx.fillStyle = '#fff';
-    ctx.font = '500 200px "Schibsted Grotesk", Arial';
-    ctx.letterSpacing = '-9px';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    // Side margins leave room for the ripples.
-    const fit = Math.min(1.6, 1800 / Math.max(1, ctx.measureText(text).width));
-    ctx.setTransform(fit, 0, 0, fit, 1024, 256);
-    ctx.fillText(text, 0, 0);
-    return canvas;
-  }
-
   function loadImage(src) {
     return new Promise((resolve, reject) => {
       const image = new Image();
@@ -127,7 +103,6 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
   function start(canvas, [mountain, trees, clouds], extent) {
     const word = canvas.dataset.word || '';
     const opening = canvas.closest('.opening');
-    const tagline = opening.querySelector('p');
     const fail = () => document.documentElement.classList.add('no-landscape');
     const gl = canvas.getContext('webgl', { antialias: false });
     if (!gl) return fail();
@@ -146,10 +121,9 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
     gl.enableVertexAttribArray(position);
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
     const uniform = {};
-    ['R', 'K', 'M', 'T', 'S', 'O', 'E', 'A', 'D', 'H', 'X', 'P', 'F', 'C', 'G'].forEach((name) => { uniform[name] = gl.getUniformLocation(program, name); });
+    ['R', 'K', 'M', 'T', 'S', 'O', 'E', 'X', 'P', 'F', 'C'].forEach((name) => { uniform[name] = gl.getUniformLocation(program, name); });
     gl.uniform1f(uniform.E, extent);
-    gl.uniform1f(uniform.H, 0.25);
-    [['X', wordCanvas(word)], ['P', mountain], ['F', trees], ['C', clouds], ['G', taglineCanvas(tagline ? tagline.textContent.trim() : '')]].forEach(([name, source], unit) => {
+    [['X', wordCanvas(word)], ['P', mountain], ['F', trees], ['C', clouds]].forEach(([name, source], unit) => {
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
@@ -173,8 +147,6 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
     const scrolled = () => clamp(-opening.getBoundingClientRect().top / (canvas.clientHeight / SCREENS * DROP));
     let progress = scrolled();
     let drawn = 0;
-    let ripple = still ? 0 : 1.6;
-    const stir = { x: 0, y: -1, force: 0 };
     let quality = Math.min(window.devicePixelRatio || 1, 2);
     let sway = 0;
     let swayTarget = 0;
@@ -199,12 +171,6 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
     function draw(time) {
       // Follow the scroll softly, at the same speed on fast and slow devices.
       progress += (scrolled() - progress) * (still ? 1 : 1 - Math.exp((drawn - time) / 90));
-      // The tagline settles in about two seconds and breaks up again as it leaves.
-      const step = drawn ? Math.min(1000, Math.max(0, time - drawn)) : 0;
-      ripple *= Math.exp(-step / 850);
-      stir.force *= Math.exp(-step / 700);
-      gl.uniform1f(uniform.A, still ? 0 : ripple + Math.max(0, progress - 0.35) * 0.9);
-      gl.uniform3f(uniform.D, stir.x, stir.y, stir.force);
       drawn = time;
       sway += (swayTarget - sway) * 0.02;
       gl.uniform1f(uniform.T, 20 + time / 1000 * SPEED);
@@ -243,6 +209,7 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
     canvas.addEventListener('webglcontextlost', () => { running = false; fail(); });
     resize();
     canvas.classList.add('is-ready');
+    canvas.dispatchEvent(new CustomEvent('landscape:ready', { bubbles: true })); // starts skier.js
 
     if (still) {
       window.addEventListener('scroll', () => draw(0), { passive: true });
@@ -251,16 +218,7 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
 
     window.addEventListener('pointermove', (event) => {
       swayTarget = event.clientX / window.innerWidth * 2 - 1;
-      stirWater(event, 0.05);
     }, { passive: true });
-    window.addEventListener('pointerdown', (event) => stirWater(event, 0.8), { passive: true });
-    function stirWater(event, force) {
-      const box = canvas.getBoundingClientRect();
-      const screen = box.height / SCREENS;
-      stir.x = (event.clientX - box.left - box.width / 2) / screen;
-      stir.y = 0.73 - (event.clientY - box.top) / screen;
-      if (stir.y < 0) stir.force = Math.min(1, stir.force + force);
-    }
     // Only animate while the canvas is on screen.
     new IntersectionObserver((entries) => {
       const visible = entries[entries.length - 1].isIntersecting;
@@ -278,7 +236,7 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
   const canvases = document.querySelectorAll('canvas[data-landscape]');
   if (!canvases.length) return;
   const fontReady = document.fonts && document.fonts.load
-    ? Promise.race([Promise.all([document.fonts.load('600 100px Geist'), document.fonts.load('500 100px "Schibsted Grotesk"')]), new Promise((resolve) => setTimeout(resolve, 2500))])
+    ? Promise.race([document.fonts.load('600 100px Geist'), new Promise((resolve) => setTimeout(resolve, 2500))])
     : Promise.resolve();
   // Upright phones load a narrower cut of the same mountain. The extents are half its width.
   const upright = window.matchMedia('(max-width: 760px) and (max-aspect-ratio: 3/4)');
