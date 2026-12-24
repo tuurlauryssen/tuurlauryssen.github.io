@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Inspire, the pile</title>
+<meta name="claude:search" content="Test homepage for the Inspire newsletter. Big colourful letter blocks tumble onto the screen; people grab and throw them. Flat shapes on lilac, like a toy box.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap">
+<style>
+:root{--lilac:#c8b2ff;--ink:#17131f;--tomato:#ff5130;--lemon:#ffe14a;--leaf:#00b469;--pink:#ff9fd6;--blue:#2f55ff}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:var(--lilac);color:var(--ink);font:500 17px/1.4 Rubik,"Arial Black",sans-serif;overflow-x:clip}
+:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+header{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,3vw,40px)}
+header button,header a{display:inline-flex;align-items:center;min-height:44px;border:0;background:none;padding:0;color:inherit;font:700 17px Rubik,sans-serif;text-decoration:none;cursor:pointer}
+header div{display:flex;gap:26px}
+#box{position:relative;height:100vh;height:100svh;overflow:hidden;user-select:none;-webkit-user-select:none}
+#box h1{position:absolute;opacity:0;pointer-events:none}
+.b{position:absolute;left:0;top:0;display:grid;place-items:center;font-weight:900;line-height:1;touch-action:none;cursor:grab;will-change:transform;text-decoration:none;color:var(--ink);text-align:center}
+.b:active{cursor:grabbing}
+.pill{border-radius:999px;white-space:nowrap;font-weight:700}
+.face::before,.face::after{content:"";position:absolute;top:32%;width:11%;height:20%;border-radius:50%;background:var(--ink)}
+.face::before{left:30%}.face::after{right:30%}
+.face i{position:absolute;left:29%;top:50%;width:42%;height:24%;border:solid var(--ink);border-width:0 0 .09em;border-bottom-width:7px;border-radius:0 0 50% 50%}
+h2{margin:0;font-weight:900;font-size:clamp(46px,10.6vw,168px);line-height:.92;letter-spacing:-.045em;text-wrap:balance}
+#story{display:grid;grid-template-columns:minmax(0,1fr);background:var(--tomato);color:var(--ink);text-decoration:none;padding:clamp(60px,9vw,130px) clamp(16px,3vw,40px);border-radius:clamp(36px,7vw,100px) clamp(36px,7vw,100px) 0 0;position:relative;transition:background .3s}
+#story:hover{background:var(--lemon)}
+#story b{justify-self:end;margin-top:36px;width:clamp(110px,15vw,210px);aspect-ratio:1;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:clamp(20px,2.4vw,32px);transition:transform .4s cubic-bezier(.3,1.8,.5,1)}
+#story:hover b{transform:scale(1.18) rotate(-14deg)}
+.under{background:var(--leaf)}
+#join{background:var(--leaf);padding:clamp(60px,9vw,130px) clamp(16px,3vw,40px) 40px}
+form{display:flex;gap:10px;margin-top:44px;flex-wrap:wrap}
+input,form button{height:clamp(68px,8vw,112px);border:0;border-radius:99px;font:700 clamp(20px,3vw,42px) Rubik,sans-serif;padding:0 clamp(24px,3.4vw,50px);color:var(--ink)}
+input{flex:1 1 280px;background:#fff}input::placeholder{color:#746e80}
+form button{background:var(--lemon);cursor:pointer;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}form button:hover{transform:rotate(-4deg) scale(1.05)}
+#note{min-height:1.4em;margin:18px 6px 0}
+footer{display:flex;justify-content:space-between;background:var(--leaf);padding:20px clamp(16px,3vw,40px)}
+@media(max-width:600px){form button{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><button id="shake" data-nl="Schudden">Shake it</button><div><button id="lang" data-nl="EN">NL</button><a href="#join" data-nl="Schrijf je in">Subscribe</a></div></header>
+<main><section id="box"><h1>Inspire</h1></section>
+<div class="under"><a id="story" target="_blank" rel="noopener" href="https://tuurlauryssen.com/posts/explained/en/1-ai-might-get-you-noticed-but-people-skills-get-you-hired.html"><h2 data-nl="AI valt op. Mensen worden aangenomen.">AI gets noticed. People get hired.</h2><b data-nl="Lees">Read</b></a></div>
+<section id="join"><h2 data-nl="Vang de volgende.">Catch the next one.</h2><form id="form"><input id="email" type="email" required aria-label="Email" placeholder="your@email.com"><button data-nl="Vangen">Catch</button></form><p id="note" role="status"></p></section></main>
+<footer><span>Tuur Lauryssen</span><span>2026</span></footer>
+<script src="matter.min.js"></script><script src="shared.js"></script>
+<script>
+{
+const {Engine,Bodies,Body,Composite,Constraint}=Matter,box=document.getElementById('box'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const C={t:'#ff5130',l:'#ffe14a',g:'#00b469',p:'#ff9fd6',b:'#2f55ff',w:'#fff',k:'#17131f'};
+let eng,items=[],W,H,drag=null,moved=0;
+function add(o){const w=o.w,h=o.h??o.w,opt={restitution:.45,friction:.35,frictionAir:.008,density:.001,angle:o.a||0};
+  const body=o.shape==='circle'?Bodies.circle(o.x,o.y,w/2,opt):Bodies.rectangle(o.x,o.y,w,h,{...opt,chamfer:{radius:Math.min(o.r??0,h/2-1,w/2-1)}});
+  const el=document.createElement('div');el.className='b '+(o.cls||'');
+  el.style.cssText=`width:${w}px;height:${h}px;background:${o.c};color:${o.ink||C.k};border-radius:${o.shape==='circle'?'50%':(o.r??0)+'px'};font-size:${o.fs||h*.8}px`;
+  if(o.text)el.textContent=o.text;if(o.cls==='face')el.innerHTML='<i></i>';
+  if(o.text)el.setAttribute('aria-hidden','true');
+  el.addEventListener('pointerdown',e=>{const r=box.getBoundingClientRect(),p={x:e.clientX-r.left,y:e.clientY-r.top};moved=0;
+    drag={c:Constraint.create({pointA:p,bodyB:body,pointB:{x:p.x-body.position.x,y:p.y-body.position.y},stiffness:.12,damping:.08,length:0}),p};
+    Composite.add(eng.world,drag.c);el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',e=>{if(!drag)return;const r=box.getBoundingClientRect();moved+=Math.abs(e.movementX)+Math.abs(e.movementY);drag.c.pointA={x:e.clientX-r.left,y:Math.min(H,e.clientY-r.top)}});
+  const end=()=>{if(!drag)return;Composite.remove(eng.world,drag.c);drag=null;if(o.go&&moved<8)document.querySelector(o.go).scrollIntoView({behavior:still?'auto':'smooth'})};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+  box.append(el);Composite.add(eng.world,body);items.push({el,body,w,h})}
+function build(){items.forEach(i=>i.el.remove());items=[];drag=null;W=box.clientWidth;H=box.clientHeight;
+  eng=Engine.create({gravity:{x:0,y:1.15}});const T=400,s={isStatic:true,friction:.6};
+  Composite.add(eng.world,[Bodies.rectangle(W/2,H+T/2,W*3,T,s),Bodies.rectangle(-T/2,H/2-H*2,T,H*7,s),Bodies.rectangle(W+T/2,H/2-H*2,T,H*7,s)]);
+  const nl=document.documentElement.lang==='nl',u=Math.min(Math.sqrt(W*H)*.235,W*.31),m=W<600;
+  const L=[['I',.62,1.25,C.t,'r'],['N',1.05,1.05,C.k,'r',C.l],['S',1.15,1.15,C.l,'circle'],['P',1,1.1,C.b,'r',C.w],['I',.6,1.2,C.w,'r'],['R',1.12,1.12,C.p,'circle'],['E',1,1.1,C.g,'r']];
+  L.forEach(([t,w,h,c,s2,ink],i)=>{const row=m?Math.floor((6-i)/3):0,col=m?i%3:i,n=m?3:7;
+    add({text:t,w:w*u,h:h*u,c,ink,shape:s2,r:u*.14,fs:u*.95,x:W*(col+.5)/n,y:-u*(.8+row*1.5+(i*37%5)*.16),a:((i*53%7)-3)*.07})});
+  const ps=Math.max(20,u*.2);
+  add({text:nl?'jouw aandacht waard':'worth your attention',cls:'pill',w:ps*11.6,h:ps*2.5,r:ps*1.25,c:C.w,fs:ps,x:W*.45,y:-u*(m?5.6:2.6),a:.1});
+  add({text:nl?'lees dit':'read this',cls:'pill',w:ps*6.4,h:ps*2.7,r:ps*1.35,c:C.k,ink:C.w,fs:ps*1.15,x:W*.7,y:-u*(m?6.4:3.4),a:-.2,go:'#story'});
+  add({cls:'face',w:u*.72,shape:'circle',c:C.l,x:W*.25,y:-u*(m?7.2:3.3)});
+  add({cls:'face',w:u*.5,shape:'circle',c:C.t,x:W*.85,y:-u*(m?7.4:4)});
+  add({w:u*.4,shape:'circle',c:C.b,x:W*.5,y:-u*(m?7.9:4.2)});add({w:u*.36,h:u*.36,r:u*.05,c:C.w,x:W*.6,y:-u*(m?8.3:4.6),a:.6});
+  if(still)for(let i=0;i<900;i++)Engine.update(eng,16.6);draw()}
+const draw=()=>items.forEach(({el,body,w,h})=>el.style.transform=`translate(${body.position.x-w/2}px,${body.position.y-h/2}px) rotate(${body.angle}rad)`);
+let prev=0,acc=0;
+function tick(t){acc+=Math.min(50,t-prev);prev=t;if(box.getBoundingClientRect().bottom>0){while(acc>=16.6){Engine.update(eng,16.6);acc-=16.6}draw()}else acc=0;requestAnimationFrame(tick)}
+document.getElementById('shake').addEventListener('click',()=>items.forEach(({body},i)=>{Body.setVelocity(body,{x:((i*47%11)-5)*3.4,y:-16-(i*31%12)});Body.setAngularVelocity(body,((i*29%9)-4)*.05)}));
+document.addEventListener('lang',build);let bw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==bw){bw=innerWidth;build()}});
+document.fonts.ready.then(()=>{build();requestAnimationFrame(t=>{prev=t;tick(t)})});
+}
+</script></body></html>
