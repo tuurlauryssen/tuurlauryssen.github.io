@@ -1,9 +1,10 @@
 /*
   File role: The introduction on the homepage. A pair of eyes made of dots turns into
-  "I'm Tuur.", back into eyes, and then into the line about the newsletter.
+  "I'm Tuur.", then into a few short lines, and at the end back into the eyes.
   Project relation: Loaded by index.html and nl/index.html. The words come from the
   #about section (components/home-content.js), the eyes from assets/img/about/eyes.webp.
-  Without this script, or without canvas, the section simply shows the two lines.
+  Without this script, or without canvas, the section simply shows the lines as text.
+  With reduced motion it shows the eyes, standing still, above that text.
 */
 
 (function () {
@@ -18,8 +19,10 @@
   const base = document.currentScript.src.replace(/js\/eyes\.js.*$/, '');
   const INK = '#111';
   const FONT = '"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif';
-  const HOLD = [1700, 2000, 1300, 3800]; // eyes, name, eyes, line
-  const MOVE = 1500;
+  const LINES = [...section.querySelectorAll('h2, p')].map((line) => line.textContent.trim());
+  // How long the eyes and every line stay: longer lines get more time to read.
+  const HOLD = [1900, ...LINES.map((line) => 900 + 230 * line.split(/\s+/).length)];
+  const MOVE = 1350;
   const TOTAL = HOLD.reduce((sum, hold) => sum + hold + MOVE, 0);
   const EYES = { width: 440, height: 180, middle: 90 }; // the picture, and how high the pupils are
 
@@ -91,7 +94,7 @@
 
   function wordDots(text) {
     const pen = sheet(width, height);
-    const words = text.trim().split(/\s+/);
+    const words = text.split(/\s+/);
     pen.font = `500 100px ${FONT}`;
     pen.letterSpacing = '-3px';
     // Take the split that allows the largest letters, with a preference for fewer lines.
@@ -128,8 +131,7 @@
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    const eyes = eyeDots();
-    const plans = [eyes, wordDots(section.querySelector('h2').textContent), eyes, wordDots(section.querySelector('p').textContent)];
+    const plans = calm ? [eyeDots()] : [eyeDots(), ...LINES.map(wordDots)];
     const count = Math.max(...plans.map((plan) => plan.length));
     // Pair the dots column by column, so that each one only travels a short distance.
     shapes = plans.map((plan) => {
@@ -159,7 +161,7 @@
   }
 
   function draw() {
-    const [step, left] = calm ? [3, 0] : locate(clock);
+    const [step, left] = calm ? [0, 0] : locate(clock);
     const go = Math.max(0, (left - HOLD[step]) / MOVE);
     // A picture that stands still does not have to be drawn again.
     const state = `${step}:${go}`;
@@ -203,7 +205,7 @@
   }
 
   function start() {
-    section.classList.add('live');
+    section.classList.add(calm ? 'still' : 'live');
     build();
     draw();
     // The story only moves on while someone can see it.

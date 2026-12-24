@@ -90,10 +90,10 @@ nav div { display: flex; gap: clamp(18px, 2.4vw, 36px); }
 
 .about { padding: 0 var(--gutter) var(--space); }
 .about canvas { display: none; width: calc(100% + 2 * var(--gutter)); height: min(clamp(330px, 46vw, 780px), 84vh); margin: 0 calc(-1 * var(--gutter)); }
-.about h2, .about p { max-width: 12em; font-size: clamp(40px, 8vw, 130px); font-weight: 500; letter-spacing: -0.045em; line-height: 1; }
+.about h2, .about p { max-width: 20em; font-size: clamp(32px, 5.4vw, 88px); font-weight: 500; letter-spacing: -0.045em; line-height: 1.08; }
 .about p { margin: 0; }
 /* While the eyes are running, the same words stay available to screen readers. */
-.about.live canvas { display: block; }
+.about.live canvas, .about.still canvas { display: block; }
 .about.live h2, .about.live p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* ---------- Forms ---------- */

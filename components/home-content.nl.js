@@ -7,10 +7,14 @@ window.INSPIRE_HOME_CONTENT = {
   hero: {
     tagline: 'Jouw aandacht waard.'
   },
-  // The eyes on the homepage turn into these two lines.
+  // The eyes on the homepage turn into the name and then into these lines, one by one.
   about: {
     name: 'Ik ben Tuur.',
-    text: 'Ik zoek ideeën die je aandacht waard zijn.'
+    lines: [
+      'Ik studeerde vijf jaar techniek.',
+      'Mensen begrijpen is moeilijker.',
+      'Dus zoek ik nu ideeën die je aandacht waard zijn.'
+    ]
   },
   subscribe: {
     title: 'Mis de volgende niet.'
