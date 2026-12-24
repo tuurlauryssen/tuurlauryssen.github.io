@@ -134,6 +134,7 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
     // 0 at the top of the page, 1 once the opening has been scrolled through.
     const scrolled = () => clamp(-opening.getBoundingClientRect().top / (canvas.clientHeight / SCREENS * DROP));
     let progress = scrolled();
+    let drawn = 0;
     let quality = Math.min(window.devicePixelRatio || 1, 2);
     let sway = 0;
     let swayTarget = 0;
@@ -154,7 +155,9 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
     }
 
     function draw(time) {
-      progress += (scrolled() - progress) * (still ? 1 : 0.14);
+      // Follow the scroll softly, at the same speed on fast and slow devices.
+      progress += (scrolled() - progress) * (still ? 1 : 1 - Math.exp((drawn - time) / 90));
+      drawn = time;
       sway += (swayTarget - sway) * 0.02;
       gl.uniform1f(uniform.T, 20 + time / 1000 * SPEED);
       gl.uniform1f(uniform.S, progress * 0.75);
