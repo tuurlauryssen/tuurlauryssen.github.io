@@ -20,6 +20,7 @@ Public site for INSPIRE. This repo serves the homepage, archive, bilingual artic
 - `assets/js/eyes.js`: the introduction, where a pair of eyes made of dots turns into words, line by line; text via `about` in the home content, picture `assets/img/about/eyes.webp`, timing via `HOLD` and `MOVE`
 - `assets/js/ending.js`: the end of the homepage and the stories page, where the attention counter rises from behind the mountain, drawn in dots; shares `assets/js/dots.js` with the eyes
 - Colours: one palette at the top of `assets/css/style.css` (`--ink`, `--soft`, `--morning`, `--evening`, `--white`, `--red`), which the scripts read too; `assets/img/dots.svg` is the dotted edge between two backgrounds
+- `assets/img/logo.svg`: the logo, an i with an eye for a dot. The same drawing stands in the menu of every page and in the import template, where `initLogoEye` in `main.js` lets it follow the reader; `favicon.svg` and `apple-touch-icon.png` have a larger eye, on white
 - `assets/js/landscape.js`: the opening of the homepage and the stories page. Layers the rendered mountain, pines and clouds from `assets/img/hero/` (made with `scripts/landscape/`) around the word in `data-word` and animates clouds, mist, light and water; calmness via `SPEED` and `SWAY`
 - `assets/js/beehiiv.js`: Beehiiv-related archive rendering
 - `assets/data/posts.json`: post manifest used by the site

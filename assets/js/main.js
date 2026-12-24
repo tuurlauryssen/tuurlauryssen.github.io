@@ -712,6 +712,22 @@ function initKeyboardNav() {
   });
 }
 
+// The eye in the logo looks at the mouse or finger.
+function initLogoEye() {
+  const pupil = document.querySelector(".logo-pupil");
+  if (!pupil || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  window.addEventListener("pointermove", (e) => {
+    const box = pupil.ownerSVGElement.getBoundingClientRect();
+    const x = e.clientX - box.left - box.width / 2;
+    const y = e.clientY - box.top - box.height * 0.24;
+    const reach = 4.5 / Math.max(40, Math.hypot(x, y));
+    pupil.setAttribute("transform", `translate(${(x * reach).toFixed(2)} ${(y * reach).toFixed(2)})`);
+  }, { passive: true });
+}
+
 function setSubscribeFeedback(form, message, isError = false) {
   const feedback = form.querySelector("[data-subscribe-feedback]");
 
@@ -943,6 +959,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initializeAnalytics().catch((error) => {
     console.error("Analytics initialization failed", error);
   });
+  initLogoEye();
   initSharedHomeContactSections();
   initScrollProgress();
   initSmoothScroll();

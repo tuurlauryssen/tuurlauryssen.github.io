@@ -58,6 +58,14 @@ h2 { font-size: clamp(32px, 3.6vw, 56px); }
 nav { display: flex; align-items: center; justify-content: space-between; padding: 14px var(--gutter); }
 nav a, footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 nav a { font-weight: 500; }
+/* The i of Inspire, with an eye for a dot that follows the reader (main.js) */
+.brand { gap: 11px; font-size: 19px; }
+.logo { height: 34px; fill: currentColor; }
+@media (max-width: 359px) {
+  nav { font-size: 14px; }
+  .brand { gap: 7px; font-size: 16px; }
+  nav div { gap: 12px; white-space: nowrap; }
+}
 nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 5px; }
 nav div { display: flex; gap: clamp(18px, 2.4vw, 36px); }
 .scenic nav { position: absolute; z-index: 5; inset: 0 0 auto; }
