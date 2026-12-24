@@ -1,7 +1,6 @@
 /*
   File role: The end of the homepage. The mountain from the opening comes back in dots,
   and the attention counter rises from behind it, the way INSPIRE sinks at the top.
-  Now and then a skier comes down.
   Project relation: Loaded by index.html and nl/index.html after dots.js.
   The number comes from home.js, the pictures are the ones landscape.js already loaded.
   Without this script the number is shown as normal text on the black ground.
@@ -22,19 +21,14 @@
   // The same choice as in landscape.js, so that nothing is loaded twice.
   const small = matchMedia('(max-width: 760px) and (max-aspect-ratio: 3/4)').matches;
   const INK = '#111';
-  const RED = '#d8412f';
   const FONT = '"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif';
   const PEAK = { x: small ? 0.525 : 0.509, y: 0.093 }; // where the summit is in the picture of the mountain
   const CHANGE = 320; // milliseconds for one digit to become the next
-  const RIDE = 5200; // the skier, from the summit until out of sight
-  const REST = 16000; // and how long until the next ride
 
   let pictures = null;
   let stage = null;
   let slots = []; // one per character: the dots it had, the dots it gets, and since when
   let shown = '';
-  let ride = -1;
-  let nextRide = 0;
   let frame = 0;
   let drawn = '';
 
@@ -156,85 +150,14 @@
     return smooth(0.42, 0.97, (window.innerHeight - box.top) / Math.min(box.height, window.innerHeight * 1.15));
   }
 
-  // Down the left flank, along the edge of the forest and out on the right.
-  function skiAt(t) {
-    const { width, height, top } = stage;
-    const base = height * 0.90;
-    if (t < 0.52) {
-      const e = Math.pow(t / 0.52, 1.35);
-      const turn = Math.sin(e * 6.2832 * 3) * width * 0.028 * Math.sin(Math.min(1, e * 1.15) * 2.8);
-      return [width * (0.5 - 0.17 * e * e) + turn, mix(top + 3, base, e), 0.68 + 0.32 * e];
-    }
-    const e = (t - 0.52) / 0.48;
-    return [mix(width * 0.33, width * 1.08, e * (0.75 + 0.25 * e)), base - Math.abs(Math.sin(e * 9.4)) * height * 0.012, 1];
-  }
-
-  function drawSkier(x, y, high, { side, lean, crouch, now }) {
-    const down = crouch * 0.12;
-    const flutter = Math.sin(now / 70) * 0.04;
-    const line = (color, wide, ...points) => {
-      ctx.strokeStyle = color;
-      ctx.lineWidth = wide;
-      ctx.beginPath();
-      points.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b)));
-      ctx.stroke();
-    };
-    ctx.save();
-    ctx.globalAlpha = 1;
-    ctx.translate(x, y);
-    ctx.scale(side * high, high);
-    ctx.rotate(lean);
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    line('#fff3dc', 0.05, [-0.52, 0], [0.50, 0], [0.61, -0.07]); // skis
-    line('#9db0d3', 0.15, [-0.03, -0.05], [0.14 + down * 0.4, -0.27 + down * 0.4], [-0.13, -0.42 + down]); // legs
-    line('#dfe6f2', 0.03, [0.23, -0.52 + down], [-0.32, -0.20]); // pole
-    line(RED, 0.21, [-0.12, -0.47 + down], [0.10 + down * 0.5, -0.71 + down * 1.3]);
-    line(RED, 0.09, [0.08, -0.67 + down], [0.23, -0.50 + down]);
-    line('#fffdf8', 0.055, [0.10, -0.79 + down * 1.3], [-0.12, -0.83 + flutter + down], [-0.32, -0.78 - flutter * 1.6 + down]); // scarf
-    ctx.fillStyle = '#f2c9a4';
-    ctx.beginPath();
-    ctx.arc(0.19 + down * 0.5, -0.90 + down * 1.3, 0.105, 0, 6.3);
-    ctx.fill();
-    ctx.fillStyle = RED; // hat
-    ctx.beginPath();
-    ctx.arc(0.185 + down * 0.5, -0.915 + down * 1.3, 0.12, 2.9, 6.1);
-    ctx.fill();
-    line('#141a26', 0.05, [0.20 + down * 0.5, -0.90 + down * 1.3], [0.29 + down * 0.5, -0.89 + down * 1.3]); // goggles
-    ctx.restore();
-  }
-
-  function drawRide(now) {
-    const t = (now - ride) / RIDE;
-    const [x, y, scale] = skiAt(t);
-    const [lastX, lastY] = skiAt(Math.max(0, t - 0.01));
-    ctx.strokeStyle = '#fff';
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.lineWidth = 2.4;
-    ctx.beginPath();
-    for (let k = Math.max(0, t - 0.5); k < t; k += 0.006) {
-      ctx.lineTo(...skiAt(k).slice(0, 2));
-    }
-    ctx.lineTo(x, y);
-    ctx.stroke();
-    drawSkier(x, y, Math.max(38, Math.min(stage.height * 0.118, 74)) * scale, {
-      side: x >= lastX ? 1 : -1,
-      lean: Math.min(0.5, Math.abs(y - lastY) / (Math.hypot(x - lastX, y - lastY) + 0.01) * 0.45),
-      crouch: 0.4 + 0.4 * Math.sin(now / 210),
-      now,
-    });
-  }
-
   function draw(now) {
     const up = risen();
-    const riding = ride >= 0;
     const changing = slots.some((slot) => now - slot.since < CHANGE);
     const state = `${up.toFixed(4)}${shown}`;
-    if (state === drawn && !riding && !changing) {
+    if (state === drawn && !changing) {
       return;
     }
-    drawn = riding || changing ? '' : state;
+    drawn = changing ? '' : state;
     const { width, height, top, size, picture } = stage;
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = INK;
@@ -261,19 +184,9 @@
     });
     ctx.fill();
     ctx.drawImage(picture, 0, 0, width, height);
-    if (riding) {
-      drawRide(now);
-    }
   }
 
   function run(now) {
-    if (ride < 0 && now > nextRide && risen() > 0.98) {
-      ride = now;
-    }
-    if (ride >= 0 && now - ride > RIDE) {
-      ride = -1;
-      nextRide = now + REST;
-    }
     draw(now);
     frame = requestAnimationFrame(run);
   }
@@ -293,8 +206,6 @@
         cancelAnimationFrame(frame);
         if (entry.isIntersecting) {
           frame = requestAnimationFrame(run);
-        } else {
-          ride = -1;
         }
       }).observe(canvas);
     }
