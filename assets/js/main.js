@@ -722,8 +722,8 @@ function initLogoEye() {
   window.addEventListener("pointermove", (e) => {
     const box = pupil.ownerSVGElement.getBoundingClientRect();
     const x = e.clientX - box.left - box.width / 2;
-    const y = e.clientY - box.top - box.height * 0.24;
-    const reach = 4.5 / Math.max(40, Math.hypot(x, y));
+    const y = e.clientY - box.top - box.height * 0.29;
+    const reach = 3.4 / Math.max(40, Math.hypot(x, y));
     pupil.setAttribute("transform", `translate(${(x * reach).toFixed(2)} ${(y * reach).toFixed(2)})`);
   }, { passive: true });
 }

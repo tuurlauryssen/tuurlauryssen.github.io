@@ -12,12 +12,12 @@
   // waterline lies at 80% of a screen.
   const SCREENS = 1.12;
   const WATER = 0.80;
-  const WAIT = 500; // milliseconds in which only the landscape is there
-  const DOWN = 2200; // milliseconds from the summit to the lake
-  const ACROSS = 2200; // and along the words
+  const WAIT = 300; // milliseconds in which only the landscape is there
+  const DOWN = 1700; // milliseconds from the summit to the lake
+  const ACROSS = 1600; // and along the words
   const END = DOWN + ACROSS;
-  const BIRDS = 38000; // the birds come back after this time
-  const CROSSING = 21000; // and need this long to cross the picture
+  const BIRDS = 30000; // the birds come back after this time
+  const CROSSING = 16000; // and need this long to cross the picture
   const LEAVE = [0.05, 0.24]; // the wind takes the words in this part of a screen of scrolling
   const SNOW = '#fff';
   const INK = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim(); // from style.css
@@ -313,6 +313,8 @@
       const [x, y, scale] = position(stage, time);
       const [lastX, lastY] = position(stage, Math.max(0, time - 40));
       const heading = Math.atan2(y - lastY, x - lastX);
+      const box = canvas.getBoundingClientRect();
+      document.dispatchEvent(new CustomEvent('landscape:look', { detail: { x: box.left + x, y: box.top + y } })); // INSPIRE watches the skier
       if (x < stage.width + size) {
         for (let i = Math.max(1, Math.round(2.5 * step)); i > 0; i -= 1) {
           powder.push({ x: x - Math.cos(heading) * size * 0.1 * scale, y, vx: (-Math.cos(heading) * random(0, 2.4) + random(-0.5, 0.5)) * scale, vy: -random(0.4, 2.2) * scale, r: random(2, 6) * scale, born: time, floor: Math.max(y, water) + 2 });

@@ -23,7 +23,7 @@
   const INK = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim(); // from style.css
   const FONT = '"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif';
   const PEAK = { x: small ? 0.525 : 0.509, y: 0.093 }; // where the summit is in the picture of the mountain
-  const CHANGE = 320; // milliseconds for one digit to become the next
+  const CHANGE = 220; // milliseconds for one digit to become the next
 
   let pictures = null;
   let stage = null;

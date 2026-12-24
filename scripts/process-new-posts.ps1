@@ -905,7 +905,7 @@ function Write-PostFile {
   <div class="progress-bar" id="progressBar"></div>
 
   <nav>
-    <a class="brand" href="$homeLink"><svg class="logo" viewBox="28 3 44 93" aria-hidden="true"><circle cx="50" cy="25" r="17.5" fill="none" stroke="currentColor" stroke-width="7"/><circle class="logo-pupil" cx="50" cy="25" r="7"/><path d="M45.2 50.5h9.6q2.4 0 2.7 2.5l4 38q.3 4-3.5 4H42q-3.8 0-3.5-4l4-38q.3-2.5 2.7-2.5Z"/></svg>Inspire</a>
+    <a class="brand" href="$homeLink" aria-label="Inspire"><svg class="logo" viewBox="15.75 4.25 32.5 55.25" aria-hidden="true"><circle cx="32" cy="20.5" r="13" fill="none" stroke="currentColor" stroke-width="6.5"/><circle class="logo-pupil" cx="32" cy="20.5" r="5.4"/><path d="M28.5 40.5h7q1.8 0 2 1.8l2 14.5q.3 2.7-2.3 2.7H26.8q-2.6 0-2.3-2.7l2-14.5q.2-1.8 2-1.8Z"/></svg>nspire</a>
     <div>
       <a href="$archiveLink">$($copy.Archive)</a>
       <a href="#subscribe">$($copy.Subscribe)</a>
