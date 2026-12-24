@@ -1,7 +1,7 @@
 /*
   File role: Main stylesheet for the whole site.
   Project relation: Shared by the homepage, archive and article pages. The homepage
-  opens with a landscape (assets/js/landscape.js) that dissolves into a white page.
+  opens with a landscape (assets/js/landscape.js) whose lake fades into a white page.
   Everything after that is type, thin lines and one 12-column grid.
 */
 
@@ -54,20 +54,19 @@ nav div { display: flex; gap: clamp(18px, 2.4vw, 36px); }
 .home nav { position: absolute; z-index: 5; inset: 0 0 auto; color: #fff; }
 
 /* ---------- Homepage opening ---------- */
-.opening { position: relative; height: 200vh; height: 200lvh; }
-.stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; color: #fff; background: linear-gradient(#22426b, #a88a92 62%, #f0a87e 73%, #54505f 73%, #2c4055); }
+/* The picture is 1.45 screens tall: it stays put for 0.6 screen, then slides up. */
+.opening { position: relative; height: 205vh; height: 205lvh; }
+.stage { position: sticky; top: 0; height: 145vh; height: 145lvh; overflow: hidden; color: #fff; background: linear-gradient(#22426b, #a88a92 43%, #f0a87e 50%, #54505f 51%, #2c4055 69%, #fff 94%); }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.7s; }
 .stage canvas.is-ready { opacity: 1; }
 /* The visible name is drawn inside the landscape; this heading shows only without WebGL. */
-.stage h1 { position: absolute; top: 20%; left: var(--gutter); opacity: 0; font-size: 21vw; }
-.opening p { position: absolute; color: #fff; top: calc(100vh - 74px); top: calc(100svh - 74px); left: var(--gutter); margin: 0; font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; }
+.stage h1 { position: absolute; top: 14%; left: var(--gutter); opacity: 0; font-size: 21vw; }
+.stage p { position: absolute; top: calc(100vh - 74px); top: calc(100svh - 74px); left: var(--gutter); margin: 0; font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; }
 .no-landscape .stage h1 { opacity: 1; }
-.no-landscape .stage { background: url("../img/hero/still.jpg") center 73% / cover; }
+.no-landscape .stage { background: linear-gradient(transparent 62%, #fff 94%), url("../img/hero/still.jpg") top / cover; }
 .no-landscape .opening { height: auto; }
 
-/* The first story rises into the mist while it turns white. */
-#latest { position: relative; margin-top: -64vh; margin-top: -64lvh; }
-.no-landscape #latest { margin-top: 0; padding-top: var(--space); }
+#latest { padding-top: clamp(24px, 4vw, 72px); }
 .lead h2 { text-wrap: balance; font-size: clamp(46px, 8.6vw, 150px); line-height: 0.93; letter-spacing: -0.055em; }
 .lead h2 a { text-decoration: none; }
 .lead-side { grid-column: 1 / span 4; margin-top: clamp(32px, 5vw, 80px); }

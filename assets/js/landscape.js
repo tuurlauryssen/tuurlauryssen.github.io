@@ -3,14 +3,14 @@
   Project relation: Used by index.html and nl/index.html on <canvas data-landscape>.
   The mountain, pines and clouds are detailed renders (assets/img/hero/, made with
   scripts/landscape/); this file layers them and adds everything that moves: clouds,
-  mist, sunlight, water. While the reader scrolls through the surrounding .opening
-  section, the word drops behind the mountain and mist rises until the picture has
-  become the white page. Without WebGL a still picture is shown (style.css).
+  mist, sunlight, water. The canvas is taller than the screen. While the reader
+  scrolls through the surrounding .opening section the picture first stays put and the
+  word drops behind the mountain; then it slides up and its lake fades into the page. Without WebGL a still picture is shown (style.css).
 */
 
 (function () {
   const FRAGMENT = `precision highp float;
-uniform vec2 R;uniform float T,S,W,M,E;uniform sampler2D X,P,F,C;
+uniform vec2 R;uniform float T,S,O,M,E;uniform sampler2D X,P,F,C;
 float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
@@ -41,7 +41,7 @@ vec3 scene(vec2 p,float word){float y=max(p.y,0.);
   float a=(p.x+sw+M*.030+hw+mix(.042,wd-hw+.055,tall))/wd,b=(hw-p.x-sw-M*.030+mix(.042,wd-hw+.055,tall))/wd;float u=a<b?a:b;
   if(u>0.&&u<.998){vec4 t=texture2D(F,vec2(a<b?u*.5:1.-u*.5,1.-wy));c=mix(c,t.rgb,t.a);}}
  return c;}
-void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-.5*R.x)/R.y,gl_FragCoord.y/R.y-.27);vec3 c;
+void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-.5*R.x)/R.y,(gl_FragCoord.y-O)/R.y-.27);vec3 c;
  if(p.y>0.)c=scene(p,.98);
  else{float d=-p.y,z=1./(d+.030);vec2 w=vec2(p.x*z*1.9,z*3.6);
   float a=fb(w+vec2(T*.10,T*.42))-.47,b=fb(w*vec2(.30,.8)+vec2(9.-T*.05,T*.22))-.47,gust=smoothstep(.42,.70,fb(vec2(p.x*1.6+T*.03,d*9.)));
@@ -49,11 +49,13 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
   for(int i=0;i<3;i++){float j=(float(i)-1.)*(.012+.055*d)*(.35+am);c+=scene(vec2(p.x+o.x*(d*3.+.05),max(d*1.03+o.y+j*.55,.0005)),.16);}
   c/=3.;c=mix(c*vec3(.88,.94,1.02),vec3(.05,.11,.18),smoothstep(.0,.36,d)*.52+.04);
   c+=vec3(1.,.72,.50)*smoothstep(.20,.42,a)*am*.10*smoothstep(.0,.04,d);c=mix(c,vec3(.80,.74,.76),exp(-d*95.)*.42);}
- vec2 v=gl_FragCoord.xy/R-.5;c=pow(c,vec3(.92,.94,.95))*1.03;c*=1.-dot(v,v)*.30;c+=(hs(gl_FragCoord.xy+fract(T))-.5)*.014;
- if(W>0.){float uy=gl_FragCoord.y/R.y,m=fb(vec2(gl_FragCoord.x/R.y*1.7+T*.05,uy*3.2-T*.03));c=mix(c,vec3(1.),smoothstep(0.,1.,W*2.5-uy*1.1-.32*(1.-W)+(m-.5)*.62*(1.-W)));}
+ vec2 v=vec2(gl_FragCoord.x/R.x-.5,max(p.y-.23,-.5));c=pow(c,vec3(.92,.94,.95))*1.03;c*=1.-dot(v,v)*.30;c+=(hs(gl_FragCoord.xy+fract(T))-.5)*.014;
+ // below the first screen the lake dissolves into the white page
+ float end=-p.y-.27;if(end>-.04)c=mix(c,vec3(1.),smoothstep(.0,1.,(end+.02+(fb(vec2(p.x*1.8+T*.02,p.y*5.-T*.015))-.47)*.16*smoothstep(.40,.26,end))/.34));
  gl_FragColor=vec4(c,1.);}`;
   const SPEED = 1;
   const SWAY = 1;
+  const SCREENS = 1.45; // height of .stage in style.css, in screens
   const VERTEX = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   const clamp = (value) => Math.min(1, Math.max(0, value));
   const ease = (value) => value * value * (3 - 2 * value);
@@ -108,6 +110,7 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return fail();
     gl.useProgram(program);
+    gl.enable(gl.SCISSOR_TEST);
 
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -115,7 +118,7 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
     gl.enableVertexAttribArray(position);
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
     const uniform = {};
-    ['R', 'M', 'T', 'S', 'W', 'E', 'X', 'P', 'F', 'C'].forEach((name) => { uniform[name] = gl.getUniformLocation(program, name); });
+    ['R', 'M', 'T', 'S', 'O', 'E', 'X', 'P', 'F', 'C'].forEach((name) => { uniform[name] = gl.getUniformLocation(program, name); });
     gl.uniform1f(uniform.E, extent);
     [['X', wordCanvas(word)], ['P', mountain], ['F', trees], ['C', clouds]].forEach(([name, source], unit) => {
       gl.activeTexture(gl.TEXTURE0 + unit);
@@ -142,7 +145,10 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
       canvas.width = Math.max(1, Math.round(canvas.clientWidth * quality));
       canvas.height = Math.max(1, Math.round(canvas.clientHeight * quality));
       gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.uniform2f(uniform.R, canvas.width, canvas.height);
+      // R is one screen; O is the part of the lake that lies below it.
+      const screen = canvas.height / SCREENS;
+      gl.uniform2f(uniform.R, canvas.width, screen);
+      gl.uniform1f(uniform.O, canvas.height - screen);
       if (still) draw(0);
     }
 
@@ -150,9 +156,14 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
       progress += (scrolled() - progress) * (still ? 1 : 0.14);
       sway += (swayTarget - sway) * 0.02;
       gl.uniform1f(uniform.T, 20 + time / 1000 * SPEED);
-      gl.uniform1f(uniform.S, ease(clamp(progress / 0.62)) * 0.75);
-      gl.uniform1f(uniform.W, clamp((progress - 0.28) / 0.6));
+      gl.uniform1f(uniform.S, ease(clamp(progress / 0.95)) * 0.75);
       gl.uniform1f(uniform.M, sway * SWAY);
+      // Only draw what is on screen, plus a margin for fast scrolling.
+      const box = canvas.getBoundingClientRect();
+      const ratio = canvas.height / box.height;
+      const bottom = Math.max(0, Math.floor((box.bottom - window.innerHeight - 240) * ratio));
+      const top = Math.min(canvas.height, Math.ceil((box.bottom + 240) * ratio));
+      gl.scissor(0, bottom, canvas.width, Math.max(0, top - bottom));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
 
