@@ -22,20 +22,23 @@ vec3 scene(vec2 p,float word){float y=max(p.y,0.);
  float glow=distance(p*vec2(1.,1.5),vec2(hw*.92,.10));c+=vec3(.40,.20,.07)*exp(-glow*3.6);
  vec2 q=vec2(p.x/3.0+.5+T*.0016-M*.002,1.-y/.98);
  q+=(vec2(fb(p*2.4+T*.022),fb(p*2.4+9.-T*.018))-.47)*vec2(.018,.030);
- q.x=1.-abs(mod(q.x,2.)-1.);vec4 k=texture2D(C,q);c=mix(c,k.rgb*1.06,k.a*.92);
+ q.x=1.-abs(mod(q.x,2.)-1.);vec4 k=texture2D(C,q);c=mix(c,k.rgb*mix(1.06,.80,smoothstep(.50,.72,y)),smoothstep(.0,.80,k.a)*.96);
  // the word stands in the sky
- float tw=asp*.92,th=min(tw*.25*(1.+.35*tall),.42);vec2 w=vec2(p.x/tw+.5,(p.y-.245-.10*tall+S)/th);
+ // fully visible: the summit (at .42 of the mountain's scale z) only touches its lower edge
+ float z=max(mix(.84,.96,tall),hw/1.18),base=.42*z-.010,th=min(asp*.92*mix(.200,.335,tall),.640-base),tw=min(asp*.92,th/.185);
+ vec2 w=vec2(p.x/tw+.5,(p.y-base+S)/th);
  if(w.x>0.&&w.x<1.&&w.y>0.&&w.y<1.)c=mix(c,vec3(1.,.985,.955),texture2D(X,vec2(w.x,1.-w.y)).r*word);
  // the mountain, with cloud shadows sliding over it
- float z=max(mix(.90,.96,tall),hw/1.18);vec2 m=vec2((p.x+M*.004)/z,y/z/.46667);
+ vec2 m=vec2((p.x+M*.004)/z,y/z/.46667);
  if(m.y<1.&&abs(m.x)<E){vec4 r=texture2D(P,vec2(m.x/E*.5+.5,1.-m.y));
   float sun=smoothstep(.34,.60,fb(vec2(m.x*2.6-T*.020,m.y*1.6+T*.005)));c=mix(c,r.rgb*mix(vec3(.60,.65,.78),vec3(1.10,1.07,1.03),sun),r.a);}
  // morning mist over the far shore
  float mi=exp(-y*17.)*(.30+.95*fb(vec2(p.x*2.4+T*.030,y*10.-T*.012)))+exp(-pow((y-.075)*26.,2.))*.42*smoothstep(.40,.75,fb(vec2(p.x*1.7-T*.022,y*7.+3.)));
  c=mix(c,mix(hor,vec3(.93,.89,.90),.50),clamp(mi,0.,1.)*.88);
  // pines on both banks, moving a little in the wind
- float ts=mix(.94,.74,tall),wd=.64*ts,wy=y/(.48*ts);if(wy<1.){float sw=sin(T*.9+p.x*9.)*.0011*wy*wy*4.;
-  float a=(p.x+sw+M*.012+hw+mix(.02,wd-hw+.055,tall))/wd,b=(hw-p.x-sw-M*.012+mix(.02,wd-hw+.055,tall))/wd;float u=a<b?a:b;
+ float ts=mix(.94,.74,tall),wd=.64*ts,wy=y/(.48*ts);if(wy<1.){float gust=.45+.9*ns(vec2(p.x*1.3-T*.35,T*.12));
+  float sw=(sin(T*1.25+p.x*12.)+.40*sin(T*2.7+p.x*25.))*.0130*gust*pow(wy,1.4);
+  float a=(p.x+sw+M*.030+hw+mix(.042,wd-hw+.055,tall))/wd,b=(hw-p.x-sw-M*.030+mix(.042,wd-hw+.055,tall))/wd;float u=a<b?a:b;
   if(u>0.&&u<.998){vec4 t=texture2D(F,vec2(a<b?u*.5:1.-u*.5,1.-wy));c=mix(c,t.rgb,t.a);}}
  return c;}
 void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-.5*R.x)/R.y,gl_FragCoord.y/R.y-.27);vec3 c;

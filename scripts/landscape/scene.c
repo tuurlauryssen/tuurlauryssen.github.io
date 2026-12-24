@@ -53,7 +53,7 @@ static void splat(float*im,float*dep,int iw,int ih,float cx,float by,float hp,in
   float a=BI(s->a);if(a<.01f)continue;float l=BI(s->l)/a,o=BI(s->o)/a;a=cl(a*1.12f);V c=add(mul(base,sc(SUN,l*sun*.62f)),mul(base,sc(AMB,o*amb)));c=haze(c,z,wh,px,1);float*p=im+q*4;p[0]+=(c.x-p[0])*a;p[1]+=(c.y-p[1])*a;p[2]+=(c.z-p[2])*a;p[3]+=(1-p[3])*a;}}
 static void save(const char*f,float*im,int w,int h){/* 2x down, tone, dither */int ow=w/2,oh=h/2;unsigned char*o=malloc(ow*oh*4);for(int y=0;y<oh;y++)for(int x=0;x<ow;x++){float c[4]={0};for(int q=0;q<4;q++){float*p=im+((size_t)(y*2+(q>>1))*w+x*2+(q&1))*4;for(int k=0;k<3;k++)c[k]+=p[k]*p[3];c[3]+=p[3];}for(int k=0;k<3;k++){float v=c[3]>0?c[k]/c[3]:0;o[(y*ow+x)*4+k]=255*tone(v)+hf(x,y,k)*.99f;}o[(y*ow+x)*4+3]=255*c[3]/4+.5f;}FILE*g=fopen(f,"wb");fwrite(&ow,4,1,g);fwrite(&oh,4,1,g);fwrite(o,4,ow*oh,g);fclose(g);free(o);}
 typedef struct{float x,z,h,s;int id;}T; static int cmp(const void*a,const void*b){float p=((T*)a)->z,q=((T*)b)->z;return p<q?1:p>q?-1:0;}
-int main(int c,char**v){size_t N=(size_t)W*D;H=malloc(N*4);F=malloc(N*4);SH=malloc(N*4);AO=malloc(N*4);FILE*f=fopen("t.bin","rb");if(fread(H,4,N,f)!=N||fread(F,4,N,f)!=N)return 1;fclose(f);
+int main(int c,char**v){FILE*f;if(c<2){/* any argument: clouds only */size_t N=(size_t)W*D;H=malloc(N*4);F=malloc(N*4);SH=malloc(N*4);AO=malloc(N*4);f=fopen("t.bin","rb");if(fread(H,4,N,f)!=N||fread(F,4,N,f)!=N)return 1;fclose(f);
  #pragma omp parallel for schedule(dynamic,1)
  for(int i=0;i<NS;i++)conifer(i);
  float ll=sqrtf(L.x*L.x+L.z*L.z),sx=L.x/ll,sz=L.z/ll,sl=L.y/ll;
@@ -91,11 +91,11 @@ int main(int c,char**v){size_t N=(size_t)W*D;H=malloc(N*4);F=malloc(N*4);SH=mall
    /* bank: earth, stones and grass, painted between the rows */
    for(int x=0;x<hw;x++){float top=fh-bank[x]*(row==0?.95f:row==1?.72f:.35f);for(int y=top<0?0:top;y<fh;y++){float q=fbm(x*.02f,y*.05f,5,700+row),w=fbm(x*.11f,y*.16f,3,710);V co=mx(v3(.006f,.007f,.005f),v3(.020f,.018f,.011f),cl(.4f+q+w*.5f));float*p=fi+((size_t)y*fw+x0+x)*4;V cc=mul(co,add(sc(SUN,.16f+.35f*cl(w+.2f)),AMB));p[0]=cc.x;p[1]=cc.y;p[2]=cc.z;p[3]=1;}
      for(int b=0;b<3;b++){float gl=(.003f+.009f*rnd())/px*ss(4,60,bank[x]),gx=x,dir=(rnd()-.5f)*.8f;float r=rnd();for(int q=0;q<gl;q++){int X=gx+dir*q*q/(gl+1),Y=top-q+2+rnd()*2;if(X<0||X>=hw||Y<0||Y>=fh)continue;float*p=fi+((size_t)Y*fw+x0+X)*4;float li=.4f+.8f*q/(gl+1);p[0]=(.014f+.050f*r)*li;p[1]=(.015f+.034f*r)*li;p[2]=(.009f+.012f*r)*li;p[3]=1;}}}}}
- save("trees.raw",fi,fw,fh);
+ save("trees.raw",fi,fw,fh);}
  /* clouds: 2600x760, alpha = cover */
  int cw=2600,ch=760;unsigned char*o=malloc(cw*ch*4);
  #pragma omp parallel for schedule(dynamic,8)
  for(int y=0;y<ch;y++)for(int x=0;x<cw;x++){float p=(x-cw/2)/1000.f*1.25f,e=(ch-y)/1000.f+.0f;float k=1/(e+.16f),u=p*k*.62f,w=k*1.55f;
-  #define CD(a,b) ({float A=(a),B=(b);float q1=fbm(A*.9f+3,B*1.5f,4,800),q2=fbm(A*.9f+8,B*1.5f+5,4,810);float big=fbm(A*.55f+.8f*q1,B*1.1f+.8f*q2,9,820),rip=fbm(A*4.2f+q1*2.6f,B*7.5f+q2*2.6f,6,840);ss(.02f,.62f,big*1.25f+rip*.34f+.10f);})
-  float d=CD(u,w),t=0;for(int s=1;s<=5;s++)t+=CD(u+.045f*s,w+.030f*s);t*=.2f;float lit=expf(-t*2.3f)*(1.25f)+.12f;float thin=1-d;V warm=mx(v3(1.25f,.80f,.62f),v3(1.7f,.88f,.52f),ss(.5f,.05f,e)),sh=mx(v3(.24f,.26f,.38f),v3(.52f,.34f,.36f),ss(.55f,.05f,e));V co=mx(sh,warm,cl(lit*.85f+thin*.25f));float a=d*(.90f)*ss(.0f,.12f,e);unsigned char*q=o+(y*cw+x)*4;q[0]=255*tone(co.x*.62f);q[1]=255*tone(co.y*.62f);q[2]=255*tone(co.z*.62f);q[3]=255*cl(a);}
+  #define CD(a,b) ({float A=(a),B=(b);float q1=fbm(A*.9f+3,B*1.5f,4,800),q2=fbm(A*.9f+8,B*1.5f+5,4,810);float big=fbm(A*.55f+.8f*q1,B*1.1f+.8f*q2,9,820),rip=fbm(A*4.6f+q1*2.2f,B*6.2f+q2*2.2f,8,840);ss(.00f,.66f,big*1.30f+rip*.46f+.10f);})
+  float d=CD(u,w),t=0;for(int s=1;s<=5;s++)t+=CD(u+.045f*s,w+.030f*s);t*=.2f;float lit=expf(-t*3.3f)*1.35f+.04f;float thin=1-d;V warm=mx(v3(1.85f,1.36f,1.12f),v3(2.3f,1.38f,.86f),ss(.5f,.05f,e)),sh=mx(v3(.23f,.26f,.40f),v3(.47f,.33f,.39f),ss(.55f,.05f,e));V co=mx(sh,warm,cl(lit*.80f+thin*thin*.30f));float a=d*(.90f)*ss(.0f,.12f,e);unsigned char*q=o+(y*cw+x)*4;q[0]=255*tone(co.x*.62f);q[1]=255*tone(co.y*.62f);q[2]=255*tone(co.z*.62f);q[3]=255*cl(a);}
  f=fopen("clouds.raw","wb");fwrite(&cw,4,1,f);fwrite(&ch,4,1,f);fwrite(o,4,cw*ch,f);fclose(f);return 0;}
