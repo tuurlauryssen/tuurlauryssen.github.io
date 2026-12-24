@@ -20,13 +20,19 @@
   <meta property="og:site_name" content="INSPIRE">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="preload" as="image" href="../assets/img/hero/mountain.webp" media="(min-width: 761px), (min-aspect-ratio: 3/4)">
+  <link rel="preload" as="image" href="../assets/img/hero/trees.webp" media="(min-width: 761px), (min-aspect-ratio: 3/4)">
+  <link rel="preload" as="image" href="../assets/img/hero/mountain-small.webp" media="(max-width: 760px) and (max-aspect-ratio: 3/4)">
+  <link rel="preload" as="image" href="../assets/img/hero/trees-small.webp" media="(max-width: 760px) and (max-aspect-ratio: 3/4)">
+  <link rel="preload" as="image" href="../assets/img/hero/clouds.webp">
 </head>
-<body>
+<body class="stories scenic">
   <div class="progress-bar" id="progressBar"></div>
   <nav>
-    <a href="index.html">Inspire</a>
+    <a class="brand" href="index.html" aria-label="Inspire"><svg class="logo" viewBox="15.75 4.25 32.5 55.25" aria-hidden="true"><circle cx="32" cy="20.5" r="13" fill="none" stroke="currentColor" stroke-width="6.5"/><circle class="logo-pupil" cx="32" cy="20.5" r="5.4"/><path d="M28.5 40.5h7q1.8 0 2 1.8l2 14.5q.3 2.7-2.3 2.7H26.8q-2.6 0-2.3-2.7l2-14.5q.2-1.8 2-1.8Z"/></svg>nspire</a>
     <div>
       <a href="blog.html">Verhalen</a>
       <a href="../blog.html" title="View the English site">EN</a>
@@ -35,16 +41,19 @@
   </nav>
 
   <main id="main">
-    <div class="page-head">
-      <h1>Verhalen</h1>
+    <div class="opening">
+      <div class="stage">
+        <canvas data-landscape="../assets/img/hero/" data-word="VERHALEN" aria-hidden="true"></canvas>
+        <h1>Verhalen</h1>
+      </div>
+    </div>
+
+    <section class="wrap" id="stories">
       <div class="filter-tabs">
         <button class="ftab active" data-filter="all">Alles</button>
         <button class="ftab" data-filter="explained">Uitgelegd</button>
         <button class="ftab" data-filter="learned">Columns</button>
       </div>
-    </div>
-
-    <section class="wrap">
       <div class="cards" id="allPosts"><p class="loading">Laden…</p></div>
       <div class="load-more-wrap" style="display:none;">
         <button class="button" id="loadMoreBtn">Meer verhalen</button>
@@ -63,20 +72,29 @@
         <p class="feedback" data-subscribe-feedback aria-live="polite"></p>
       </form>
     </section>
-    <footer>
-      <div>
-        <a href="index.html">Inspire</a>
-        <a href="blog.html">Verhalen</a>
-        <a href="index.html#contact">Contact</a>
-      </div>
-      <div><span>© 2026 Tuur Lauryssen</span><span class="footer-updated" data-last-updated></span></div>
-    </footer>
+    <div class="ending" data-ending>
+      <canvas aria-hidden="true"></canvas>
+      <p class="attention" data-attention><b>0</b> <span><span>seconden</span> <span data-copy="attention.text">van je aandacht. De moeite waard.</span></span></p>
+      <footer>
+        <div>
+          <a href="index.html">Inspire</a>
+          <a href="blog.html">Verhalen</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+        <div><span>© 2026 Tuur Lauryssen</span><span class="footer-updated" data-last-updated></span></div>
+      </footer>
+    </div>
   </div>
 
+  <script src="../components/home-content.nl.js"></script>
   <script src="../assets/js/page-config-nl.js"></script>
   <script src="../assets/js/site-config.js"></script>
   <script src="../assets/js/main.js"></script>
   <script src="../assets/data/posts-data.js"></script>
   <script src="../assets/js/beehiiv.js"></script>
+  <script src="../assets/js/home.js"></script>
+  <script src="../assets/js/dots.js"></script>
+  <script src="../assets/js/ending.js"></script>
+  <script src="../assets/js/landscape.js"></script>
 </body>
 </html>

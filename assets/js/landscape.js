@@ -1,6 +1,8 @@
 /*
-  File role: Draws the homepage opening: INSPIRE above a mountain lake (WebGL).
-  Project relation: Used by index.html and nl/index.html on <canvas data-landscape>.
+  File role: Draws the opening of the homepage and the stories page: a word (data-word)
+  above a mountain lake (WebGL).
+  Project relation: Used by index.html, blog.html and their Dutch versions on
+  <canvas data-landscape>.
   The mountain, pines and clouds are detailed renders (assets/img/hero/, made with
   scripts/landscape/); this file layers them and adds everything that moves: clouds,
   mist, sunlight and water. The tagline is written on top of it by skier.js.
@@ -11,7 +13,7 @@
 
 (function () {
   const FRAGMENT = `precision highp float;
-uniform vec2 R;uniform float T,S,O,M,E,K;uniform sampler2D X,P,F,C;
+uniform vec2 R,L;uniform float T,S,O,M,E,K;uniform sampler2D X,P,F,C;
 float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
@@ -22,7 +24,7 @@ vec3 scene(vec2 p,float word){float y=max(p.y,0.);
  // the sky is the white of the page, with a breath of blue behind the mountain so that its snow stands out
  vec3 c=mix(vec3(1.),vec3(.62,.82,.95),exp(-pow(p.x/min(hw*.80,.72),2.))*exp(-pow((y-.20)/.20,2.)));
  // the word starts in the sky, just above the summit (at .42 of the mountain's scale z)
- float z=max(mix(.84,.96,tall),hw/1.18),base=.42*z+.012,wide=asp*mix(.58,.76,tall),th=min(wide*mix(.178,.215,tall),K-base),tw=min(wide,th/.170);
+ float z=max(mix(.84,.96,tall),hw/1.18),base=.42*z+.012,wide=asp*mix(.58,.76,tall),th=min(wide*.172,K-base),tw=th/.172;
  vec2 w=vec2(p.x/tw+.5,(p.y-base+S)/th);
  // clouds, thinner right behind the word and the menu so that both stay readable
  vec2 e=abs(w-.5);float behind=max((1.-smoothstep(.46,.56,e.x))*(1.-smoothstep(.40,.74,e.y)),smoothstep(.67,.75,y));
@@ -34,7 +36,7 @@ vec3 scene(vec2 p,float word){float y=max(p.y,0.);
  if(m.y<1.&&abs(m.x)<E){vec4 r=texture2D(P,vec2(m.x/E*.5+.5,1.-m.y));
   float sun=smoothstep(.34,.60,fb(vec2(m.x*2.6-T*.055,m.y*1.6+T*.012)));c=mix(c,r.rgb*mix(vec3(.60,.70,.86),vec3(1.12,1.10,1.06),sun),r.a);}
  // the word, in the --ink of style.css once graded, slides down in front of the mountain, behind the mist and the pines
- if(w.x>0.&&w.x<1.&&w.y>0.&&w.y<1.)c=mix(c,vec3(.035,.115,.235),texture2D(X,vec2(w.x,1.-w.y)).r*word);
+ if(w.x>0.&&w.x<1.&&w.y>0.&&w.y<1.)c=mix(c,vec3(.035,.115,.235),max(texture2D(X,vec2(w.x,1.-w.y)).r,texture2D(X,vec2(w.x,1.-w.y)-L).g)*word);
  // morning mist over the far shore
  float mi=exp(-y*17.)*(.30+.95*fb(vec2(p.x*2.4+T*.060,y*10.-T*.022)))+exp(-pow((y-.075)*26.,2.))*.42*smoothstep(.40,.75,fb(vec2(p.x*1.7-T*.022,y*7.+3.)));
  c=mix(c,vec3(.95,.98,1.),clamp(mi,0.,1.)*.66);
@@ -60,10 +62,12 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
  // around the bottom of the first screen the lake dissolves into the white page
  float end=-p.y-.13;if(end>-.04)c=mix(c,vec3(1.),smoothstep(.0,1.,(end+.03+(fb(vec2(p.x*1.8+T*.02,p.y*5.-T*.015))-.47)*.08*smoothstep(.18,.11,end))/.17));
  gl_FragColor=vec4(c,1.);}`;
-  const SPEED = 0.6;
+  const SPEED = 0.8;
   const SWAY = 0.5;
   const DROP = 0.6; // the word is gone after scrolling this part of a screen
-  const SCREENS = 1.12; // height of .stage in style.css, in screens
+  const SCREENS = 1.12; // height of .stage in style.css, in screens (on the stories page a lower one)
+  const STRETCH = 0.688; // the shader shows the word 4 / .688 times as wide as high, so this keeps the letters in shape
+  const FONT = '600 400px "Schibsted Grotesk", Arial'; // the letters of the rest of the site
   const VERTEX = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   const clamp = (value) => Math.min(1, Math.max(0, value));
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -76,6 +80,9 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
     return shader;
   }
 
+  // Draws the word white on black: the letters in the red channel, a pupil in the green one,
+  // so that the shader can move it. INSPIRE starts with the i of the logo, which has an eye for a dot.
+  // canvas.reach is how far its pupil can move.
   function wordCanvas(word) {
     const canvas = document.createElement('canvas');
     canvas.width = word ? 2048 : 1;
@@ -84,15 +91,52 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
     ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     if (word) {
-      ctx.fillStyle = '#fff';
-      ctx.font = '600 400px Geist, Arial';
-      ctx.letterSpacing = '-6px';
+      ctx.font = FONT;
+      ctx.letterSpacing = '-8px';
+      const cap = ctx.measureText('I').actualBoundingBoxAscent;
+      const unit = cap / 55.2; // the logo is drawn in the units of favicon.svg
+      const parts = word === 'INSPIRE' ? ['', word.slice(1)] : [word];
+      const eye = unit * 32.5;
+      const gap = unit * 5;
+      const widths = parts.map((part) => (part ? ctx.measureText(part).width : 0));
       const box = ctx.measureText(word);
-      const width = box.actualBoundingBoxLeft + box.actualBoundingBoxRight;
-      ctx.setTransform(2030 / width, 0, 0, 500 / box.actualBoundingBoxAscent, 9 + box.actualBoundingBoxLeft * 2030 / width, 506);
-      ctx.fillText(word, 0, 0);
+      const width = widths.reduce((sum, part) => sum + part, 0) + (parts.length - 1) * (eye + gap) + 8;
+      // INSPIRE fills the canvas. Another word keeps the same proportions, a little smaller.
+      const tall = Math.min((word === 'INSPIRE' ? 500 : 390) / box.actualBoundingBoxAscent, 2030 / width / STRETCH);
+      const wide = Math.min(2030 / width, tall * STRETCH);
+      ctx.setTransform(wide, 0, 0, tall, 1024 - width * wide / 2, 502);
+      ctx.globalCompositeOperation = 'lighter';
+      let x = 0;
+      parts.forEach((part, i) => {
+        if (i) {
+          drawEye(ctx, x + eye / 2, unit);
+          x += eye + gap;
+        }
+        ctx.fillStyle = '#f00';
+        ctx.fillText(part, x, 0);
+        x += widths[i];
+      });
+      canvas.reach = [3.2 * unit * wide / canvas.width, 3.2 * unit * tall / canvas.height];
     }
     return canvas;
+  }
+
+  function drawEye(ctx, x, unit) {
+    ctx.save();
+    ctx.translate(x - 32 * unit, -59.5 * unit);
+    ctx.scale(unit, unit);
+    ctx.lineWidth = 6.5;
+    ctx.strokeStyle = '#f00';
+    ctx.fillStyle = '#f00';
+    ctx.beginPath();
+    ctx.arc(32, 20.5, 13, 0, 7);
+    ctx.stroke();
+    ctx.fill(new Path2D('M28.5 40.5h7q1.8 0 2 1.8l2 14.5q.3 2.7-2.3 2.7H26.8q-2.6 0-2.3-2.7l2-14.5q.2-1.8 2-1.8Z'));
+    ctx.fillStyle = '#0f0';
+    ctx.beginPath();
+    ctx.arc(32, 20.5, 5.6, 0, 7);
+    ctx.fill();
+    ctx.restore();
   }
 
   function loadImage(src) {
@@ -125,9 +169,10 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
     gl.enableVertexAttribArray(position);
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
     const uniform = {};
-    ['R', 'K', 'M', 'T', 'S', 'O', 'E', 'X', 'P', 'F', 'C'].forEach((name) => { uniform[name] = gl.getUniformLocation(program, name); });
+    ['R', 'K', 'M', 'T', 'S', 'O', 'E', 'L', 'X', 'P', 'F', 'C'].forEach((name) => { uniform[name] = gl.getUniformLocation(program, name); });
     gl.uniform1f(uniform.E, extent);
-    [['X', wordCanvas(word)], ['P', mountain], ['F', trees], ['C', clouds]].forEach(([name, source], unit) => {
+    const letters = wordCanvas(word);
+    [['X', letters], ['P', mountain], ['F', trees], ['C', clouds]].forEach(([name, source], unit) => {
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
@@ -154,6 +199,9 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
     let quality = Math.min(window.devicePixelRatio || 1, 2);
     let sway = 0;
     let swayTarget = 0;
+    let look = [0, 0]; // where the eye in the word looks
+    let lookTarget = [0, 0];
+    let pointed = -Infinity;
     let last = 0;
     let slow = 0;
     let frames = 0;
@@ -174,12 +222,14 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
 
     function draw(time) {
       // Follow the scroll softly, at the same speed on fast and slow devices.
-      progress += (scrolled() - progress) * (still ? 1 : 1 - Math.exp((drawn - time) / 160));
+      progress += (scrolled() - progress) * (still ? 1 : 1 - Math.exp((drawn - time) / 110));
       drawn = time;
       sway += (swayTarget - sway) * 0.02;
       gl.uniform1f(uniform.T, 20 + time / 1000 * SPEED);
       gl.uniform1f(uniform.S, progress * 0.66);
       gl.uniform1f(uniform.M, sway * SWAY);
+      look = look.map((value, i) => value + (lookTarget[i] - value) * 0.14);
+      if (letters.reach) gl.uniform2f(uniform.L, look[0] * letters.reach[0], look[1] * letters.reach[1]);
       // Only draw what is on screen, plus a margin for fast scrolling.
       const box = canvas.getBoundingClientRect();
       const ratio = canvas.height / box.height;
@@ -220,9 +270,22 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
       return widen;
     }
 
+    // The eye in the word follows the skier (skier.js), and the mouse or a finger when that moves.
+    function lookAt(x, y) {
+      const box = canvas.getBoundingClientRect();
+      const dx = x - box.left - box.width * (box.width < box.height ? 0.16 : 0.25);
+      const dy = y - box.top - box.height / SCREENS * 0.33;
+      const far = Math.max(60, Math.hypot(dx, dy));
+      lookTarget = [dx / far, dy / far];
+    }
     window.addEventListener('pointermove', (event) => {
       swayTarget = event.clientX / window.innerWidth * 2 - 1;
+      pointed = event.timeStamp;
+      lookAt(event.clientX, event.clientY);
     }, { passive: true });
+    document.addEventListener('landscape:look', (event) => {
+      if (event.timeStamp - pointed > 1500) lookAt(event.detail.x, event.detail.y);
+    });
     // Only animate while the canvas is on screen.
     new IntersectionObserver((entries) => {
       const visible = entries[entries.length - 1].isIntersecting;
@@ -240,7 +303,7 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
   const canvases = document.querySelectorAll('canvas[data-landscape]');
   if (!canvases.length) return;
   const fontReady = document.fonts && document.fonts.load
-    ? Promise.race([document.fonts.load('600 100px Geist'), new Promise((resolve) => setTimeout(resolve, 2500))])
+    ? Promise.race([document.fonts.load('600 100px "Schibsted Grotesk"'), new Promise((resolve) => setTimeout(resolve, 2500))])
     : Promise.resolve();
   // Upright phones load a narrower cut of the same mountain. The extents are half its width.
   const upright = window.matchMedia('(max-width: 760px) and (max-aspect-ratio: 3/4)');

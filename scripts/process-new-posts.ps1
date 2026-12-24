@@ -897,6 +897,7 @@ function Write-PostFile {
   <meta property="og:url" content="$canonicalUrl">$ogImageHtml
   <meta name="inspire:visibility" content="$Visibility">
   <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="$relativeStylesheet">
 </head>
@@ -904,7 +905,7 @@ function Write-PostFile {
   <div class="progress-bar" id="progressBar"></div>
 
   <nav>
-    <a href="$homeLink">Inspire</a>
+    <a class="brand" href="$homeLink" aria-label="Inspire"><svg class="logo" viewBox="15.75 4.25 32.5 55.25" aria-hidden="true"><circle cx="32" cy="20.5" r="13" fill="none" stroke="currentColor" stroke-width="6.5"/><circle class="logo-pupil" cx="32" cy="20.5" r="5.4"/><path d="M28.5 40.5h7q1.8 0 2 1.8l2 14.5q.3 2.7-2.3 2.7H26.8q-2.6 0-2.3-2.7l2-14.5q.2-1.8 2-1.8Z"/></svg>nspire</a>
     <div>
       <a href="$archiveLink">$($copy.Archive)</a>
       <a href="#subscribe">$($copy.Subscribe)</a>
@@ -1026,7 +1027,9 @@ function Get-TypeAndLanguageFromIncomingPath {
 }
 
 function Test-GitWorkingTreeClean {
-  $status = git -C $repoRoot status --porcelain
+  # The export that was just dropped in posts/incoming is what this script is for,
+  # so it does not count as an uncommitted change.
+  $status = git -C $repoRoot status --porcelain -- . ':(exclude)posts/incoming'
   return [string]::IsNullOrWhiteSpace(($status -join ''))
 }
 

@@ -1,7 +1,7 @@
 /*
-  File role: The end of the homepage. The mountain from the opening comes back in dots,
+  File role: The end of the homepage and the stories page. The mountain from the opening comes back in dots,
   and the attention counter rises from behind it, the way INSPIRE sinks at the top.
-  Project relation: Loaded by index.html and nl/index.html after dots.js.
+  Project relation: Loaded by index.html, blog.html and their Dutch versions after dots.js.
   The number comes from home.js, the pictures are the ones landscape.js already loaded.
   Without this script the number is shown as normal text on the black ground.
 */
@@ -23,7 +23,7 @@
   const INK = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim(); // from style.css
   const FONT = '"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif';
   const PEAK = { x: small ? 0.525 : 0.509, y: 0.093 }; // where the summit is in the picture of the mountain
-  const CHANGE = 320; // milliseconds for one digit to become the next
+  const CHANGE = 220; // milliseconds for one digit to become the next
 
   let pictures = null;
   let stage = null;

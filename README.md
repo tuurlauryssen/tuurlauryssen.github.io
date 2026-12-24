@@ -11,16 +11,17 @@ Public site for INSPIRE. This repo serves the homepage, archive, bilingual artic
 ## Structure
 
 - `index.html`: homepage
-- `blog.html`: archive
+- `blog.html`: stories page (archive), with a lower version of the homepage opening and the same ending
 - `nl/`: Dutch entry pages
 - `assets/css/style.css`: shared styles
 - `assets/js/site-config.js`: public backend endpoint URLs and other runtime config (`window.INSPIRE_SITE_CONFIG`) — public values only, no secrets
 - `assets/js/main.js`: shared UI, forms, analytics, contact, and article community behavior
 - `assets/js/skier.js`: the skier who writes the tagline (`hero.tagline` in the home content) in snow over the homepage opening; timing via `DOWN` and `ACROSS`, birds via `BIRDS` and `CROSSING`
 - `assets/js/eyes.js`: the introduction, where a pair of eyes made of dots turns into words, line by line; text via `about` in the home content, picture `assets/img/about/eyes.webp`, timing via `HOLD` and `MOVE`
-- `assets/js/ending.js`: the end of the homepage, where the attention counter rises from behind the mountain, drawn in dots; shares `assets/js/dots.js` with the eyes
+- `assets/js/ending.js`: the end of the homepage and the stories page, where the attention counter rises from behind the mountain, drawn in dots; shares `assets/js/dots.js` with the eyes
 - Colours: one palette at the top of `assets/css/style.css` (`--ink`, `--soft`, `--morning`, `--evening`, `--white`, `--red`), which the scripts read too; `assets/img/dots.svg` is the dotted edge between two backgrounds
-- `assets/js/landscape.js`: the homepage opening. Layers the rendered mountain, pines and clouds from `assets/img/hero/` (made with `scripts/landscape/`) around INSPIRE and animates clouds, mist, light and water; calmness via `SPEED` and `SWAY`
+- `assets/img/logo.svg`: the logo, an i with an eye for a dot. The same drawing stands in the menu of every page and in the import template, where `initLogoEye` in `main.js` lets it follow the reader; the same i stands in the big INSPIRE, drawn by `landscape.js`; `favicon.svg` and `apple-touch-icon.png` have it on white
+- `assets/js/landscape.js`: the opening of the homepage and the stories page. Layers the rendered mountain, pines and clouds from `assets/img/hero/` (made with `scripts/landscape/`) around the word in `data-word` and animates clouds, mist, light and water; calmness via `SPEED` and `SWAY`
 - `assets/js/beehiiv.js`: Beehiiv-related archive rendering
 - `assets/data/posts.json`: post manifest used by the site
 - `assets/data/posts-data.js`: same manifest inlined as `window.INSPIRE_LOCAL_POSTS` for a faster initial load

@@ -51,7 +51,7 @@ flowchart TB
   end
   subgraph Blog["🗂️ blog.html / nl/blog.html"]
     direction LR
-    b1b["page-config-nl.js<br/>(NL only)"]:::cfg --> b1["site-config.js"]:::cfg --> b2["main.js"]:::core --> b3["posts-data.js"]:::data --> b4["beehiiv.js"]:::core
+    b0["home-content(.nl).js"]:::data --> b1b["page-config-nl.js<br/>(NL only)"]:::cfg --> b1["site-config.js"]:::cfg --> b2["main.js"]:::core --> b3["posts-data.js"]:::data --> b4["beehiiv.js"]:::core --> b5["home.js<br/>attention counter"]:::core --> b6["dots.js + ending.js"]:::core --> b7["landscape.js"]:::core
   end
   subgraph Article["📄 posts/…/slug.html"]
     direction LR

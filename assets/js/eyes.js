@@ -22,8 +22,8 @@
   const FONT = '"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif';
   const LINES = [...section.querySelectorAll('h2, p')].map((line) => line.textContent.trim());
   // How long the eyes and every line stay: longer lines get more time to read.
-  const HOLD = [3000, ...LINES.map((line) => 1300 + 260 * line.split(/\s+/).length)];
-  const MOVE = 2000;
+  const HOLD = [2200, ...LINES.map((line) => 900 + 200 * line.split(/\s+/).length)];
+  const MOVE = 1300;
   const TOTAL = HOLD.reduce((sum, hold) => sum + hold + MOVE, 0);
   const EYES = { width: 440, height: 180, middle: 90 }; // the picture, and how high the pupils are
 
