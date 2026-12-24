@@ -39,7 +39,7 @@ function getPageStrings() {
       submitting: "Saving your subscription...",
       failed: "Subscription failed. Please try again.",
       success: "Subscription received.",
-      submitLabel: "Subscribe Free",
+      submitLabel: "Subscribe",
     },
     contact: {
       missingName: "Please enter your name.",
@@ -52,7 +52,7 @@ function getPageStrings() {
       submitting: "Sending your message...",
       failed: "Message failed to send. Please try again.",
       success: "Your message is on its way.",
-      submitLabel: "Send message",
+      submitLabel: "Send",
     },
     meta: {
       locale: "en-US",
@@ -112,56 +112,31 @@ function getArticleMetadata() {
 
 function getSharedContactSectionCopy() {
   const language = (window.INSPIRE_PAGE_CONFIG?.language || document.documentElement.lang || "en").toLowerCase();
-  const isDutch = language.startsWith("nl");
-  const homeContact = window.INSPIRE_HOME_CONTENT?.contact || {};
 
-  const defaults = isDutch ? {
-    eyebrow: "Contact",
-    leftTitleHtml: "Ken je iemand<br><em>opmerkelijks?</em>",
-    description: "Heb je een tip, een onderwerp, of iemand met wie ik echt moet gaan praten? Hieronder kan je rechtstreeks een bericht sturen.",
-    explainedKicker: "Uitgelegd",
-    explainedTitle: "Stel een onderwerp voor",
-    explainedSubtitle: "Een onderwerp of vraag die je helder uitgelegd wil zien",
-    ideaKicker: "Idee",
-    ideaTitle: "Deel een onderwerp of idee",
-    ideaSubtitle: "Iets dat je wil dat ik uitdiep of helder uitleg",
-    messageKicker: "Bericht",
-    messageTitle: "Zeg gewoon dag",
-    messageSubtitle: "Feedback, gedachten, of het begin van een goed gesprek",
-    rightLabel: "Stuur een bericht",
-    rightTitleHtml: "Schrijf direct,<br><em>via de site</em>",
+  return language.startsWith("nl") ? {
+    title: "Zeg eens dag.",
+    articleTitle: "Wat denk jij?",
+    explained: "Onderwerp voorstellen",
+    idea: "Idee delen",
+    message: "Gewoon dag zeggen",
+    reply: "Reageren op dit verhaal",
     namePlaceholder: "Je naam",
     emailPlaceholder: "Je e-mailadres",
     subjectPlaceholder: "Onderwerp",
     messagePlaceholder: "Je bericht",
-    note: "Dit wordt rechtstreeks verzonden via de website-backend.",
-    submitLabel: "Bericht verzenden",
+    submitLabel: "Verstuur",
   } : {
-    eyebrow: "Get in touch",
-    leftTitleHtml: "Know someone<br><em>remarkable?</em>",
-    description: "Got a tip, a topic, or someone you think I should sit down with? Use the form below and each path will open a ready-made message.",
-    explainedKicker: "Explained",
-    explainedTitle: "Suggest a topic to explain",
-    explainedSubtitle: "A topic or question you want broken down clearly",
-    ideaKicker: "Idea",
-    ideaTitle: "Share a topic or idea",
-    ideaSubtitle: "Something you'd like me to explore or explain clearly",
-    messageKicker: "Message",
-    messageTitle: "Just say hello",
-    messageSubtitle: "Feedback, thoughts, or the start of a good conversation",
-    rightLabel: "Send a message",
-    rightTitleHtml: "Write directly,<br><em>through the site</em>",
+    title: "Say hello.",
+    articleTitle: "What do you think?",
+    explained: "Suggest a topic",
+    idea: "Share an idea",
+    message: "Just say hello",
+    reply: "Reply to this story",
     namePlaceholder: "Your name",
     emailPlaceholder: "Your email address",
     subjectPlaceholder: "Subject",
     messagePlaceholder: "Your message",
-    note: "This sends directly through the website backend.",
-    submitLabel: "Send message",
-  };
-
-  return {
-    ...defaults,
-    description: homeContact.description || defaults.description,
+    submitLabel: "Send",
   };
 }
 
@@ -201,56 +176,21 @@ function buildSharedContactSectionHtml(options = {}) {
     : `Hi Tuur,%0A%0AI'm responding to this article:%0A${escapeHtml(articleMetadata?.article_title || "")}%0A${escapeHtml(window.location.pathname)}%0A%0AMy thoughts:%0A`;
 
   return `
-    <section class="ih-ct-wrap${extraClass}" id="${sectionId}">
-      <div class="ih-ct-grid">
-        <div class="ih-ct-left ih-sr6">
-          <div class="ih-ct-eyebrow">${copy.eyebrow}</div>
-          <h2 class="ih-ct-title">${copy.leftTitleHtml}</h2>
-          <p class="ih-ct-desc">${copy.description}</p>
-
-          <div class="ih-ct-rows">
-            <button class="ih-ct-row ih-contact-trigger" type="button" data-contact-trigger data-contact-subject="${explainedSubject}" data-contact-prompt="${buildContactPrompt(explainedPrompt, articleMetadata)}">
-              <div class="ih-ct-kicker">${copy.explainedKicker}</div>
-              <strong class="ih-ct-row-title">${copy.explainedTitle}</strong>
-              <span class="ih-ct-row-sub">${copy.explainedSubtitle}</span>
-            </button>
-
-            <button class="ih-ct-row ih-contact-trigger" type="button" data-contact-trigger data-contact-subject="${ideaSubject}" data-contact-prompt="${buildContactPrompt(ideaPrompt, articleMetadata)}">
-              <div class="ih-ct-kicker">${copy.ideaKicker}</div>
-              <strong class="ih-ct-row-title">${copy.ideaTitle}</strong>
-              <span class="ih-ct-row-sub">${copy.ideaSubtitle}</span>
-            </button>
-
-            <button class="ih-ct-row ih-contact-trigger" type="button" data-contact-trigger data-contact-subject="${articleMetadata ? subjectValue : helloSubject}" data-contact-prompt="${articleMetadata ? articleReplyPrompt : helloPrompt}">
-              <div class="ih-ct-kicker">${copy.messageKicker}</div>
-              <strong class="ih-ct-row-title">${copy.messageTitle}</strong>
-              <span class="ih-ct-row-sub">${copy.messageSubtitle}</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="ih-ct-right ih-sr6">
-          <div class="ih-ct-card">
-            <div class="ih-tally-label">${copy.rightLabel}</div>
-            <h2 class="ih-ct-title">${copy.rightTitleHtml}</h2>
-            <form class="ih-contact-form" data-contact-form>
-              <div class="ih-contact-form-grid">
-                <input type="text" name="name" placeholder="${copy.namePlaceholder}" aria-label="${copy.namePlaceholder}" autocomplete="name" maxlength="${INSPIRE_MAX_NAME_LENGTH}" required>
-                <input type="email" name="email" placeholder="${copy.emailPlaceholder}" aria-label="${copy.emailPlaceholder}" autocomplete="email" maxlength="${INSPIRE_MAX_EMAIL_LENGTH}" required>
-              </div>
-              <input type="text" name="subject" placeholder="${copy.subjectPlaceholder}" aria-label="${copy.subjectPlaceholder}" value="${subjectValue}" maxlength="${INSPIRE_MAX_SUBJECT_LENGTH}" ${articleMetadata ? "" : "required"}>
-              <textarea name="message" placeholder="${copy.messagePlaceholder}" aria-label="${copy.messagePlaceholder}" maxlength="${INSPIRE_MAX_MESSAGE_LENGTH}" required></textarea>
-              <div class="ih-contact-form-actions">
-                <div>
-                  <div class="ih-contact-form-note">${copy.note}</div>
-                  <div class="ih-contact-form-feedback" data-contact-feedback aria-live="polite"></div>
-                </div>
-                <button class="ih-ct-button primary" type="submit">${copy.submitLabel}</button>
-              </div>
-            </form>
-          </div>
-        </div>
+    <section class="contact${extraClass}" id="${sectionId}">
+      <h2>${articleMetadata ? copy.articleTitle : copy.title}</h2>
+      <div class="contact-topics">
+        <button type="button" data-contact-trigger data-contact-subject="${explainedSubject}" data-contact-prompt="${buildContactPrompt(explainedPrompt, articleMetadata)}">${copy.explained}</button>
+        <button type="button" data-contact-trigger data-contact-subject="${ideaSubject}" data-contact-prompt="${buildContactPrompt(ideaPrompt, articleMetadata)}">${copy.idea}</button>
+        <button type="button" data-contact-trigger data-contact-subject="${articleMetadata ? subjectValue : helloSubject}" data-contact-prompt="${articleMetadata ? articleReplyPrompt : helloPrompt}">${articleMetadata ? copy.reply : copy.message}</button>
       </div>
+      <form class="contact-form" data-contact-form>
+        <input type="text" name="name" placeholder="${copy.namePlaceholder}" aria-label="${copy.namePlaceholder}" autocomplete="name" maxlength="${INSPIRE_MAX_NAME_LENGTH}" required>
+        <input type="email" name="email" placeholder="${copy.emailPlaceholder}" aria-label="${copy.emailPlaceholder}" autocomplete="email" maxlength="${INSPIRE_MAX_EMAIL_LENGTH}" required>
+        <input class="wide" type="text" name="subject" placeholder="${copy.subjectPlaceholder}" aria-label="${copy.subjectPlaceholder}" value="${subjectValue}" maxlength="${INSPIRE_MAX_SUBJECT_LENGTH}" ${articleMetadata ? "" : "required"}>
+        <textarea class="wide" name="message" rows="5" placeholder="${copy.messagePlaceholder}" aria-label="${copy.messagePlaceholder}" maxlength="${INSPIRE_MAX_MESSAGE_LENGTH}" required></textarea>
+        <p class="feedback" data-contact-feedback aria-live="polite"></p>
+        <button class="pill" type="submit">${copy.submitLabel}</button>
+      </form>
     </section>
   `;
 }
@@ -451,7 +391,7 @@ async function initArticleCommunity() {
   actionSection.innerHTML = `
     <div class="article-community__actions">
       <button type="button" class="article-community__like" data-like-button data-liked="false" aria-label="${communityStrings.like}" aria-pressed="false">
-        <span class="article-community__like-icon" aria-hidden="true">&#128077;</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.2 12.7a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1Z"/></svg>
         <span class="article-community__like-count" data-like-count>0</span>
       </button>
       <button
@@ -461,7 +401,7 @@ async function initArticleCommunity() {
         aria-label="${communityStrings.commentButton}"
         title="${communityStrings.commentButton}"
       >
-        <span class="article-community__comment-icon" aria-hidden="true">&#128172;</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4.5 4v-4H4Z"/></svg>
       </button>
     </div>
   `;
@@ -671,67 +611,6 @@ function initOutboundLinkTracking() {
   });
 }
 
-function initCursor() {
-  const dot = document.getElementById("cursorDot");
-  const ring = document.getElementById("cursorRing");
-
-  if (!dot || !ring) return;
-  if (window.matchMedia("(pointer: coarse)").matches) return;
-
-  let mouseX = 0;
-  let mouseY = 0;
-  let ringX = 0;
-  let ringY = 0;
-  let hasMoved = false;
-
-  document.addEventListener("mousemove", (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    hasMoved = true;
-    ring.style.opacity = ring.classList.contains("hover") ? "0.9" : "0.55";
-  });
-
-  function animateCursor() {
-    if (!hasMoved) {
-      requestAnimationFrame(animateCursor);
-      return;
-    }
-
-    ringX += (mouseX - ringX) * 0.12;
-    ringY += (mouseY - ringY) * 0.12;
-    ring.style.left = `${ringX}px`;
-    ring.style.top = `${ringY}px`;
-
-    requestAnimationFrame(animateCursor);
-  }
-
-  animateCursor();
-
-  const hoverElements = document.querySelectorAll("a, button, .s-card, .ftab, .ih-pill, .ih-ct-row, .ih-post-card, .ih-latest-column, .ih-about-header, .ih-m-item, .ih-subscribe-card, .ih-ct-card");
-
-  hoverElements.forEach((el) => {
-    el.addEventListener("mouseenter", () => {
-      ring.classList.add("hover");
-      ring.style.opacity = "0.9";
-    });
-
-    el.addEventListener("mouseleave", () => {
-      ring.classList.remove("hover");
-      ring.style.opacity = hasMoved ? "0.55" : "0";
-    });
-  });
-
-  document.addEventListener("mouseleave", () => {
-    ring.style.opacity = "0";
-  });
-
-  document.addEventListener("mouseenter", () => {
-    if (hasMoved) {
-      ring.style.opacity = ring.classList.contains("hover") ? "0.9" : "0.55";
-    }
-  });
-}
-
 function initScrollProgress() {
   const progressBar = document.getElementById("progressBar");
 
@@ -743,41 +622,6 @@ function initScrollProgress() {
     const progress = scrollHeight > 0 ? (scrolled / scrollHeight) * 100 : 0;
 
     progressBar.style.transform = `scaleX(${progress / 100})`;
-  }, { passive: true });
-}
-
-function initScrollReveal() {
-  const revealElements = document.querySelectorAll(".sr");
-
-  if (revealElements.length === 0) return;
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in");
-      }
-    });
-  }, {
-    threshold: 0.08,
-    rootMargin: "0px 0px -50px 0px",
-  });
-
-  revealElements.forEach((el) => observer.observe(el));
-}
-
-function initParallax() {
-  const orb1 = document.querySelector(".orb1");
-  const orb2 = document.querySelector(".orb2");
-  const orb3 = document.querySelector(".orb3");
-
-  if (!orb1) return;
-
-  window.addEventListener("scroll", () => {
-    const scrollY = window.scrollY;
-
-    if (orb1) orb1.style.transform = `translateY(${scrollY * 0.06}px)`;
-    if (orb2) orb2.style.transform = `translateY(${scrollY * -0.04}px)`;
-    if (orb3) orb3.style.transform = `translateY(${scrollY * 0.03}px) translateX(${scrollY * 0.02}px)`;
   }, { passive: true });
 }
 
@@ -819,27 +663,6 @@ function initNavbarScroll() {
 }
 
 
-function initMobileMenu() {
-  const menuToggle = document.getElementById("menuToggle");
-  const mobileNav = document.getElementById("mobileNav");
-
-  if (!menuToggle || !mobileNav) return;
-
-  menuToggle.addEventListener("click", () => {
-    mobileNav.classList.toggle("active");
-    menuToggle.classList.toggle("active");
-  });
-
-  document.addEventListener("click", (e) => {
-    if (!mobileNav.contains(e.target) && !menuToggle.contains(e.target)) {
-      mobileNav.classList.remove("active");
-      menuToggle.classList.remove("active");
-    }
-  });
-}
-
-
-
 // Buttons that navigate (e.g. the nav "Subscribe" CTA) carry their target in
 // data-href instead of an inline onclick, so the CSP can forbid inline script.
 function initNavButtons() {
@@ -869,7 +692,6 @@ function initExternalLinks() {
 }
 
 
-
 function initKeyboardNav() {
   if (!document.querySelector(".skip-link")) {
     const skipLink = document.createElement("a");
@@ -896,7 +718,7 @@ function setSubscribeFeedback(form, message, isError = false) {
   if (!feedback) return;
 
   feedback.textContent = message || "";
-  feedback.style.color = isError ? "#b42318" : "";
+  feedback.classList.toggle("is-error", isError);
 }
 
 function initSubscribeForms() {
@@ -977,7 +799,7 @@ function setContactFeedback(form, message, isError = false) {
   if (!feedback) return;
 
   feedback.textContent = message || "";
-  feedback.style.color = isError ? "#b42318" : "";
+  feedback.classList.toggle("is-error", isError);
 }
 
 function initContactForm() {
@@ -1095,183 +917,6 @@ function initContactForm() {
   });
 }
 
-function buildBrandMarkSvg(centerFill) {
-  return `
-    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M50 54.5 L88 50 L50 45.5Z" fill="#1B2C45"></path>
-      <path d="M47.7 51.6 L61.5 66.4 L52.3 48.4Z" fill="#1B2C45"></path>
-      <path d="M46.6 49.4 L44.8 79.5 L53.4 50.6Z" fill="#1B2C45"></path>
-      <path d="M48.5 47.6 L36.4 58.5 L51.5 52.4Z" fill="#1B2C45"></path>
-      <path d="M50.4 45.5 L14.1 46.9 L49.6 54.5Z" fill="#1B2C45"></path>
-      <path d="M52.5 48.7 L39.7 30.6 L47.5 51.3Z" fill="#1B2C45"></path>
-      <path d="M53.3 51.1 L58.7 23.4 L46.7 48.9Z" fill="#1B2C45"></path>
-      <circle cx="50" cy="50" r="4" fill="${centerFill}"></circle>
-    </svg>
-  `;
-}
-
-function enhanceBrandLockup(link) {
-  if (!link || link.dataset.brandInitialized === "true") return;
-
-  const text = (link.textContent || "").trim() || "Inspire";
-  const centerFill = "#F5F0E8";
-
-  link.textContent = "";
-  link.classList.add("brand-lockup");
-  link.insertAdjacentHTML(
-    "afterbegin",
-    `
-      <span class="brand-mark" aria-hidden="true">
-        ${buildBrandMarkSvg(centerFill)}
-        <canvas class="brand-mark-canvas"></canvas>
-      </span>
-      <span class="brand-lockup-text">${escapeHtml(text)}</span>
-    `
-  );
-  link.dataset.brandInitialized = "true";
-
-  const stage = link.querySelector(".brand-mark");
-  const canvas = link.querySelector(".brand-mark-canvas");
-  if (!stage || !canvas) return;
-
-  const ctx = canvas.getContext("2d");
-  const angles = [0, 51.4, 85.7, 128.6, 180, 231.4, 308.6];
-  const color = "#1B2C45";
-  const rgb = {
-    r: parseInt(color.slice(1, 3), 16),
-    g: parseInt(color.slice(3, 5), 16),
-    b: parseInt(color.slice(5, 7), 16),
-  };
-  let particles = [];
-  let raf = null;
-  let stopTimer = null;
-  let isRunning = false;
-
-  function getScale() {
-    return window.devicePixelRatio || 1;
-  }
-
-  function resizeCanvas() {
-    const rect = stage.getBoundingClientRect();
-    const scale = getScale();
-    canvas.width = Math.max(1, Math.round(rect.width * scale));
-    canvas.height = Math.max(1, Math.round(rect.height * scale));
-    ctx.setTransform(scale, 0, 0, scale, 0, 0);
-  }
-
-  function emitParticles() {
-    const rect = stage.getBoundingClientRect();
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-
-    angles.forEach((degrees) => {
-      const radians = (degrees - 90) * Math.PI / 180;
-      const burstCount = Math.floor(Math.random() * 2) + 2;
-
-      for (let index = 0; index < burstCount; index += 1) {
-        const spread = radians + (Math.random() - 0.5) * 0.38;
-        const speed = 0.9 + Math.random() * 1.8;
-        particles.push({
-          x: centerX,
-          y: centerY,
-          vx: Math.cos(spread) * speed,
-          vy: Math.sin(spread) * speed,
-          life: 1,
-          decay: 0.04 + Math.random() * 0.03,
-          size: 0.8 + Math.random() * 1.5,
-          trail: [],
-        });
-      }
-    });
-  }
-
-  function tickParticles() {
-    const scale = getScale();
-    const width = canvas.width / scale;
-    const height = canvas.height / scale;
-    ctx.clearRect(0, 0, width, height);
-    particles = particles.filter((particle) => particle.life > 0);
-
-    particles.forEach((particle) => {
-      particle.trail.push({ x: particle.x, y: particle.y });
-      if (particle.trail.length > 5) {
-        particle.trail.shift();
-      }
-
-      particle.x += particle.vx;
-      particle.y += particle.vy;
-      particle.vx *= 0.93;
-      particle.vy *= 0.93;
-      particle.life -= particle.decay;
-
-      if (particle.trail.length > 1) {
-        ctx.beginPath();
-        ctx.moveTo(particle.trail[0].x, particle.trail[0].y);
-        particle.trail.slice(1).forEach((point) => {
-          ctx.lineTo(point.x, point.y);
-        });
-        ctx.strokeStyle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${particle.life * 0.18})`;
-        ctx.lineWidth = particle.size * 0.42;
-        ctx.lineCap = "round";
-        ctx.stroke();
-      }
-
-      ctx.beginPath();
-      ctx.arc(particle.x, particle.y, particle.size * particle.life, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${particle.life * 0.75})`;
-      ctx.fill();
-    });
-
-    if (particles.length > 0) {
-      raf = window.requestAnimationFrame(tickParticles);
-    } else {
-      isRunning = false;
-      raf = null;
-    }
-  }
-
-  function fireParticles() {
-    window.clearTimeout(stopTimer);
-    resizeCanvas();
-    emitParticles();
-
-    if (!isRunning) {
-      isRunning = true;
-      tickParticles();
-    }
-  }
-
-  function stopParticles() {
-    window.clearTimeout(stopTimer);
-    stopTimer = window.setTimeout(() => {
-      if (raf) {
-        window.cancelAnimationFrame(raf);
-      }
-      particles = [];
-      resizeCanvas();
-      ctx.clearRect(0, 0, canvas.width / getScale(), canvas.height / getScale());
-      isRunning = false;
-      raf = null;
-    }, 700);
-  }
-
-  link.addEventListener("mouseenter", fireParticles);
-  link.addEventListener("mouseleave", stopParticles);
-  link.addEventListener("click", fireParticles);
-  link.addEventListener("focus", fireParticles);
-  link.addEventListener("blur", stopParticles);
-  window.addEventListener("resize", resizeCanvas);
-
-  resizeCanvas();
-}
-
-function initBrandLogos() {
-  document.querySelectorAll(".nav-logo, .article-brand, [data-brand-lockup]").forEach((link) => {
-    if (!(link instanceof HTMLElement)) return;
-    enhanceBrandLockup(link);
-  });
-}
-
 function initLastUpdated() {
   const targets = document.querySelectorAll("[data-last-updated]");
   const metaStrings = getPageStrings().meta;
@@ -1299,17 +944,12 @@ document.addEventListener("DOMContentLoaded", () => {
     console.error("Analytics initialization failed", error);
   });
   initSharedHomeContactSections();
-  initCursor();
   initScrollProgress();
-  initScrollReveal();
-  initParallax();
   initSmoothScroll();
   initNavbarScroll();
-  initMobileMenu();
   initNavButtons();
   initSubscribeForms();
   initContactForm();
-  initBrandLogos();
   initExternalLinks();
   initKeyboardNav();
   initLastUpdated();
@@ -1327,16 +967,12 @@ window.addEventListener("error", (e) => {
 
 document.addEventListener("components:loaded", () => {
   initSharedHomeContactSections();
-  initCursor();
   initScrollProgress();
-  initScrollReveal();
-  initParallax();
   initSmoothScroll();
   initNavbarScroll();
   initNavButtons();
   initSubscribeForms();
   initContactForm();
-  initBrandLogos();
   initExternalLinks();
   initLastUpdated();
   initOutboundLinkTracking();

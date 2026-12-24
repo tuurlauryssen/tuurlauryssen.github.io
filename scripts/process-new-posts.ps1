@@ -126,23 +126,25 @@ function Get-LocalizedArticleCopy {
 
   if ($Language -eq 'nl') {
     return @{
-      Home = 'Home'
-      Archive = 'Alle edities'
+      Archive = 'Verhalen'
+      MoreStories = 'Meer verhalen'
+      Subscribe = 'Schrijf je in'
+      JoinTitle = 'Mis de volgende niet.'
+      EmailPlaceholder = 'Je e-mailadres'
       TypeLabel = if ($Type -eq 'explained') { 'Uitgelegd' } else { 'Columns' }
       SourceLabel = 'Originele bron'
-      EndcapTitle = 'Lees verder op INSPIRE'
-      EndcapText = 'Ga terug naar de homepage of blader door alle edities.'
       PlaceholderBody = '<p>Plaats hier de opgeschoonde artikeltekst.</p>'
     }
   }
 
   return @{
-    Home = 'Home'
-    Archive = 'All Editions'
+    Archive = 'Stories'
+    MoreStories = 'More stories'
+    Subscribe = 'Subscribe'
+    JoinTitle = 'Don&rsquo;t miss the next one.'
+    EmailPlaceholder = 'Your email address'
     TypeLabel = if ($Type -eq 'explained') { 'Explained' } else { 'Columns' }
     SourceLabel = 'Original source'
-    EndcapTitle = 'Continue reading on INSPIRE'
-    EndcapText = 'Go back to the homepage or browse all editions.'
     PlaceholderBody = '<p>Paste the cleaned article body here.</p>'
   }
 }
@@ -894,33 +896,32 @@ function Write-PostFile {
   <meta property="og:description" content="$escapedExcerpt">
   <meta property="og:url" content="$canonicalUrl">$ogImageHtml
   <meta name="inspire:visibility" content="$Visibility">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,300;1,500;1,700&family=DM+Sans:wght@200;300;400;500&family=Inter:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="$relativeStylesheet">
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
 
-  <header class="article-topbar">
-    <div class="article-topbar-inner">
-      <a href="$homeLink" class="article-brand" data-brand-lockup>INSPIRE</a>
-      <div class="article-topbar-actions">
-        <a class="article-action-link" href="$homeLink">$($copy.Home)</a>
-        <a class="article-action-link" href="$archiveLink">$($copy.Archive)</a>
-      </div>
+  <nav>
+    <a href="$homeLink">Inspire</a>
+    <div>
+      <a href="$archiveLink">$($copy.Archive)</a>
+      <a class="pill" href="#subscribe">$($copy.Subscribe)</a>
+    </div>
+  </nav>
+
+  <header class="scene article-header">
+    <canvas data-landscape data-sky="auto" aria-hidden="true"></canvas>
+    <div class="article-type-label">$typeLabel</div>
+    <h1 class="article-page-title">$escapedTitle</h1>
+    <p class="article-page-excerpt">$escapedExcerpt</p>
+    <div class="article-byline">
+      $bylineHtml
     </div>
   </header>
 
   <main id="main" class="article-shell beehiiv-article-shell">
-    <header class="article-header">
-      <div class="article-type-label">$typeLabel</div>
-      <h1 class="article-page-title">$escapedTitle</h1>
-      <p class="article-page-excerpt">$escapedExcerpt</p>
-      <div class="article-byline">
-        $bylineHtml
-      </div>
-    </header>
 $coverHtml
     <article class="article-body">
       <div class="beehiiv-import typedream content">
@@ -928,20 +929,37 @@ $BodyHtml
       </div>
     </article>
     <div class="article-endcap">
-      <div class="article-endcap-copy">
-        <div class="article-endcap-title">$($copy.EndcapTitle)</div>
-        <div class="article-endcap-text">$($copy.EndcapText)<span class="article-updated" data-last-updated></span></div>
-      </div>
-      <div class="article-endcap-actions">
-        <a class="article-action-link" href="$homeLink">$($copy.Home)</a>
-        <a class="article-action-link" href="$archiveLink">$($copy.Archive)</a>
-      </div>
+      <a href="$archiveLink">$($copy.MoreStories)</a>
+      <span class="article-updated" data-last-updated></span>
     </div>
   </main>
+
+  <div class="scene night join">
+    <canvas data-landscape data-sky="1" aria-hidden="true"></canvas>
+    <section class="join-copy" id="subscribe">
+      <h2>$($copy.JoinTitle)</h2>
+      <form class="subscribe" action="#" method="post" data-subscribe-form>
+        <div class="subscribe-row">
+          <input type="email" name="email" placeholder="$($copy.EmailPlaceholder)" aria-label="$($copy.EmailPlaceholder)" autocomplete="email" maxlength="200" required>
+          <button class="pill" type="submit">$($copy.Subscribe)</button>
+        </div>
+        <p class="feedback" data-subscribe-feedback aria-live="polite"></p>
+      </form>
+    </section>
+    <footer>
+      <div>
+        <a href="$homeLink">Inspire</a>
+        <a href="$archiveLink">$($copy.Archive)</a>
+        <a href="$homeLink#contact">Contact</a>
+      </div>
+      <div><span>&copy; 2026 Tuur Lauryssen</span></div>
+    </footer>
+  </div>
 
 ${pageConfigScriptHtml}
   <script src="$relativeSiteConfigJs"></script>
   <script src="$relativeMainJs"></script>
+  <script src="../../../assets/js/landscape.js"></script>
 </body>
 </html>
 "@

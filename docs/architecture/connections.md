@@ -11,7 +11,7 @@
 | **Resend** | Sends alert emails (called by the backend, never by the site) | — |
 | **Beehiiv** | Where newsletter editions are written (publishing only; the site loads nothing from it) | `tuurlauryssen.beehiiv.com` |
 | **Google Analytics 4** | Cookie-free analytics | `G-06BN0LL37Q` |
-| **Google Fonts** | Cormorant Garamond + DM Sans | `fonts.googleapis.com` |
+| **Google Fonts** | Geist | `fonts.googleapis.com` |
 | **GitHub + `gh` CLI** | Used by the import script to push a branch and open a PR | — |
 
 ```mermaid

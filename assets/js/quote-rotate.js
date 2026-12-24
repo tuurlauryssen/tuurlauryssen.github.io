@@ -1,8 +1,8 @@
 /*
   File role: Types out the rotating quote in the [data-quote-rotate] element.
-  Project relation: Used by the homepages (quotes from INSPIRE_HOME_CONTENT)
-  and the archive pages (quotes from blog-quotes*.js). Kept in a file rather
-  than inline so the Content-Security-Policy can forbid inline scripts.
+  Project relation: Used by the homepages (quotes from INSPIRE_HOME_CONTENT).
+  Kept in a file rather than inline so the Content-Security-Policy can forbid
+  inline scripts.
 */
 
 (function () {

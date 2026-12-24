@@ -16,6 +16,7 @@ Public site for INSPIRE. This repo serves the homepage, archive, bilingual artic
 - `assets/css/style.css`: shared styles
 - `assets/js/site-config.js`: public backend endpoint URLs and other runtime config (`window.INSPIRE_SITE_CONFIG`) — public values only, no secrets
 - `assets/js/main.js`: shared UI, forms, analytics, contact, and article community behavior
+- `assets/js/landscape.js`: draws the moving landscape on any `<canvas data-landscape>`; time of day via `data-sky` (0 sunrise, .5 day, 1 night), calmness via `SPEED` and `SWAY`
 - `assets/js/beehiiv.js`: Beehiiv-related archive rendering
 - `assets/data/posts.json`: post manifest used by the site
 - `assets/data/posts-data.js`: same manifest inlined as `window.INSPIRE_LOCAL_POSTS` for a faster initial load
@@ -45,7 +46,7 @@ to rebuild the manifest from what's on disk.
 - The site is static and intended for GitHub Pages.
 - Public endpoints are read from `window.INSPIRE_SITE_CONFIG`.
 - Every page (and the article template in `scripts/process-new-posts.ps1`) carries a Content-Security-Policy `<meta>` tag. If you add a new third-party script, font, or API origin, add it to the policy on all pages, or the browser will block it.
-- The live pages' CSP forbids **inline scripts**: no `<script>` blocks without `src` and no `onclick=`/`onerror=` attributes. Put new JavaScript in a file under `assets/js/` (page-specific behavior: `home.js`, `quote-rotate.js`; navigating buttons use `data-href`).
+- The live pages' CSP forbids **inline scripts**: no `<script>` blocks without `src` and no `onclick=`/`onerror=` attributes. Put new JavaScript in a file under `assets/js/` (page-specific behavior: `home.js`, `quote-rotate.js`, `landscape.js`; navigating buttons use `data-href`).
 - Article pages render community likes and a private note form (routed to the contact backend) through the backend project. The backend also exposes public comment submission/listing endpoints, but no UI currently calls them.
 
 ## Backend

@@ -17,15 +17,17 @@ const PAGE_STRINGS = {
   explained: 'Explained',
   thingsILearned: 'Columns',
   readEdition: 'Read edition',
+  readStory: 'Read the story',
+  inEnglish: 'in English',
   metricReadTime: 'Read',
   metricLikes: 'Likes',
   metricReads: 'Reads',
-  noExplainedTitle: 'No explainers yet.',
+  noExplainedTitle: 'No stories yet.',
   noExplainedDesc: 'Check back soon for the next one.',
   noEssaysTitle: 'No columns found yet.',
   noEssaysDesc: 'Check back soon for the next idea worth understanding.',
-  noPostsTitle: 'No posts found',
-  noPostsDesc: 'Check back soon for new editions!'
+  noPostsTitle: 'Nothing here yet.',
+  noPostsDesc: 'The next story is on its way.'
 };
 Object.assign(PAGE_STRINGS, PAGE_CONFIG.beehiivStrings || {});
 
@@ -194,15 +196,15 @@ function createPostMetricsHtml(post, classNamePrefix) {
   const articleTitle = typeof post.articleTitle === 'string' ? post.articleTitle.trim() : '';
 
   if (metrics.readTime) {
-    items.push(`<div class="${classNamePrefix}-stat"><span>${PAGE_STRINGS.metricReadTime}</span> <strong>${escapeHtml(metrics.readTime)}</strong></div>`);
+    items.push(`<span class="${classNamePrefix}-stat">${escapeHtml(metrics.readTime)}</span>`);
   }
 
   if (post.slug) {
-    items.push(`<div class="${classNamePrefix}-stat" data-post-like-stat hidden><span>${PAGE_STRINGS.metricLikes}</span> <strong data-post-like-count></strong></div>`);
+    items.push(`<span class="${classNamePrefix}-stat" data-post-like-stat hidden><strong data-post-like-count></strong> ${PAGE_STRINGS.metricLikes.toLowerCase()}</span>`);
   }
 
   if (articlePath) {
-    items.push(`<div class="${classNamePrefix}-stat" data-post-read-stat hidden><span>${PAGE_STRINGS.metricReads}</span> <strong data-post-read-count></strong></div>`);
+    items.push(`<span class="${classNamePrefix}-stat" data-post-read-stat hidden><strong data-post-read-count></strong> ${PAGE_STRINGS.metricReads.toLowerCase()}</span>`);
   }
 
   if (items.length === 0) {
@@ -212,7 +214,7 @@ function createPostMetricsHtml(post, classNamePrefix) {
   const slugAttribute = post.slug ? ` data-post-slug="${escapeHtml(post.slug)}"` : '';
   const pathAttribute = articlePath ? ` data-post-path="${escapeHtml(articlePath)}"` : '';
   const titleAttribute = articleTitle ? ` data-post-title="${escapeHtml(articleTitle)}"` : '';
-  return `<div class="${classNamePrefix}-stats" aria-label="Article metrics"${slugAttribute}${pathAttribute}${titleAttribute}>${items.join('')}</div>`;
+  return `<span class="${classNamePrefix}-stats" aria-label="Article metrics"${slugAttribute}${pathAttribute}${titleAttribute}>${items.join('')}</span>`;
 }
 
 async function fetchPostCommunitySummary(articleSlug) {
@@ -628,112 +630,69 @@ function extractTags(post) {
 // CREATE POST CARD HTML
 // =========================================
 
+// "1. Some title" is numbered for ordering; readers just see "Some title".
+function getDisplayTitle(post) {
+  return String(post.title || '').replace(/^\d+\.\s*/, '');
+}
+
 function createPostCard(post) {
   const type = getPostType(post);
-  const image = extractFeaturedImage(post);
-  const cleanExcerpt = cleanHTML(post.description).substring(0, 180) + '...';
-  const formattedDate = formatDate(post.pubDate);
-  const tags = extractTags(post);
-  const safeTitle = escapeHtml(post.title);
+  const safeTitle = escapeHtml(getDisplayTitle(post));
   const safeLink = escapeHtml(safeUrl(post.link, '#'));
-  const safeImage = escapeHtml(safeUrl(image, PLACEHOLDER_IMAGE_PATH));
-
-  const badge = type === 'explained'
-    ? { class: 's-badge-e', label: PAGE_STRINGS.explained }
-    : { class: 's-badge-l', label: PAGE_STRINGS.thingsILearned };
+  const safeImage = escapeHtml(safeUrl(extractFeaturedImage(post), PLACEHOLDER_IMAGE_PATH));
 
   return `
-    <a class="s-card" data-type="${type}" data-date="${escapeHtml(String(post.pubDate))}" href="${safeLink}">
-      <div class="s-img-wrap">
-        <div class="s-badge ${badge.class}">${badge.label}</div>
-        <img class="s-img" src="${safeImage}" alt="${safeTitle}" loading="lazy" data-fallback-src="${escapeHtml(PLACEHOLDER_IMAGE_PATH)}">
-      </div>
-      <div class="s-meta">
-        <div class="s-tag">${escapeHtml(tags)}</div>
-        <div class="s-date">${formattedDate}</div>
-      </div>
-      <h3 class="s-title">${safeTitle}</h3>
-      <p class="s-excerpt">${escapeHtml(cleanExcerpt)}</p>
-      ${createPostMetricsHtml(post, 's')}
-      <div class="s-read">
-        ${PAGE_STRINGS.readEdition} &rarr;
-      </div>
+    <a class="card" data-type="${type}" data-date="${escapeHtml(String(post.pubDate))}" href="${safeLink}">
+      <span class="card-image"><img src="${safeImage}" alt="" loading="lazy" data-fallback-src="${escapeHtml(PLACEHOLDER_IMAGE_PATH)}"></span>
+      <span class="card-copy">
+        <span class="card-tag">${escapeHtml(extractTags(post))}</span>
+        <h2>${safeTitle}</h2>
+        <span class="card-meta"><span>${formatDate(post.pubDate)}</span>${createPostMetricsHtml(post, 'card')}</span>
+      </span>
     </a>
   `;
 }
 
 // =========================================
-// HOMEPAGE SPLIT VIEW
+// HOMEPAGE: LATEST STORY + MORE
 // =========================================
 
-function createHomepageSplitCard(post, variant = 'featured') {
-  const type = getPostType(post);
-  const image = extractFeaturedImage(post);
-  const excerptLength = variant === 'featured' ? 180 : 110;
-  const excerpt = cleanHTML(post.description).substring(0, excerptLength) + '...';
-  const formattedDate = formatDate(post.pubDate);
-  const tags = extractTags(post);
-  const badgeLabel = type === 'explained' ? PAGE_STRINGS.explained : PAGE_STRINGS.thingsILearned;
-  const safeTitle = escapeHtml(post.title);
-  const safeLink = escapeHtml(safeUrl(post.link, '#'));
-  const safeImage = escapeHtml(safeUrl(image, PLACEHOLDER_IMAGE_PATH));
-
-  return `
-    <a class="ih-post-card ${variant}" href="${safeLink}">
-      <div class="ih-post-media">
-        <img src="${safeImage}" alt="${safeTitle}" loading="lazy" data-fallback-src="${escapeHtml(PLACEHOLDER_IMAGE_PATH)}">
-      </div>
-      <div class="ih-post-copy">
-        <div class="ih-post-meta">
-          <div class="ih-post-kicker">${escapeHtml(tags)}</div>
-          <div class="ih-post-date">${formattedDate}</div>
-        </div>
-        <div class="ih-post-badge ${type}">${badgeLabel}</div>
-        <h3 class="ih-post-title">${safeTitle}</h3>
-        <p class="ih-post-excerpt">${escapeHtml(excerpt)}</p>
-        ${createPostMetricsHtml(post, 'ih-post')}
-        <div class="ih-post-read">${PAGE_STRINGS.readEdition} &rarr;</div>
-      </div>
-    </a>
-  `;
-}
-
-function renderHomepageSplitPosts(posts) {
-  const explainedContainer = document.getElementById('latestExplained');
-  const learnedContainer = document.getElementById('latestLearned');
-
-  if (!explainedContainer || !learnedContainer) {
+function renderHomepageStories(posts, isFallback) {
+  const lead = document.getElementById('latestStory');
+  const more = document.getElementById('moreStories');
+  if (!lead || !more) {
     return false;
   }
 
-  const sortPostsForDisplay = (items) => items
-    .slice()
-    .sort(comparePosts);
+  if (posts.length === 0) {
+    lead.innerHTML = `<h2>${PAGE_STRINGS.noExplainedTitle}</h2>`;
+    return true;
+  }
 
-  const explained = sortPostsForDisplay(posts.filter((post) => getPostType(post) === 'explained'));
-  const learned = sortPostsForDisplay(posts.filter((post) => getPostType(post) === 'learned'));
+  const sorted = posts.slice().sort(comparePosts);
+  const [latest] = sorted;
+  const languageNote = isFallback ? ` (${PAGE_STRINGS.inEnglish})` : '';
 
-  const explainedPreview = explained.slice(0, 2);
-  const learnedPreview = learned.slice(0, 2);
+  const safeLink = escapeHtml(safeUrl(latest.link, '#'));
 
-  explainedContainer.innerHTML = explainedPreview.length > 0
-    ? explainedPreview.map((post) => createHomepageSplitCard(post, 'compact')).join('')
-    : `
-      <div class="ih-latest-empty">
-        ${PAGE_STRINGS.noExplainedTitle} ${PAGE_STRINGS.noExplainedDesc}
-      </div>
-    `;
+  lead.innerHTML = `
+    <a class="lead-image" href="${safeLink}" tabindex="-1" aria-hidden="true"><img src="${escapeHtml(safeUrl(extractFeaturedImage(latest), PLACEHOLDER_IMAGE_PATH))}" alt="" data-fallback-src="${escapeHtml(PLACEHOLDER_IMAGE_PATH)}"></a>
+    <div class="lead-copy">
+      <h2${isFallback ? ' lang="en"' : ''}>${escapeHtml(getDisplayTitle(latest))}</h2>
+      <p class="card-meta"><span>${escapeHtml(extractTags(latest))}</span>${createPostMetricsHtml(latest, 'card')}</p>
+      <a class="pill" href="${safeLink}">${PAGE_STRINGS.readStory}${languageNote}</a>
+    </div>
+  `;
 
-  learnedContainer.innerHTML = learnedPreview.length > 0
-    ? learnedPreview.map((post) => createHomepageSplitCard(post, 'compact')).join('')
-    : `
-      <div class="ih-latest-empty">
-        ${PAGE_STRINGS.noEssaysTitle} ${PAGE_STRINGS.noEssaysDesc}
-      </div>
-    `;
+  // The two latest of each format, without the one already shown large.
+  const latestOf = (type) => sorted.filter((post) => getPostType(post) === type).slice(0, 2);
+  const rest = [...latestOf('explained'), ...latestOf('learned')].filter((post) => post !== latest).sort(comparePosts);
+  more.hidden = rest.length === 0;
+  more.innerHTML = rest.map((post) => `
+    <li><a href="${escapeHtml(safeUrl(post.link, '#'))}"><span class="more-tag">${escapeHtml(extractTags(post))}</span><span class="more-title">${escapeHtml(getDisplayTitle(post))}</span></a></li>
+  `).join('');
 
-  hydratePostMetrics(explainedContainer);
-  hydratePostMetrics(learnedContainer);
+  hydratePostMetrics(lead);
   return true;
 }
 
@@ -769,12 +728,14 @@ function renderPosts(posts, containerId) {
 // LOAD LATEST POSTS (for homepage)
 // =========================================
 
-async function loadLatestPosts(limit = null) {
-  const posts = filterPostsForSiteLanguage(await fetchBeehiivPosts());
+async function loadLatestPosts() {
+  const allPosts = await fetchBeehiivPosts();
+  const posts = filterPostsForSiteLanguage(allPosts);
+  // A language without its own stories yet shows the public ones it can offer.
+  const isFallback = posts.length === 0;
+  const publicPosts = allPosts.filter((post) => (post.visibility || 'public') === 'public');
 
-  if (!renderHomepageSplitPosts(posts)) {
-    renderPosts(limit ? posts.slice(0, limit) : posts.slice(0, 3), 'latestPosts');
-  }
+  renderHomepageStories(isFallback ? publicPosts : posts, isFallback);
 }
 
 // =========================================
@@ -813,6 +774,13 @@ function displayPostsWithPagination() {
 
 function setupFilters() {
   const filterButtons = document.querySelectorAll('.ftab');
+
+  // blog.html#explained and blog.html#learned open with that filter selected.
+  const requested = [...filterButtons].find((btn) => `#${btn.dataset.filter}` === window.location.hash);
+  if (requested) {
+    filterButtons.forEach((btn) => btn.classList.toggle('active', btn === requested));
+    currentFilter = requested.dataset.filter;
+  }
 
   // The active tab is only shown by colour, so expose it to screen readers too.
   filterButtons.forEach((btn) => {
@@ -861,7 +829,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // AUTO-INITIALIZE ON HOMEPAGE
 // =========================================
 
-if (document.getElementById('latestPosts') || document.getElementById('latestExplained')) {
+if (document.getElementById('latestStory')) {
   document.addEventListener('DOMContentLoaded', () => {
     loadLatestPosts();
   });
@@ -869,7 +837,7 @@ if (document.getElementById('latestPosts') || document.getElementById('latestExp
 
 if (document.getElementById('allPosts')) {
   document.addEventListener('DOMContentLoaded', () => {
-    loadAllPosts();
     setupFilters();
+    loadAllPosts();
   });
 }
