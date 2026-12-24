@@ -12,10 +12,11 @@
   // waterline lies at 73% of a screen.
   const SCREENS = 1.28;
   const WATER = 0.73;
-  const DOWN = 2400; // milliseconds from the summit to the lake
-  const ACROSS = 2500; // and along the words
+  const WAIT = 1500; // milliseconds in which only the landscape is there
+  const DOWN = 3600; // milliseconds from the summit to the lake
+  const ACROSS = 3800; // and along the words
   const END = DOWN + ACROSS;
-  const LEAVE = [0.05, 0.17]; // the wind takes the words in this part of a screen of scrolling
+  const LEAVE = [0.05, 0.24]; // the wind takes the words in this part of a screen of scrolling
   const SNOW = '#fffdf8';
   const JACKET = '#d8412f';
 
@@ -53,7 +54,7 @@
     const pen = words.getContext('2d', { willReadFrequently: true });
     pen.font = '600 100px "Schibsted Grotesk", Arial';
     pen.letterSpacing = '-3px';
-    const size = 100 * Math.min(narrow ? width * 0.88 : width * 0.58, height * 1.05) / pen.measureText(text).width;
+    const size = 100 * Math.min(narrow ? width * 0.70 : width * 0.38, height * 0.70) / pen.measureText(text).width;
     words.width = Math.round(width * scale);
     words.height = Math.ceil(size * 1.4 * scale);
     pen.scale(scale, scale);
@@ -106,18 +107,18 @@
       const met = DOWN + (flake.homeX - from) / (to - from) * ACROSS;
       const [x, y] = position(stage, met);
       flake.from = met + random(0, 160);
-      flake.home = met + random(260, 900);
+      flake.home = met + random(300, 1200);
       if (flake.home + 900 < time) {
         Object.assign(flake, { x: flake.homeX, y: flake.homeY, vx: 0, vy: 0, rest: 1 });
       } else {
-        Object.assign(flake, { x: x - random(0, size * 0.3), y: y - random(0, size * 0.12), vx: random(-1.5, 3.4), vy: -Math.pow(Math.random(), 0.7) * size * 0.105, rest: 0 });
+        Object.assign(flake, { x: x - random(0, size * 0.3), y: y - random(0, size * 0.12), vx: random(-0.8, 1.8), vy: -Math.pow(Math.random(), 0.7) * size * 0.075, rest: 0 });
       }
     });
   }
 
   function drawSkier(ctx, stage, x, y, scale, { side, lean, crouch, now }) {
     // Phones get a bigger skier, or nobody would see one.
-    const high = stage.size * 0.62 * scale * (stage.narrow ? 1.5 : 1);
+    const high = stage.size * 0.74 * scale * (stage.narrow ? 1.5 : 1);
     const down = crouch * 0.12;
     const flutter = Math.sin(now / 70) * 0.04;
     const line = (color, wide, ...points) => {
@@ -162,7 +163,7 @@
     let powder = []; // thrown up by the skis
     let snowfall = [];
     let settled = null; // a picture of the finished line, so that it costs nothing to show
-    let time = still ? 60000 : 0;
+    let time = still ? 60000 : -WAIT;
     let before = 0;
     let scroll = 0;
     let running = false;
@@ -182,7 +183,7 @@
       settled = null;
       powder = [];
       throwFlakes(stage, time);
-      snowfall = Array.from({ length: stage.narrow ? 30 : 60 }, () => {
+      snowfall = Array.from({ length: stage.narrow ? 16 : 30 }, () => {
         const near = Math.pow(Math.random(), 2.4);
         return { x: random(0, stage.width), y: random(0, stage.height), near, r: 1.3 + near * 5.5, seed: random(0, 6.28) };
       });
@@ -200,12 +201,12 @@
       }
       let slow = 0.965;
       if (time > flake.home) {
-        const pull = 0.011 * smooth(0, 900, time - flake.home);
+        const pull = 0.007 * smooth(0, 900, time - flake.home);
         flake.vx += (flake.homeX - flake.x) * pull * step;
         flake.vy += (flake.homeY - flake.y) * pull * step;
         slow = 0.87;
       } else {
-        flake.vy += 0.16 * step;
+        flake.vy += 0.10 * step;
         if (flake.y > stage.water) {
           flake.y = stage.water;
           flake.vy = 0;
@@ -308,8 +309,8 @@
       const [lastX, lastY] = position(stage, Math.max(0, time - 40));
       const heading = Math.atan2(y - lastY, x - lastX);
       if (x < stage.width + size) {
-        for (let i = Math.max(1, Math.round(5 * step)); i > 0; i -= 1) {
-          powder.push({ x: x - Math.cos(heading) * size * 0.1 * scale, y, vx: (-Math.cos(heading) * random(0, 2.4) + random(-0.5, 0.5)) * scale, vy: -random(0.6, 3.4) * scale, r: random(2, 9) * scale, born: time, floor: Math.max(y, water) + 2 });
+        for (let i = Math.max(1, Math.round(2.5 * step)); i > 0; i -= 1) {
+          powder.push({ x: x - Math.cos(heading) * size * 0.1 * scale, y, vx: (-Math.cos(heading) * random(0, 2.4) + random(-0.5, 0.5)) * scale, vy: -random(0.4, 2.2) * scale, r: random(2, 6) * scale, born: time, floor: Math.max(y, water) + 2 });
         }
         drawSkier(ctx, stage, x, y, scale, {
           side: x >= lastX ? 1 : -1,
@@ -330,20 +331,20 @@
       drawShore(gone);
       drawLine(step, gone, now);
       if (still) return;
-      if (time < END + 1100) drawRide(step, now);
+      if (time > 0 && time < END + 1600) drawRide(step, now);
       powder = powder.filter((part) => time - part.born < 900);
       powder.forEach((part) => {
         const age = (time - part.born) / 900;
         part.vy += 0.11 * step;
         part.x += part.vx * step;
         part.y = Math.min(part.floor, part.y + part.vy * step);
-        stamp(part.x, part.y, part.r * (0.6 + age), 0.6 * (1 - age));
+        stamp(part.x, part.y, part.r * (0.6 + age), 0.45 * (1 - age));
       });
       // Afterwards a little snow keeps falling; it melts into the lake.
-      const strength = 0.6 * smooth(END, END + 2000, time);
+      const strength = 0.5 * smooth(END, END + 2000, time);
       if (strength > 0.01) {
         snowfall.forEach((flake) => {
-          flake.y += (0.55 + flake.near * 1.9) * step;
+          flake.y += (0.3 + flake.near * 0.9) * step;
           flake.x = (flake.x + Math.sin(now / 1300 + flake.seed) * 0.35 * (0.5 + flake.near) * step + stage.width) % stage.width;
           const melt = stage.water + flake.near * (stage.height - stage.water) * 1.3;
           if (flake.y > stage.height + 9) {
@@ -360,7 +361,7 @@
       const passed = before ? Math.min(250, now - before) : 16.7;
       before = now;
       // Wait at the summit when the page opens further down.
-      if (time > 0 || scrolled() < LEAVE[0]) time += passed;
+      if (time > -WAIT || scrolled() < LEAVE[0]) time += passed;
       draw(now, Math.min(4, Math.max(0.1, passed / 16.7)));
       window.requestAnimationFrame(frame);
     }
