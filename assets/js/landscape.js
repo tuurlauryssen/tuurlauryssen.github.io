@@ -22,7 +22,7 @@ vec3 scene(vec2 p,float word){float y=max(p.y,0.);
  vec3 c=mix(hor,vec3(.15,.28,.48),pow(clamp(y/.70,0.,1.),.55));
  float glow=distance(p*vec2(1.,1.5),vec2(hw*.92,.10));c+=vec3(.40,.20,.07)*exp(-glow*3.6);
  // the word starts in the sky, just above the summit (at .42 of the mountain's scale z)
- float z=max(mix(.84,.96,tall),hw/1.18),base=.42*z-.010,th=min(asp*.92*mix(.200,.335,tall),K-base),tw=min(asp*.92,th/.185);
+ float z=max(mix(.84,.96,tall),hw/1.18),base=.42*z+.012,wide=asp*mix(.58,.76,tall),th=min(wide*mix(.178,.215,tall),K-base),tw=min(wide,th/.170);
  vec2 w=vec2(p.x/tw+.5,(p.y-base+S)/th);
  // clouds, thinner right behind the word and the menu so that both stay readable
  vec2 e=abs(w-.5);float behind=max((1.-smoothstep(.46,.56,e.x))*(1.-smoothstep(.40,.74,e.y)),smoothstep(.60,.68,y));
@@ -45,7 +45,7 @@ vec3 scene(vec2 p,float word){float y=max(p.y,0.);
   if(u>0.&&u<.998){vec4 t=texture2D(F,vec2(a<b?u*.5:1.-u*.5,1.-wy));c=mix(c,t.rgb,t.a);}}
  return c;}
 void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-.5*R.x)/R.y,(gl_FragCoord.y-O)/R.y-.27);vec3 c;
- if(p.y>0.)c=scene(p,.98);
+ if(p.y>0.)c=scene(p,.94);
  else{float d=-p.y,z=1./(d+.030);vec2 w=vec2(p.x*z*1.9,z*3.6);
   float a=fb(w+vec2(T*.10,T*.42))-.47,b=fb(w*vec2(.30,.8)+vec2(9.-T*.05,T*.22))-.47,gust=smoothstep(.42,.70,fb(vec2(p.x*1.6+T*.03,d*9.)));
   float am=mix(.35,1.,gust);vec2 o=vec2(a*.040*am+b*.012,(a*.30+b*.22)*am*(d+.02));c=vec3(0.);
@@ -56,9 +56,9 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
  // below the first screen the lake dissolves into the white page
  float end=-p.y-.27;if(end>-.04)c=mix(c,vec3(1.),smoothstep(.0,1.,(end+.03+(fb(vec2(p.x*1.8+T*.02,p.y*5.-T*.015))-.47)*.12*smoothstep(.27,.17,end))/.25));
  gl_FragColor=vec4(c,1.);}`;
-  const SPEED = 1;
-  const SWAY = 1;
-  const DROP = 0.48; // the word is gone after scrolling this part of a screen
+  const SPEED = 0.6;
+  const SWAY = 0.5;
+  const DROP = 0.6; // the word is gone after scrolling this part of a screen
   const SCREENS = 1.28; // height of .stage in style.css, in screens
   const VERTEX = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   const clamp = (value) => Math.min(1, Math.max(0, value));
@@ -82,7 +82,7 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
     if (word) {
       ctx.fillStyle = '#fff';
       ctx.font = '600 400px Geist, Arial';
-      ctx.letterSpacing = '-20px';
+      ctx.letterSpacing = '-6px';
       const box = ctx.measureText(word);
       const width = box.actualBoundingBoxLeft + box.actualBoundingBoxRight;
       ctx.setTransform(2030 / width, 0, 0, 500 / box.actualBoundingBoxAscent, 9 + box.actualBoundingBoxLeft * 2030 / width, 506);
@@ -170,11 +170,11 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
 
     function draw(time) {
       // Follow the scroll softly, at the same speed on fast and slow devices.
-      progress += (scrolled() - progress) * (still ? 1 : 1 - Math.exp((drawn - time) / 90));
+      progress += (scrolled() - progress) * (still ? 1 : 1 - Math.exp((drawn - time) / 160));
       drawn = time;
       sway += (swayTarget - sway) * 0.02;
       gl.uniform1f(uniform.T, 20 + time / 1000 * SPEED);
-      gl.uniform1f(uniform.S, progress * 0.75);
+      gl.uniform1f(uniform.S, progress * 0.66);
       gl.uniform1f(uniform.M, sway * SWAY);
       // Only draw what is on screen, plus a margin for fast scrolling.
       const box = canvas.getBoundingClientRect();

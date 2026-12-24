@@ -22,8 +22,8 @@
   const FONT = '"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif';
   const LINES = [...section.querySelectorAll('h2, p')].map((line) => line.textContent.trim());
   // How long the eyes and every line stay: longer lines get more time to read.
-  const HOLD = [1900, ...LINES.map((line) => 900 + 230 * line.split(/\s+/).length)];
-  const MOVE = 1350;
+  const HOLD = [3000, ...LINES.map((line) => 1300 + 260 * line.split(/\s+/).length)];
+  const MOVE = 2000;
   const TOTAL = HOLD.reduce((sum, hold) => sum + hold + MOVE, 0);
   const EYES = { width: 440, height: 180, middle: 90 }; // the picture, and how high the pupils are
 
@@ -79,12 +79,14 @@
     const words = text.split(/\s+/);
     pen.font = `500 100px ${FONT}`;
     pen.letterSpacing = '-3px';
-    // Take the split that allows the largest letters, with a preference for fewer lines.
+    // Every line gets the same calm size where it fits, on as few and as even lines as possible.
+    const calmest = Math.min(74, Math.max(40, width * 0.07));
     let best = { size: 0, score: 0, lines: [text] };
     for (let count = 1; count <= Math.min(5, words.length); count += 1) {
       splits(words, count).forEach((lines) => {
-        const size = Math.min(width * 0.90 / Math.max(...lines.map((line) => pen.measureText(line).width)) * 100, height * 0.90 / count);
-        const score = size * 0.8 ** count;
+        const longest = Math.max(...lines.map((line) => pen.measureText(line).width));
+        const size = Math.min(calmest, width * 0.86 / longest * 100, height * 0.90 / count);
+        const score = size * 0.8 ** count - longest / 1e5;
         if (score > best.score) {
           best = { size, score, lines };
         }
@@ -94,9 +96,9 @@
     pen.letterSpacing = `${-0.03 * best.size}px`;
     pen.textAlign = 'center';
     pen.textBaseline = 'middle';
-    best.lines.forEach((line, i) => pen.fillText(line, width / 2, height / 2 + (i - (best.lines.length - 1) / 2) * best.size, width * 0.94));
+    best.lines.forEach((line, i) => pen.fillText(line, width / 2, height / 2 + (i - (best.lines.length - 1) / 2) * best.size * 1.08, width * 0.94));
     const data = pen.getImageData(0, 0, pen.canvas.width, pen.canvas.height).data;
-    const gap = Math.min(Math.max(3.8, width / 175), Math.max(2.4, best.size / 19));
+    const gap = Math.min(Math.max(3.8, width / 175), Math.max(2, best.size / 22));
     const dots = [];
     honeycomb(gap, width, height, (x, y) => {
       if (data[(Math.min(pen.canvas.height - 1, Math.floor(y)) * pen.canvas.width + Math.floor(x)) * 4 + 3] > 120) {
