@@ -186,7 +186,7 @@ function normalizeArticlePath(path) {
     }
   }
 
-  return trimmed.startsWith('/') ? trimmed : `/${trimmed.replace(/^\.?\//, '')}`;
+  return trimmed.startsWith('/') ? trimmed : `/${trimmed.replace(/^(?:\.{1,2}\/)+/, '')}`;
 }
 
 function createPostMetricsHtml(post, classNamePrefix) {
