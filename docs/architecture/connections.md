@@ -46,8 +46,8 @@ All of them are in `assets/js/site-config.js`, under `https://jnhygvustbwwzfqrpk
 | `communityLikeEndpoint` | `article-like-toggle` | `main.js` 👍 button | click |
 | `readTrackEndpoint` | `article-read-track` | `main.js` article page | on open + after 10 s active |
 | `readSummaryEndpoint` | `article-read-summary` | `beehiiv.js` post cards | page load (one batch call) |
-| `communityCommentEndpoint` | `article-comment-submit` | *not called; no comment UI yet* | — |
-| `communityCommentsEndpoint` | `article-comments-list` | *not called; no comment UI yet* | — |
+
+The backend also has comment endpoints (`article-comment-submit`, `article-comments-list`). They have no key in `site-config.js`, because there is no comment UI yet.
 
 The backend also has two **token-protected admin endpoints** (subscriber export, weekly report). The site never calls them, and their tokens are never in this repo.
 

@@ -15,7 +15,7 @@ flowchart TB
   classDef out fill:#E4EAF3,stroke:#2B4C7E,color:#141210
   classDef stop fill:#F5E2DF,stroke:#A23B3B,color:#141210
 
-  G{"git working tree clean?"} -- no --> X["stop: commit or stash first"]:::stop
+  G{"git working tree clean?<br/>(posts/incoming ignored)"} -- no --> X["stop: commit or stash first"]:::stop
   G -- yes --> F["find files in posts/incoming/&lt;type&gt;/&lt;lang&gt;/"]:::in
   F --> D{"Beehiiv draft preview?"}
   D -- yes --> X2["stop: export the LIVE page"]:::stop
@@ -49,7 +49,7 @@ flowchart TB
 flowchart LR
   P["posts.json"] -->|"sync script"| PD["posts-data.js<br/>window.INSPIRE_LOCAL_POSTS"]
   PD --> B["beehiiv.js"]
-  B -->|"language = page lang<br/>visibility = public"| H["homepage: 2 + 2 latest"]
+  B -->|"language = page lang<br/>visibility = public"| H["homepage: 4 + 4 latest"]
   B --> A["archive: 9 per page + filters"]
   P -. "visibility: hidden" .-> HID["direct URL only"]
 ```
