@@ -149,17 +149,17 @@ input:focus, textarea:focus { outline: 0; box-shadow: 0 1px 0 var(--ink); }
 .subscribe .button { min-height: 64px; }
 .subscribe .feedback { margin-top: 12px; }
 
-/* Every section has its own ground: the stories are morning blue, contact is white, the sign-up evening blue. Each colour
+/* Every section has its own ground: the stories are morning blue, the introduction is white, contact morning blue again and the sign-up evening blue. Each colour
    starts as small dots that grow until they close (assets/img/dots.svg is the mask). */
-.home .about { padding-bottom: 300px; }
-.home #latest, #stories { background: var(--morning); }
-.home .contact { background: var(--white); }
+.home .concept { padding-bottom: 300px; }
+.home #latest, .home .contact, #stories { background: var(--morning); }
+.home .about { padding-top: clamp(16px, 2vw, 32px); padding-bottom: 300px; background: var(--white); }
 .home #latest { padding-top: clamp(16px, 2vw, 32px); padding-bottom: calc(260px + clamp(40px, 6vw, 96px)); }
 .home .contact { padding-top: clamp(16px, 2vw, 32px); }
 .home .contact { padding-bottom: calc(260px + clamp(40px, 6vw, 96px)); }
 .scenic .join { margin: 0; padding: clamp(16px, 2vw, 32px) var(--side) clamp(72px, 9vw, 150px); border: 0; background: var(--evening); }
-.home #latest, .home .contact, #stories, .scenic .join { position: relative; }
-.home #latest::before, .home .contact::before, #stories::before, .scenic .join::before { content: ""; position: absolute; right: 0; bottom: calc(100% - 1px); left: 0; height: 260px; background: inherit; -webkit-mask: url("../img/dots.svg") 50% 100% repeat-x; mask: url("../img/dots.svg") 50% 100% repeat-x; pointer-events: none; }
+.home #latest, .home .about, .home .contact, #stories, .scenic .join { position: relative; }
+.home #latest::before, .home .about::before, .home .contact::before, #stories::before, .scenic .join::before { content: ""; position: absolute; right: 0; bottom: calc(100% - 1px); left: 0; height: 260px; background: inherit; -webkit-mask: url("../img/dots.svg") 50% 100% repeat-x; mask: url("../img/dots.svg") 50% 100% repeat-x; pointer-events: none; }
 
 /* The end: the mountain in dots, on black ground, with how long the reader has been here */
 .ending { background: var(--ink); color: var(--white); }
