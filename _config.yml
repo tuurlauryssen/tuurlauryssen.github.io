@@ -2,19 +2,13 @@
 #
 # Everything in this repo is published unless excluded here. Keep internal
 # material off the public site:
-# - posts/raw: untouched Beehiiv exports. They still carry Beehiiv's own
-#   <script> tags and platform config, which would run on this domain.
-# - posts/incoming: import drop folders.
-# - scripts: local import tooling.
-# - Markdown docs/prompts and docs/: internal notes, not site pages. (GitHub
-#   Pages renders .md files even without front matter.)
+# - posts/raw: the original export of the first article, with scripts of its own.
+# - scripts and docs: tools and notes, not pages. (GitHub Pages also turns .md
+#   files into pages.)
 exclude:
   - docs
   - posts/raw
-  - posts/incoming
-  - posts/README.md
   - scripts
   - README.md
-  - POST_WORKFLOW.md
-  - CONTENT_PROMPTS.md
+  - CLAUDE.md
   - SECURITY_AUDIT_PROMPT.md

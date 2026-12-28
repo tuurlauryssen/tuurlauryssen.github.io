@@ -1,25 +1,5 @@
-/*
-  File role: Exposes the local posts manifest as an in-page JavaScript object.
-  Project relation: Lets the homepage and archive render posts without waiting on a
-  separate JSON fetch, matching the site's earlier faster load path.
-*/
-
+// The list of articles, newest first. The article import (scripts/import-article.ps1) adds to it.
+// Add "visibility": "hidden" to keep an article off the homepage and the stories page.
 window.INSPIRE_LOCAL_POSTS = [
-  {
-    "title": "1. AI might get you noticed, but people skills get you hired",
-    "slug": "1-ai-might-get-you-noticed-but-people-skills-get-you-hired",
-    "language": "en",
-    "type": "explained",
-    "pubDate": "2026-03-15",
-    "updatedAt": "2026-09-15T20:33:38.2328382Z",
-    "excerpt": "Networking, AI in the job market, and why attitude may become the most valuable skill of all",
-    "image": "assets/img/posts/1-ai-might-get-you-noticed-but-people-skills-get-you-hired/cover-1340.webp",
-    "sourceUrl": "",
-    "readTime": "11 minutes",
-    "likes": 32,
-    "reads": "1.2k",
-    "path": "posts/explained/en/1-ai-might-get-you-noticed-but-people-skills-get-you-hired.html",
-    "visibility": "public",
-    "categories": []
-  }
+  {"title": "AI might get you noticed, but people skills get you hired", "slug": "1-ai-might-get-you-noticed-but-people-skills-get-you-hired", "language": "en", "type": "explained", "pubDate": "2026-03-15", "excerpt": "Networking, AI in the job market, and why attitude may become the most valuable skill of all", "image": "assets/img/posts/1-ai-might-get-you-noticed-but-people-skills-get-you-hired/cover-1340.webp", "readTime": "11 minutes", "path": "posts/explained/en/1-ai-might-get-you-noticed-but-people-skills-get-you-hired.html"}
 ];

@@ -1,6 +1,6 @@
 /*
   File role: Small helpers for the pictures that are made of dots.
-  Project relation: Loaded by the homepages before eyes.js and ending.js.
+  Project relation: Loaded by every page before ending.js and, on the homepage, eyes.js.
 */
 
 window.INSPIRE_DOTS = {

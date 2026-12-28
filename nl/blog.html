@@ -50,12 +50,12 @@
 
     <section class="wrap" id="stories">
       <div class="filter-tabs">
-        <button class="ftab active" data-filter="all">Alles</button>
+        <button class="ftab" data-filter="all">Alles</button>
         <button class="ftab" data-filter="explained">Uitgelegd</button>
         <button class="ftab" data-filter="learned">Columns</button>
       </div>
       <div class="cards" id="allPosts"><p class="loading">Laden…</p></div>
-      <div class="load-more-wrap" style="display:none;">
+      <div class="load-more" hidden>
         <button class="button" id="loadMoreBtn">Meer verhalen</button>
       </div>
     </section>
@@ -69,30 +69,28 @@
           <input type="email" name="email" placeholder="Je e-mailadres" aria-label="Je e-mailadres" autocomplete="email" maxlength="200" required>
           <button class="button" type="submit">Schrijf je in</button>
         </div>
-        <p class="feedback" data-subscribe-feedback aria-live="polite"></p>
+        <p class="feedback" aria-live="polite"></p>
       </form>
     </section>
     <div class="ending" data-ending>
       <canvas aria-hidden="true"></canvas>
-      <p class="attention" data-attention><b>0</b> <span><span>seconden</span> <span data-copy="attention.text">van je aandacht. De moeite waard.</span></span></p>
+      <p class="attention" data-attention><b>0</b> <span><span>seconden</span> <span>van je aandacht. De moeite waard.</span></span></p>
       <footer>
         <div>
           <a href="index.html">Inspire</a>
           <a href="blog.html">Verhalen</a>
           <a href="index.html#contact">Contact</a>
         </div>
-        <div><span>© 2026 Tuur Lauryssen</span><span class="footer-updated" data-last-updated></span></div>
+        <div><span>© Tuur Lauryssen</span><span class="footer-updated" data-last-updated></span></div>
       </footer>
     </div>
   </div>
 
-  <script defer src="../components/home-content.nl.js"></script>
-  <script defer src="../assets/js/page-config-nl.js"></script>
   <script defer src="../assets/js/site-config.js"></script>
+  <script defer src="../assets/js/texts.js"></script>
   <script defer src="../assets/js/main.js"></script>
   <script defer src="../assets/data/posts-data.js"></script>
-  <script defer src="../assets/js/beehiiv.js"></script>
-  <script defer src="../assets/js/home.js"></script>
+  <script defer src="../assets/js/stories.js"></script>
   <script defer src="../assets/js/dots.js"></script>
   <script defer src="../assets/js/ending.js"></script>
   <script defer src="../assets/js/landscape.js"></script>

@@ -47,7 +47,7 @@
   <rect x="60" y="276" width="330" height="70" rx="10" class="box"/>
   <text x="76" y="300" class="t" font-weight="700">tuurlauryssen.github.io</text>
   <text x="76" y="318" class="s">PUBLIC repo · static HTML/CSS/JS, posts,</text>
-  <text x="76" y="334" class="s">posts.json manifest, import scripts</text>
+  <text x="76" y="334" class="s">list of articles, import script</text>
 
   <rect x="60" y="376" width="330" height="62" rx="10" class="box"/>
   <text x="76" y="400" class="t" font-weight="700">GitHub Pages → tuurlauryssen.com</text>
@@ -124,18 +124,15 @@
   <text x="996" y="394" class="s">new subscriber + contact alerts</text>
 
   <rect x="980" y="438" width="240" height="72" rx="10" class="box"/>
-  <text x="996" y="461" class="t" font-weight="700">📰 Beehiiv</text>
-  <text x="996" y="479" class="s">where posts are written; HTML is</text>
-  <text x="996" y="495" class="s">exported; some images still hotlinked</text>
+  <text x="996" y="461" class="t" font-weight="700">📝 Word</text>
+  <text x="996" y="479" class="s">where articles are written; a script</text>
+  <text x="996" y="495" class="s">turns the document into a page</text>
 
   <rect x="980" y="530" width="240" height="72" rx="10" class="box"/>
   <text x="996" y="553" class="t" font-weight="700">📊 Google Analytics 4</text>
   <text x="996" y="571" class="s">G-06BN0LL37Q · no cookies,</text>
   <text x="996" y="587" class="s">anonymized IP, per-page-load ID</text>
 
-  <rect x="980" y="622" width="240" height="56" rx="10" class="box"/>
-  <text x="996" y="645" class="t" font-weight="700">🔤 Google Fonts</text>
-  <text x="996" y="664" class="s">Cormorant Garamond + DM Sans</text>
 
   <rect x="980" y="698" width="240" height="56" rx="10" class="box"/>
   <text x="996" y="721" class="t" font-weight="700">📦 Package registry</text>
@@ -143,8 +140,8 @@
 
   <rect x="980" y="774" width="240" height="62" rx="10" class="box"/>
   <text x="996" y="797" class="t" font-weight="700">🤖 AI writing assistants</text>
-  <text x="996" y="816" class="s">CONTENT_PROMPTS.md (drafting,</text>
-  <text x="996" y="830" class="s">editorial review)</text>
+  <text x="996" y="816" class="s">translation, layout check</text>
+  <text x="996" y="830" class="s">and suggestions</text>
 
   <!-- Resend -> inbox -->
   <line x1="1100" y1="332" x2="1100" y2="348" stroke="#3F6B4A" stroke-width="2" marker-end="url(#a-green)"/>
@@ -161,12 +158,10 @@
   <rect x="300" y="196" width="226" height="20" rx="4" class="lbg"/>
   <text x="306" y="210" class="lbl" fill="#1B2C45">② fetch() JSON: subscribe, like, read…</text>
 
-  <!-- 3 browser -> GA / fonts / beehiiv images: route along bottom -->
+  <!-- 3 browser -> GA / route along bottom -->
   <path d="M40,135 L22,135 L22,880 L940,880 L940,566 L976,566" fill="none" stroke="#1B2C45" stroke-width="1.6" stroke-dasharray="2 0" marker-end="url(#a-navy)"/>
-  <path d="M940,650 L976,650" fill="none" stroke="#1B2C45" stroke-width="1.6" marker-end="url(#a-navy)"/>
-  <path d="M940,490 L976,490" fill="none" stroke="#1B2C45" stroke-width="1.6" marker-end="url(#a-navy)"/>
   <rect x="430" y="870" width="370" height="20" rx="4" class="lbg"/>
-  <text x="436" y="884" class="lbl" fill="#1B2C45">③ browser also loads: GA events · Google Fonts · Beehiiv images</text>
+  <text x="436" y="884" class="lbl" fill="#1B2C45">③ browser also loads: GA events</text>
 
   <!-- 4 edge -> resend -->
   <path d="M880,300 L976,300" fill="none" stroke="#3F6B4A" stroke-width="2" marker-end="url(#a-green)"/>
@@ -183,10 +178,10 @@
   <text x="660" y="227" class="lbl" fill="#A23B3B">⑥ admin export +</text>
   <text x="660" y="241" class="lbl" fill="#A23B3B">CLI deploy / db push</text>
 
-  <!-- 7 Tuur -> Beehiiv -->
+  <!-- 7 Tuur -> Word -->
   <path d="M800,150 L930,150 L930,460 L976,460" fill="none" stroke="#B8752E" stroke-width="2" marker-end="url(#a-amber)"/>
   <rect x="806" y="134" width="118" height="16" rx="4" class="lbg"/>
-  <text x="810" y="146" class="lbl" fill="#B8752E">⑦ write + export HTML</text>
+  <text x="810" y="146" class="lbl" fill="#B8752E">⑦ write the article</text>
 
   <!-- 8 reporting -> report endpoint -->
   <path d="M1000,174 L1000,206 L850,206 L850,272" fill="none" stroke="#A23B3B" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#a-red)"/>
@@ -215,11 +210,11 @@
   <text x="58" y="748" class="s">① Visitors download static files from GitHub Pages (no server code).</text>
   <text x="500" y="748" class="s">⑥ Export-Subscribers.cmd (admin token) · Supabase CLI deploys.</text>
   <text x="58" y="768" class="s">② Page JS calls Supabase Edge Functions; URLs are in site-config.js.</text>
-  <text x="500" y="768" class="s">⑦ Posts are written in Beehiiv first (tuurlauryssen.beehiiv.com).</text>
-  <text x="58" y="788" class="s">③ Pages also load GA, Google Fonts and Beehiiv-hosted images.</text>
+  <text x="500" y="768" class="s">⑦ Articles are written in Word.</text>
+  <text x="58" y="788" class="s">③ Pages also load GA. Letters and images come from the site itself.</text>
   <text x="500" y="788" class="s">⑧ Reporting uses a separate, read-only token.</text>
   <text x="58" y="808" class="s">④ Subscribe + contact send you an alert email via Resend.</text>
   <text x="500" y="808" class="s">⑨ Weekly database backup (secret stored in GitHub Actions).</text>
-  <text x="58" y="828" class="s">⑤ process-new-posts.ps1 turns a Beehiiv export into a PR; merge = live.</text>
+  <text x="58" y="828" class="s">⑤ import-article.ps1 turns the document into a PR; merge = live.</text>
   <text x="500" y="828" class="s">(10) Twice-weekly ping keeps the free tier from pausing.</text>
 </svg>

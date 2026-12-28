@@ -6,62 +6,38 @@ The site is **100% static**: there's no build step, no framework and no server. 
 
 ## 2.1 Folder map
 
-```mermaid
-flowchart LR
-  classDef page fill:#FFFFFF,stroke:#1B2C45,color:#141210
-  classDef js fill:#E4EAF3,stroke:#2B4C7E,color:#141210
-  classDef data fill:#E7EEE7,stroke:#3F6B4A,color:#141210
-  classDef tool fill:#F7ECDA,stroke:#B8752E,color:#141210
-
-  R(["repo root"])
-  R --> P1["index.html · blog.html<br/>EN pages"]:::page
-  R --> P2["nl/index.html · nl/blog.html<br/>NL pages"]:::page
-  R --> P3["posts/explained|ideas/en|nl/*.html<br/>article pages"]:::page
-  R --> J1["assets/js/site-config.js<br/>endpoint URLs + GA ID"]:::js
-  R --> J2["assets/js/main.js<br/>forms, analytics, likes, reads, UI"]:::js
-  R --> J3["assets/js/beehiiv.js<br/>post cards + counters"]:::js
-  R --> J4["assets/js/page-config-nl.js<br/>Dutch strings"]:::js
-  R --> J6["assets/js/landscape.js<br/>homepage opening (WebGL)"]:::js
-  R --> J7["assets/js/snow.js<br/>tagline written in snow"]:::js
-  R --> J8["assets/js/eyes.js<br/>introduction: eyes into words"]:::js
-  R --> J9["assets/js/ending.js<br/>end of the homepage"]:::js
-  R --> J10["assets/js/dots.js<br/>helpers for pictures in dots"]:::js
-  R --> J5["components/home-content(.nl).js<br/>editable homepage copy"]:::js
-  R --> D1["assets/data/posts.json + posts-data.js<br/>post manifest"]:::data
-  R --> D2["assets/data/authors.json"]:::data
-  R --> D3["assets/css/style.css<br/>all styling"]:::data
-  R --> T1["scripts/process-new-posts.*<br/>Beehiiv → page → PR"]:::tool
-  R --> T2["scripts/sync-posts-manifest.*<br/>rebuild manifest"]:::tool
-  R --> T3["posts/incoming/…<br/>drop folders"]:::tool
-```
+| Folder or file | What it is |
+|---|---|
+| `index.html`, `blog.html`, `nl/` | homepage and stories page, English and Dutch |
+| `posts/explained`, `posts/ideas` | the articles, per language |
+| `posts/raw` | the original export of the first article (not published) |
+| `assets/css/style.css` | all styling |
+| `assets/js/` | one file per part of the site, see below |
+| `assets/data/posts-data.js` | the list of articles |
+| `assets/img/`, `assets/fonts/` | pictures and letters |
+| `scripts/` | the article import, the article layout, and the program that made the mountain |
 
 ## 2.2 Which scripts each page loads
 
-Order matters. `site-config.js` must load before `main.js`, and `posts-data.js` before `beehiiv.js`.
+All scripts have `defer`: they load at the same time and run in the order of the page. `site-config.js` and `texts.js` come before `main.js`; the other scripts use `window.INSPIRE` from `main.js`.
 
-```mermaid
-flowchart TB
-  classDef cfg fill:#E4EAF3,stroke:#2B4C7E,color:#141210
-  classDef core fill:#FFFFFF,stroke:#1B2C45,stroke-width:2px,color:#141210
-  classDef data fill:#E7EEE7,stroke:#3F6B4A,color:#141210
-
-  subgraph Home["🏠 index.html / nl/index.html"]
-    direction LR
-    h0["home-content(.nl).js"]:::data --> h1b["page-config-nl.js<br/>(NL only)"]:::cfg --> h1["site-config.js"]:::cfg --> h2["main.js"]:::core --> h3["posts-data.js"]:::data --> h4["beehiiv.js"]:::core --> h5["home.js<br/>copy + attention counter"]:::core --> h6["dots.js + eyes.js<br/>eyes that turn into words"]:::core --> h7["snow.js"]:::core --> h9["ending.js<br/>mountain in dots + counter"]:::core --> h8["landscape.js"]:::core
-  end
-  subgraph Blog["🗂️ blog.html / nl/blog.html"]
-    direction LR
-    b0["home-content(.nl).js"]:::data --> b1b["page-config-nl.js<br/>(NL only)"]:::cfg --> b1["site-config.js"]:::cfg --> b2["main.js"]:::core --> b3["posts-data.js"]:::data --> b4["beehiiv.js"]:::core --> b5["home.js<br/>attention counter"]:::core --> b6["dots.js + ending.js"]:::core --> b7["landscape.js"]:::core
-  end
-  subgraph Article["📄 posts/…/slug.html"]
-    direction LR
-    a1["site-config.js"]:::cfg --> a2["main.js"]:::core
-  end
-```
+| Script | Home | Stories | Article | Does |
+|---|---|---|---|---|
+| `site-config.js` | ✓ | ✓ | ✓ | addresses of the backend |
+| `texts.js` | ✓ | ✓ | ✓ | messages and form texts in English and Dutch |
+| `main.js` | ✓ | ✓ | ✓ | sign-up, contact, statistics, links, logo |
+| `posts-data.js`, `stories.js` | ✓ | ✓ | | the article cards, filters, likes and reads |
+| `article.js` | | | ✓ | likes, reads and scroll statistics |
+| `home.js` | ✓ | | | the sentence that lights up word by word |
+| `dots.js` | ✓ | ✓ | ✓ | helpers for pictures made of dots |
+| `eyes.js` | ✓ | | | the eyes that turn into words |
+| `snow.js` | ✓ | | | "Worth your attention." |
+| `ending.js` | ✓ | ✓ | ✓ | the mountain in dots and the counter |
+| `landscape.js` | ✓ | ✓ | | the opening (WebGL) |
 
 ## 2.3 What happens when someone opens an article
 
-`main.js` waits for `DOMContentLoaded`, then wires everything up. On an **article page** that comes down to this:
+`main.js` sets up the page, and `article.js` takes care of the article:
 
 ```mermaid
 sequenceDiagram
@@ -73,7 +49,6 @@ sequenceDiagram
 
   B->>P: GET /posts/explained/en/slug.html (+ CSS, JS, fonts)
   P-->>B: static files
-  Note over B: main.js: DOMContentLoaded
   B->>G: load gtag.js · config(storage:"none", anonymize_ip)
   B->>G: page_view, article_view
   Note over B: visitorToken = crypto.randomUUID()<br/>(memory only, new on every page load)
@@ -119,25 +94,11 @@ gantt
 
 ## 2.4 Homepage & archive: how post cards are built
 
-```mermaid
-flowchart TB
-  classDef step fill:#FFFFFF,stroke:#1B2C45,color:#141210
-  classDef net fill:#E7EEE7,stroke:#3F6B4A,color:#141210
+`stories.js` reads the list in `posts-data.js`, keeps the articles in the language of the page and sorts them, newest first.
 
-  A["window.INSPIRE_LOCAL_POSTS<br/>(from posts-data.js)"]:::step --> B{"present?"}
-  B -- yes --> C["map + sort posts<br/>(newest first)"]:::step
-  B -- no --> B2["fetch posts.json"]:::step --> C
-  C --> D["keep posts where language = page language<br/>and visibility = public"]:::step
-  D --> E{"homepage?"}
-  E -- yes --> F["two columns side by side:<br/>4 latest Explained + 4 latest Columns<br/>(no stories in this language: show the others)"]:::step
-  E -- no --> G["archive grid, 9 at a time,<br/>filter tabs: all / explained / learned"]:::step
-  F --> H["render cards<br/>(titles, links, excerpts HTML-escaped)"]:::step
-  G --> H
-  H --> I["article-read-summary<br/>1 call for all cards"]:::net
-  H --> J["article-community-summary<br/>1 call per card"]:::net
-  I --> K["show 'Reads' if available"]:::step
-  J --> K2["show 'Likes' if available"]:::step
-```
+- **Homepage:** the 4 latest Explained and the 4 latest Columns, side by side. If there is nothing in this language, it shows the other one.
+- **Stories page:** 9 at a time, with the filters All, Explained and Columns.
+- **Numbers:** reads come from one call for all cards, likes from one call per card.
 
 Counters start hidden. They only appear when the backend answers, so a backend outage just means no numbers.
 
@@ -164,25 +125,10 @@ The client-side checks only improve the experience. The backend checks everythin
 | `archive_filter_selected` | archive tab clicked | `filter_name` |
 | `outbound_click` | link to another domain clicked | `outbound_url` |
 
-Privacy settings in `initializeAnalytics()`: `storage: "none"` (no cookies), `anonymize_ip: true`, and a `client_id` that's random on every page load. Google can't link visits together through cookies, and the site sets no cookies of its own.
+Privacy settings in `main.js`: `storage: "none"` (no cookies), `anonymize_ip: true`, and a `client_id` that's random on every page load. Google can't link visits together through cookies, and the site sets no cookies of its own.
 
-## 2.7 Bilingual setup
+## 2.7 English and Dutch
 
-```mermaid
-flowchart LR
-  EN["/ (EN)"] <-- "hreflang + language switch" --> NL["/nl/ (NL)"]
-  EN --- C1["components/home-content.js"]
-  NL --- C2["components/home-content.nl.js<br/>+ page-config-nl.js (strings, nl-BE dates)"]
-  POSTS["posts.json<br/>language: en | nl"] --> EN
-  POSTS --> NL
-```
-
-- Each language has its own homepage and archive. Posts are filtered by their `language` field.
-- `sitemap.xml` declares the EN/NL alternates with `hreflang`.
-- Subscribers get `language` = the page's `<html lang>`, so you know which edition they signed up from.
-
-## 2.8 Small things worth knowing
-
-- **`components:loaded` listener** in `main.js` is left over from a removed `component-loader.js`, and nothing fires it any more. It's harmless dead code.
-- **No Beehiiv dependencies at runtime.** Every image is served from this repo (`assets/img/`), and articles don't link back to the Beehiiv copy. The name `beehiiv.js` is historical: it only reads the local post manifest.
-- **Static like/read numbers in `posts.json`** (`"likes": 32, "reads": "1.2k"`) come from Beehiiv at import time. The live counters on cards come from Supabase instead, so the two can differ.
+- Each language has its own homepage and stories page. The texts are in the pages themselves; what scripts say is in `texts.js`, chosen by `<html lang>`.
+- `sitemap.xml` and the pages tell search engines which pages are translations of each other (`hreflang`).
+- Subscribers get `language` = the language of the page, so you know which version they signed up from.

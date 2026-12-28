@@ -1,10 +1,25 @@
 /*
-  File role: The end of the homepage and the stories page. The mountain from the opening comes back in dots,
-  and the attention counter rises from behind it, the way INSPIRE sinks at the top.
-  Project relation: Loaded by index.html, blog.html and their Dutch versions after dots.js.
-  The number comes from home.js, the pictures are the ones landscape.js already loaded.
-  Without this script the number is shown as normal text on the black ground.
+  File role: The end of every page. Counts how long the reader has been here, and lets that number rise
+  from behind the mountain of the opening, drawn in dots, the way INSPIRE sinks at the top.
+  Project relation: Loaded by every page after texts.js and dots.js. The mountain and pines come from
+  assets/img/hero/, like in landscape.js. Without canvas the number is normal text on the dark ground.
 */
+
+// Counts only while the page is actually being looked at. Nothing is stored or sent.
+(function () {
+  const [number, line] = document.querySelector('[data-attention]').children;
+  const words = window.INSPIRE_TEXTS.attention;
+  let seconds = 0;
+
+  setInterval(() => {
+    if (document.hidden) {
+      return;
+    }
+    seconds += 1;
+    number.innerHTML = seconds < 60 ? seconds : `${Math.floor(seconds / 60)}<i>:</i>${String(seconds % 60).padStart(2, '0')}`;
+    line.firstElementChild.textContent = seconds === 1 ? words.second : seconds < 60 ? words.seconds : words.minutes;
+  }, 1000);
+}());
 
 (function () {
   const ending = document.querySelector('[data-ending]');
@@ -225,5 +240,11 @@
     return image.decode().then(() => image);
   };
   const font = document.fonts ? Promise.race([document.fonts.load(`600 40px ${FONT}`), new Promise((done) => setTimeout(done, 2500))]).catch(() => {}) : null;
-  Promise.all([load('mountain'), load('trees'), font]).then((ready) => { pictures = ready.slice(0, 2); start(); }).catch(() => {});
+  // An article is long and has no landscape at the top, so the pictures only load when the end comes near.
+  new IntersectionObserver(([entry], observer) => {
+    if (entry.isIntersecting) {
+      observer.disconnect();
+      Promise.all([load('mountain'), load('trees'), font]).then((ready) => { pictures = ready.slice(0, 2); start(); }).catch(() => {});
+    }
+  }, { rootMargin: '1500px' }).observe(ending);
 }());

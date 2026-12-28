@@ -2,7 +2,7 @@
   File role: The introduction on the homepage. A pair of eyes made of dots turns into
   "I'm Tuur.", then into a few short lines, and at the end back into the eyes.
   Project relation: Loaded by index.html and nl/index.html after dots.js. The words come from the
-  #about section (components/home-content.js), the eyes from assets/img/about/eyes.webp.
+  #about section (in index.html and nl/index.html), the eyes from assets/img/about/eyes.webp.
   Without this script, or without canvas, the section simply shows the lines as text.
   With reduced motion it shows the eyes, standing still, above that text.
 */
