@@ -1,0 +1,14 @@
+# GitHub Pages build settings.
+#
+# Everything in this repo is published unless excluded here. Keep internal
+# material off the public site:
+# - posts/raw: the original export of the first article, with scripts of its own.
+# - scripts and docs: tools and notes, not pages. (GitHub Pages also turns .md
+#   files into pages.)
+exclude:
+  - docs
+  - posts/raw
+  - scripts
+  - README.md
+  - CLAUDE.md
+  - SECURITY_AUDIT_PROMPT.md

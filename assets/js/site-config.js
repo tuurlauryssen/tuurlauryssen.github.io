@@ -1,0 +1,19 @@
+/*
+  File role: Stores runtime configuration for the public site.
+  Project relation: Keeps private backend endpoints configurable without hardcoding
+  them into shared logic files.
+*/
+
+window.INSPIRE_SITE_CONFIG = {
+  gaMeasurementId: "G-06BN0LL37Q",
+  subscribeEndpoint: "https://jnhygvustbwwzfqrpklr.supabase.co/functions/v1/subscribe",
+  subscribeSource: "website",
+  contactEndpoint: "https://jnhygvustbwwzfqrpklr.supabase.co/functions/v1/contact-message",
+  contactSource: "website-contact",
+  communitySummaryEndpoint: "https://jnhygvustbwwzfqrpklr.supabase.co/functions/v1/article-community-summary",
+  communityLikeEndpoint: "https://jnhygvustbwwzfqrpklr.supabase.co/functions/v1/article-like-toggle",
+  readTrackEndpoint: "https://jnhygvustbwwzfqrpklr.supabase.co/functions/v1/article-read-track",
+  readSummaryEndpoint: "https://jnhygvustbwwzfqrpklr.supabase.co/functions/v1/article-read-summary"
+  // No comment endpoints: there is no comment UI, and the backend keeps them
+  // switched off (INSPIRE_COMMENTS_ENABLED) until there is one.
+};

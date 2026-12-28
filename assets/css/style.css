@@ -1,0 +1,315 @@
+/*
+  File role: Main stylesheet for the whole site.
+  Project relation: Shared by the homepage, stories page and articles. Colours are at the top; every
+  section has one of them as its ground, and one 12-column grid holds everything.
+*/
+
+/* ---------- Base ---------- */
+/* Schibsted Grotesk (SIL Open Font License), one file for all weights; the second only has rare letters. */
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900; font-display: swap; src: url("../fonts/schibsted-grotesk-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900; font-display: swap; src: url("../fonts/schibsted-grotesk.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  /* The whole palette, taken from the landscape. Nothing on the site uses another colour,
+     except the landscape itself. --ink is also the colour of INSPIRE. */
+  --ink: #112646; /* navy: text, lines, buttons, dots, footer */
+  --soft: #3e4f6b; /* quieter text */
+  --morning: #eaf3fb;
+  --evening: #bfd9f2;
+  --white: #fff;
+  --red: #991e13; /* error messages */
+  --gutter: clamp(20px, 3.2vw, 48px);
+  /* Empty space beside everything below the menu; the content is at most 1240px wide. */
+  --side: max(28px, 11vw, (100vw - 1240px) / 2);
+  --gap: clamp(16px, 2vw, 32px);
+  --hair: rgba(17, 38, 70, 0.22);
+  --space: clamp(96px, 12vw, 180px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--white); color: var(--ink); font: 400 17px/1.45 "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button, input, textarea { font: inherit; color: inherit; border-radius: 0; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+h1, h2 { margin: 0; font-weight: 500; letter-spacing: -0.045em; line-height: 0.98; }
+h2 { font-size: clamp(32px, 3.6vw, 56px); }
+
+.wrap { padding: 0 var(--side) var(--space); }
+
+.link { font-weight: 500; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.link:hover, nav a:hover, footer a:hover { text-decoration: none; }
+.button { min-height: 52px; padding: 0 28px; border: 1px solid var(--ink); background: var(--ink); color: var(--white); font-weight: 500; white-space: nowrap; }
+.button:hover { background: var(--white); color: var(--ink); }
+.meta { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 0; }
+.meta { color: var(--soft); }
+
+.skip-link { position: fixed; z-index: 20; top: 0; left: 0; padding: 14px 20px; background: var(--ink); color: var(--white); transform: translateY(-110%); }
+.skip-link:focus { transform: none; }
+.progress-bar { position: fixed; z-index: 10; inset: 0 0 auto; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left; }
+.home .progress-bar { display: none; }
+
+nav { display: flex; align-items: baseline; justify-content: space-between; padding: 14px var(--gutter); }
+nav a, footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+nav a { font-weight: 500; }
+/* Short links (NL, EN) are easy to tap: the area is wider than the word, the layout is not. */
+nav div { display: flex; gap: clamp(18px, 2.4vw, 36px); }
+nav div a { padding-inline: 9px; margin-inline: -9px; }
+/* The i of Inspire, with an eye for a dot that follows the reader (main.js) */
+nav .brand { align-items: baseline; gap: 2px; font-size: 25px; font-weight: 600; letter-spacing: -0.03em; }
+.logo { height: 27px; fill: currentColor; }
+@media (max-width: 359px) {
+  nav { font-size: 14px; }
+  nav .brand { font-size: 21px; }
+  .logo { height: 23px; }
+  nav div { gap: 12px; white-space: nowrap; }
+  nav div a { padding-inline: 6px; margin-inline: -6px; }
+}
+nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.scenic nav { position: absolute; z-index: 5; inset: 0 0 auto; }
+
+/* ---------- Opening of the homepage and the stories page ---------- */
+/* The picture is 1.12 screens tall; its lower part fades into the page. */
+.stage { position: relative; height: 112vh; height: 112lvh; overflow: hidden; color: var(--white); background: linear-gradient(var(--white) 20%, var(--morning) 48%, #4a6b80 72%, var(--evening) 84%, var(--white) 98%); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .4s; }
+.stage canvas.is-ready { opacity: 1; }
+/* The tagline in snow, over the first screen of the picture */
+.stage .snow { bottom: auto; height: calc(100% / 1.12); transition: none; pointer-events: none; }
+.no-landscape .snow { display: none; }
+/* The visible name is drawn inside the landscape; this heading shows only without WebGL. */
+.stage h1 { position: absolute; top: 14%; left: var(--gutter); opacity: 0; color: var(--ink); font-size: 13vw; }
+/* Shown only without WebGL; otherwise snow.js writes this line */
+.stage p { opacity: 0; position: absolute; top: calc(100vh - 74px); top: calc(100svh - 74px); left: var(--gutter); margin: 0; font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; }
+.no-landscape .stage h1, .no-landscape .stage p { opacity: 1; }
+.no-landscape .stage { background: linear-gradient(transparent 70%, var(--white) 96%), url("../img/hero/still.jpg") top / cover; }
+.no-landscape .stage p { color: var(--ink); }
+
+/* Two formats side by side, up to four stories each */
+.formats { margin-top: clamp(32px, 4vw, 64px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--gap) * 2); }
+.format { position: relative; }
+.format + .format::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--gap) * -1); border-left: 1px solid var(--hair); }
+.format header { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+.format h2 { font-size: clamp(24px, 2.2vw, 34px); letter-spacing: -0.035em; line-height: 1; }
+.format h2 small { font-size: 16px; font-weight: 400; letter-spacing: 0; white-space: nowrap; color: var(--soft); }
+.format header .link, .article-more .link { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+.format-stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) var(--gap); margin-top: clamp(16px, 1.8vw, 28px); }
+.format-empty { margin: 20px 0 0; color: var(--soft); }
+.story { text-decoration: none; }
+.picture img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.story h3 { margin: 12px 0 8px; font-size: clamp(18px, 1.4vw, 22px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.18; text-wrap: balance; }
+.story .meta { font-size: 15px; }
+/* An odd number of stories gives the newest one the full width */
+.story:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+.story:first-child:nth-last-child(odd) h3 { font-size: clamp(24px, 2.2vw, 34px); letter-spacing: -0.03em; line-height: 1.1; }
+.story:hover h3, .card:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+
+/* The idea in two sentences, right below the landscape */
+.concept { padding: clamp(40px, 7vw, 120px) var(--side) 300px; }
+.concept h2 { max-width: 17em; font-size: clamp(30px, 3.7vw, 60px); line-height: 1.14; letter-spacing: -0.035em; text-wrap: pretty; }
+.concept h2 > :last-child { display: block; }
+
+.about { padding: 0 var(--side); }
+.about canvas { display: none; width: 100%; height: min(clamp(200px, 26vw, 420px), 60vh); }
+.about h2, .about p { max-width: 20em; font-size: clamp(30px, 3.7vw, 60px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.14; }
+.about p { margin: 0; }
+/* While the eyes are running, the same words stay available to screen readers. */
+.about.live canvas, .about.still canvas { display: block; }
+.about.live h2, .about.live p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- Forms ---------- */
+input, textarea { width: 100%; padding: 14px 0; border: 0; border-bottom: 1px solid var(--ink); background: none; }
+input:focus, textarea:focus { outline: 0; box-shadow: 0 1px 0 var(--ink); }
+::placeholder { color: var(--soft); opacity: 1; }
+.feedback { margin: 0; min-height: 1.5em; font-size: 16px; }
+.is-error { color: var(--red); }
+
+.contact h2, .join h2, #latest > h2 { font-size: clamp(38px, 5.2vw, 84px); line-height: 1; }
+
+/* Three big signs made of dots. Under the mouse, or once chosen, the dots grow until the sign is solid. */
+@property --dot { syntax: "<length>"; inherits: true; initial-value: 1.5px; }
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) clamp(190px, 25%, 300px); gap: clamp(28px, 3.4vw, 56px) clamp(32px, 7vw, 120px); }
+.contact h2 { grid-column: 1 / -1; }
+.topics { grid-area: 2 / 2; align-self: start; display: grid; }
+.contact-form { grid-area: 2 / 1; }
+.topics button { --dot: 1.5px; display: flex; align-items: center; gap: 14px; min-height: 88px; padding: 0; border: 0; border-top: 1px solid var(--hair); background: none; text-align: left; transition: --dot .45s ease-out; }
+.topics button:first-child { border: 0; }
+.topics :is(button:hover, button:focus-visible, [aria-pressed="true"]) { --dot: 4.4px; }
+.topics b { flex: none; width: 0.98em; font-size: 66px; font-weight: 700; letter-spacing: -0.05em; line-height: 1.24; }
+.topics b, .text blockquote::before {
+  color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: radial-gradient(circle, var(--sign, var(--ink)) calc(var(--dot) - 0.6px), transparent var(--dot)), radial-gradient(circle, var(--sign, var(--ink)) calc(var(--dot) - 0.6px), transparent var(--dot));
+  background-size: 5px 8.66px; background-position: 0 0, 2.5px 4.33px; }
+/* The smiley lies on its side, and gets up when someone wants to say hello. */
+.topics .smile { transition: transform .45s ease-out; }
+.topics :is(button:hover, button:focus-visible, [aria-pressed="true"]) .smile { transform: rotate(90deg) scale(.86); }
+.topics span { font-size: clamp(17px, 1.5vw, 21px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+.topics [aria-pressed="true"] span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+
+.contact-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px var(--gap); scroll-margin: 40px; }
+.contact-form textarea { resize: vertical; field-sizing: content; min-height: 8.5em; }
+.wide { grid-column: 1 / -1; }
+.contact-form .feedback { align-self: center; }
+.contact-form .button { justify-self: end; margin-top: 14px; }
+
+.subscribe { width: calc((200% - var(--gap)) / 3); margin: clamp(32px, 4vw, 64px) 0 0 auto; }
+.subscribe-row { display: flex; align-items: stretch; }
+.subscribe input { flex: 1; min-width: 0; font-size: clamp(19px, 1.7vw, 26px); letter-spacing: -0.02em; }
+.subscribe .button { min-height: 64px; }
+.subscribe .feedback { margin-top: 12px; }
+
+/* ---------- Grounds ---------- */
+/* Every section has its own colour, which starts as small dots that grow until they close
+   (assets/img/dots.svg is the mask). --edge is the height of those dots, and the section before
+   it leaves that much room at the bottom. */
+#latest, .about, #stories, .article-main, .contact, .join { --edge: 170px; position: relative; padding-top: clamp(16px, 2vw, 32px); background: var(--morning); }
+#latest::before, .about::before, #stories::before, .article-main::before, .contact::before, .join::before { content: ""; position: absolute; right: 0; bottom: calc(100% - 1px); left: 0; height: var(--edge); background: inherit; -webkit-mask: url("../img/dots.svg") 50% 100% / auto 100% repeat-x; mask: url("../img/dots.svg") 50% 100% / auto 100% repeat-x; pointer-events: none; }
+#latest { --edge: 260px; padding-bottom: calc(170px + clamp(24px, 3vw, 48px)); }
+.about { padding-top: 8px; padding-bottom: calc(170px + clamp(16px, 2vw, 32px)); background: var(--white); }
+#stories { --edge: 150px; margin-top: 96px; padding-bottom: calc(260px + clamp(40px, 6vw, 96px)); scroll-margin-top: 48px; }
+.article-main { background: var(--white); padding-bottom: calc(170px + clamp(40px, 5vw, 80px)); }
+.contact { padding: clamp(16px, 2vw, 32px) var(--side) calc(260px + clamp(40px, 6vw, 96px)); }
+.join { --edge: 260px; padding: clamp(16px, 2vw, 32px) var(--side) clamp(72px, 9vw, 150px); background: var(--evening); }
+
+/* ---------- The end: the mountain in dots, with how long the reader has been here ---------- */
+.ending { background: var(--ink); color: var(--white); }
+.ending canvas { display: none; width: 100%; height: min(clamp(320px, 48vw, 960px), 74vh); background: var(--evening); }
+.ending footer { border-top-color: rgba(191, 217, 242, 0.35); }
+.ending .footer-updated { color: var(--evening); }
+.attention { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px clamp(20px, 3vw, 48px); margin: 0 var(--gutter); padding: clamp(28px, 3vw, 48px) 0; }
+.attention b { font-size: clamp(120px, 21vw, 380px); font-weight: 600; letter-spacing: -0.07em; line-height: 0.76; font-variant-numeric: tabular-nums; margin-left: -0.03em; }
+.attention i { font-style: normal; font-variant-numeric: normal; }
+.attention > span { font-size: clamp(28px, 5.1vw, 92px); font-weight: 500; letter-spacing: -0.045em; line-height: 1; text-wrap: balance; }
+.ending.live canvas { display: block; }
+.ending.live b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ending.live .attention { justify-content: center; padding-top: clamp(4px, 1vw, 16px); text-align: center; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 28px; margin: 0 var(--gutter); padding: 14px 0 22px; border-top: 1px solid var(--ink); font-size: 15px; }
+footer div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
+.footer-updated { color: var(--soft); }
+
+/* ---------- Stories page ---------- */
+/* The same opening as on the homepage, but lower, so that the stories come soon. */
+.stories .stage { height: 74vh; height: 74svh; min-height: 400px; }
+.stories .stage h1 { font-size: 11vw; }
+.filter-tabs { display: flex; gap: clamp(20px, 2.4vw, 36px); margin-bottom: clamp(16px, 1.8vw, 28px); }
+.ftab { min-height: 44px; padding: 0 9px; margin: 0 -9px; border: 0; background: none; color: var(--soft); font-size: clamp(24px, 2.2vw, 34px); font-weight: 500; letter-spacing: -0.035em; }
+.ftab:hover { color: var(--ink); }
+.ftab[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; }
+
+/* The newest story large, the others three in a row, all with the picture on top */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(40px, 4.5vw, 72px) var(--gap); }
+.cards > :not(.card) { grid-column: 1 / -1; }
+.card { display: flex; flex-direction: column; text-decoration: none; }
+.card h2 { margin: 14px 0 8px; font-size: clamp(20px, 1.7vw, 26px); letter-spacing: -0.025em; line-height: 1.16; text-wrap: balance; }
+.card .meta { font-size: 15px; }
+.card:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr auto; column-gap: var(--gap); }
+.card:first-child .picture { grid-column: 1 / span 2; grid-row: 1 / span 2; }
+.card:first-child h2 { grid-column: 3; align-self: end; margin: 0 0 14px; font-size: clamp(28px, 3vw, 46px); letter-spacing: -0.04em; line-height: 1.06; }
+.card:first-child .meta { grid-column: 3; }
+.loading { color: var(--soft); }
+.no-posts { padding: 8px 0; }
+.no-posts p { margin: 0; color: var(--soft); }
+.no-posts .no-posts-title { margin-bottom: 8px; color: var(--ink); font-size: clamp(28px, 3.5vw, 56px); font-weight: 500; letter-spacing: -0.045em; line-height: 1; }
+.load-more { padding-top: 40px; }
+
+/* ---------- Articles ---------- */
+.article nav, .article-head { background: var(--morning); }
+.article-head { padding: clamp(40px, 6vw, 96px) var(--side) calc(170px + clamp(28px, 4vw, 64px)); }
+.article-head h1 { max-width: 14em; font-size: clamp(38px, 5.2vw, 84px); line-height: 1; text-wrap: balance; }
+.subtitle { max-width: 28em; margin: clamp(20px, 2vw, 32px) 0 0; font-size: clamp(21px, 1.9vw, 30px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.25; text-wrap: pretty; }
+.article-head .meta { margin-top: clamp(20px, 2vw, 32px); }
+
+/* The cover lies half over the dots. The text stands in the last two thirds, like the forms. */
+.article-main { --start: calc((100vw - 2 * var(--side) + var(--gap)) / 3); padding-inline: var(--side); overflow-x: clip; isolation: isolate; }
+/* A few clouds of dots behind the article: strongest beside the text, very light under the words. */
+.article-main::after { --from: calc(var(--side) + var(--start)); --under: rgba(0, 0, 0, 0.25); --ends: linear-gradient(transparent, #000 420px, #000 calc(100% - 420px), transparent); --sides: linear-gradient(90deg, #000 calc(var(--from) - 130px), var(--under) calc(var(--from) - 10px), var(--under) calc(var(--from) + 670px), #000 calc(var(--from) + 800px)); content: ""; position: absolute; z-index: -1; inset: 0; background: url("../img/dot-clouds.webp") 50% 0 / 1600px auto; -webkit-mask: var(--ends), var(--sides); -webkit-mask-composite: source-in; mask: var(--ends), var(--sides); mask-composite: intersect; pointer-events: none; }
+.cover { position: relative; margin: -120px 0 clamp(48px, 6vw, 96px); }
+.cover img { width: 100%; max-height: min(70vw, 930px); object-fit: cover; }
+.text, .article-actions, .article-more { max-width: 680px; margin-left: var(--start); }
+.text { font-size: 20px; line-height: 1.6; overflow-wrap: break-word; }
+.text > :first-child { margin-top: 0; }
+.text p, .text ul, .text ol { margin: 0 0 22px; }
+.text > p:first-child { margin-bottom: 32px; font-size: clamp(22px, 1.9vw, 28px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.35; }
+.text strong { font-weight: 600; }
+.text h2 { margin: 80px 0 20px; scroll-margin-top: 48px; font-size: 40px; letter-spacing: -0.04em; line-height: 1.05; }
+.text h3 { margin: 48px 0 14px; font-size: 28px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.12; }
+.text h2 + h3 { margin-top: 0; }
+.text :is(ul, ol) { padding-left: 24px; }
+.text li + li, .text li > :is(ul, ol) { margin-top: 8px; }
+.text li > :is(ul, ol) { margin-bottom: 0; }
+.text a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+/* A quote is a navy band over the full width of the screen; its text stays in line with the article. */
+.text blockquote { position: relative; z-index: 1; width: 100vw; margin: 76px 0 76px calc(-1 * (var(--side) + var(--start))); padding: clamp(44px, 5.5vw, 84px) var(--side) clamp(52px, 6.5vw, 96px) calc(var(--side) + var(--start)); background: var(--ink); color: var(--white); font-size: clamp(30px, 3.3vw, 50px); font-weight: 500; letter-spacing: -0.045em; line-height: 1.05; text-wrap: balance; }
+.text blockquote p { max-width: 13em; }
+.text blockquote::before { --dot: 1.9px; --sign: var(--evening); content: "\201C"; content: "\201C" / ""; display: block; width: fit-content; height: 0.5em; padding-right: 0.1em; font-size: 150px; font-weight: 700; line-height: 1; }
+.text blockquote p:last-child { margin: 0; }
+.text figure { margin: 44px 0; }
+.text figure img { width: 100%; }
+figcaption { margin-top: 10px; color: var(--soft); font-size: 15px; line-height: 1.4; }
+.text .note { margin-top: 56px; color: var(--soft); font-size: 16px; line-height: 1.5; }
+.text .note em { font-style: normal; }
+.text hr { width: 64px; margin: 56px 0; border: 0; border-top: 1px solid var(--ink); }
+.article-actions { display: flex; gap: 28px; margin-top: 48px; }
+.article-actions button { display: inline-flex; align-items: center; gap: 10px; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; font-size: 20px; }
+.article-actions svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.article-actions button:hover svg { stroke-width: 2.2; }
+.like[aria-pressed="true"] svg { fill: currentColor; }
+/* The parts of a long article, in the empty column beside the text. */
+.contents { position: sticky; top: 48px; float: left; width: calc(var(--start) - 2 * var(--gap)); font-size: 16px; line-height: 1.3; }
+.contents a { display: block; padding: 7px 0; color: var(--soft); text-decoration: none; text-wrap: pretty; }
+.contents a:hover, .contents [aria-current] { color: var(--ink); }
+.contents [aria-current] { font-weight: 600; }
+@media (pointer: coarse) { .contents a { padding: 12px 0; } }
+.article-more { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--ink); }
+
+/* ---------- Smaller screens ---------- */
+/* On a tablet the empty column beside the text would leave only 35 characters per line. */
+@media (max-width: 1000px) {
+  .article-main { --start: 0px; }
+  .contents { display: none; }
+  .article-main::after { --sides: linear-gradient(rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.42)); }
+}
+
+@media (max-width: 760px) {
+  .about canvas { width: calc(100% + 2 * var(--side)); height: min(56vw, 60vh); margin: 0 calc(-1 * var(--side)); }
+  .subscribe { width: auto; }
+  /* The signs become a list: the sign on the left, the words beside it. */
+  .contact { grid-template-columns: minmax(0, 1fr); }
+  .topics, .contact-form { grid-area: auto; }
+  .topics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .topics button { flex-direction: column; align-items: flex-start; gap: 4px; border: 0; }
+  .topics span { font-size: 16px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card:first-child { display: flex; }
+  .card:first-child h2 { align-self: start; margin: 14px 0 8px; }
+  .formats { grid-template-columns: minmax(0, 1fr); row-gap: 72px; }
+  .format + .format { padding-top: 20px; border-top: 1px solid var(--ink); }
+  .format + .format::before { display: none; }
+  .contact-form { grid-template-columns: minmax(0, 1fr); }
+  .contact-form .button { justify-self: stretch; }
+  .subscribe input { font-size: 17px; letter-spacing: -0.01em; }
+  .subscribe .button { padding: 0 16px; }
+  .cover { margin-inline: calc(-1 * var(--side)); }
+  .cover img { max-height: 90vw; }
+  .text { font-size: 18px; }
+  .text h2 { margin-top: 64px; font-size: 32px; }
+  .text blockquote { margin-block: 60px; }
+  .text blockquote::before { font-size: 110px; }
+  .text h3 { font-size: 25px; }
+}
+
+@media (max-width: 359px) {
+  .subscribe-row { flex-direction: column; }
+  .subscribe input { flex: none; }
+  .filter-tabs { gap: 18px; }
+  .ftab { font-size: 21px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .topics button, .topics .smile { transition: none; }
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="{{en|nl}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://jnhygvustbwwzfqrpklr.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>{{title}} — INSPIRE</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{url}}">
+{{alternates}}  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:image" content="{{share}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="INSPIRE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../../favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg?v=2">
+  <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" href="../../../assets/fonts/schibsted-grotesk.woff2" crossorigin>
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="article">
+  <div class="progress-bar" id="progressBar"></div>
+  <nav>
+    <a class="brand" href="../../../{{|nl/}}index.html" aria-label="Inspire"><svg class="logo" viewBox="15.75 4.25 32.5 55.25" aria-hidden="true"><circle cx="32" cy="20.5" r="13" fill="none" stroke="currentColor" stroke-width="6.5"/><circle class="logo-pupil" cx="32" cy="20.5" r="5.4"/><path d="M28.5 40.5h7q1.8 0 2 1.8l2 14.5q.3 2.7-2.3 2.7H26.8q-2.6 0-2.3-2.7l2-14.5q.2-1.8 2-1.8Z"/></svg>nspire</a>
+    <div>
+      <a href="../../../{{|nl/}}blog.html">{{Stories|Verhalen}}</a>
+{{translation}}      <a href="#subscribe">{{Subscribe|Schrijf je in}}</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <header class="article-head">
+      <h1>{{title}}</h1>
+{{subtitle}}      <p class="meta"><span>{{authors}}</span><time datetime="{{date}}">{{shown date}}</time><span>{{reading time}}</span></p>
+    </header>
+    <div class="article-main">
+      <figure class="cover">{{cover}}</figure>
+      <article class="text">
+{{body}}
+      </article>
+      <div class="article-actions" data-article-actions></div>
+      <p class="article-more"><a class="link" href="../../../{{|nl/}}blog.html">{{More stories|Meer verhalen}}</a></p>
+    </div>
+    <section class="contact" id="contact" data-contact></section>
+  </main>
+
+  <div class="end">
+    <section class="join" id="subscribe">
+      <h2>{{Don’t miss the next one.|Mis de volgende niet.}}</h2>
+      <form class="subscribe" action="#" method="post" data-subscribe-form>
+        <div class="subscribe-row">
+          <input type="email" name="email" placeholder="{{Your email address|Je e-mailadres}}" aria-label="{{Your email address|Je e-mailadres}}" autocomplete="email" maxlength="200" required>
+          <button class="button" type="submit">{{Subscribe|Schrijf je in}}</button>
+        </div>
+        <p class="feedback" aria-live="polite"></p>
+      </form>
+    </section>
+    <div class="ending" data-ending>
+      <canvas aria-hidden="true"></canvas>
+      <p class="attention" data-attention><b>0</b> <span><span>{{seconds|seconden}}</span> <span>{{of your attention. Worth it.|van je aandacht. De moeite waard.}}</span></span></p>
+      <footer>
+        <div>
+          <a href="../../../{{|nl/}}index.html">Inspire</a>
+          <a href="../../../{{|nl/}}blog.html">{{Stories|Verhalen}}</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div><span>© Tuur Lauryssen</span><span class="footer-updated" data-last-updated></span></div>
+      </footer>
+    </div>
+  </div>
+
+  <script defer src="../../../assets/js/site-config.js"></script>
+  <script defer src="../../../assets/js/texts.js"></script>
+  <script defer src="../../../assets/js/main.js"></script>
+  <script defer src="../../../assets/js/article.js"></script>
+  <script defer src="../../../assets/js/dots.js"></script>
+  <script defer src="../../../assets/js/ending.js"></script>
+</body>
+</html>
