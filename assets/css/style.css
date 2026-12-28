@@ -116,7 +116,7 @@ nav div { display: flex; gap: clamp(18px, 2.4vw, 36px); }
 .concept h2 > :last-child { display: block; }
 
 .about { padding: 0 var(--side) clamp(72px, 10vw, 160px); }
-.about canvas { display: none; width: 100%; height: min(clamp(260px, 36vw, 560px), 74vh); }
+.about canvas { display: none; width: 100%; height: min(clamp(200px, 26vw, 420px), 60vh); }
 .about h2, .about p { max-width: 20em; font-size: clamp(30px, 3.7vw, 60px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.14; }
 .about p { margin: 0; }
 /* While the eyes are running, the same words stay available to screen readers. */
@@ -153,13 +153,15 @@ input:focus, textarea:focus { outline: 0; box-shadow: 0 1px 0 var(--ink); }
    starts as small dots that grow until they close (assets/img/dots.svg is the mask). */
 .home .concept { padding-bottom: 300px; }
 .home #latest, .home .contact, #stories { background: var(--morning); }
-.home .about { padding-top: clamp(16px, 2vw, 32px); padding-bottom: 300px; background: var(--white); }
-.home #latest { padding-top: clamp(16px, 2vw, 32px); padding-bottom: calc(260px + clamp(40px, 6vw, 96px)); }
+.home .about { padding-top: 8px; padding-bottom: calc(170px + clamp(16px, 2vw, 32px)); background: var(--white); }
+.home #latest { padding-top: clamp(16px, 2vw, 32px); padding-bottom: calc(170px + clamp(24px, 3vw, 48px)); }
 .home .contact { padding-top: clamp(16px, 2vw, 32px); }
 .home .contact { padding-bottom: calc(260px + clamp(40px, 6vw, 96px)); }
 .scenic .join { margin: 0; padding: clamp(16px, 2vw, 32px) var(--side) clamp(72px, 9vw, 150px); border: 0; background: var(--evening); }
 .home #latest, .home .about, .home .contact, #stories, .scenic .join { position: relative; }
 .home #latest::before, .home .about::before, .home .contact::before, #stories::before, .scenic .join::before { content: ""; position: absolute; right: 0; bottom: calc(100% - 1px); left: 0; height: 260px; background: inherit; -webkit-mask: url("../img/dots.svg") 50% 100% repeat-x; mask: url("../img/dots.svg") 50% 100% repeat-x; pointer-events: none; }
+/* A shorter edge above and below the introduction, so that it stays compact. */
+.home .about::before, .home .contact::before { height: 170px; -webkit-mask-size: auto 100%; mask-size: auto 100%; }
 
 /* The end: the mountain in dots, on black ground, with how long the reader has been here */
 .ending { background: var(--ink); color: var(--white); }
@@ -257,7 +259,7 @@ footer div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 760px) {
-  .about canvas { width: calc(100% + 2 * var(--side)); height: min(74vw, 74vh); margin: 0 calc(-1 * var(--side)); }
+  .about canvas { width: calc(100% + 2 * var(--side)); height: min(56vw, 60vh); margin: 0 calc(-1 * var(--side)); }
   .subscribe,
   .contact h2, .contact-topics, .contact-form { grid-column: 1 / -1; grid-row: auto; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
