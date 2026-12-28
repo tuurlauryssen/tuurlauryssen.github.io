@@ -55,7 +55,7 @@
 
   <rect x="60" y="476" width="330" height="62" rx="10" class="box"/>
   <text x="76" y="500" class="t" font-weight="700">inspire-backend</text>
-  <text x="76" y="518" class="s">PRIVATE repo · functions, migrations, design system</text>
+  <text x="76" y="518" class="s">PRIVATE repo · functions, migrations, guides</text>
 
   <rect x="60" y="566" width="330" height="92" rx="10" class="box"/>
   <text x="76" y="590" class="t" font-weight="700">GitHub Actions</text>
@@ -160,7 +160,7 @@
 
   <!-- 3 browser -> GA / route along bottom -->
   <path d="M40,135 L22,135 L22,880 L940,880 L940,566 L976,566" fill="none" stroke="#1B2C45" stroke-width="1.6" stroke-dasharray="2 0" marker-end="url(#a-navy)"/>
-  <rect x="430" y="870" width="370" height="20" rx="4" class="lbg"/>
+  <rect x="430" y="870" width="196" height="20" rx="4" class="lbg"/>
   <text x="436" y="884" class="lbl" fill="#1B2C45">③ browser also loads: GA events</text>
 
   <!-- 4 edge -> resend -->
