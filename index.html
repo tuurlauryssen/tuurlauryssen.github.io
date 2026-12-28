@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://jnhygvustbwwzfqrpklr.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://jnhygvustbwwzfqrpklr.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>INSPIRE — Worth your attention</title>
   <meta name="description" content="A newsletter about people and ideas worth your time. Clear explainers and short columns, in English and Dutch.">
   <link rel="canonical" href="https://tuurlauryssen.com/">
@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/schibsted-grotesk.woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="preload" as="image" href="assets/img/hero/mountain.webp" media="(min-width: 761px), (min-aspect-ratio: 3/4)">
   <link rel="preload" as="image" href="assets/img/hero/trees.webp" media="(min-width: 761px), (min-aspect-ratio: 3/4)">
@@ -44,7 +44,7 @@
     <div class="opening" id="home">
       <div class="stage">
         <canvas data-landscape="assets/img/hero/" data-word="INSPIRE" aria-hidden="true"></canvas>
-        <canvas class="skier" data-skier aria-hidden="true"></canvas>
+        <canvas class="snow" data-snow aria-hidden="true"></canvas>
         <h1>Inspire</h1>
         <p data-copy="hero.tagline">Worth your attention.</p>
       </div>
@@ -63,6 +63,7 @@
     </section>
 
     <section class="wrap" id="latest">
+      <h2 data-copy="stories.title">Stories</h2>
       <div class="formats" id="homeStories"><p class="loading">Loading…</p></div>
       <noscript><a href="blog.html">Stories</a></noscript>
     </section>
@@ -95,16 +96,16 @@
     </div>
   </div>
 
-  <script src="components/home-content.js"></script>
-  <script src="assets/js/site-config.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script src="assets/data/posts-data.js"></script>
-  <script src="assets/js/beehiiv.js"></script>
-  <script src="assets/js/home.js"></script>
-  <script src="assets/js/dots.js"></script>
-  <script src="assets/js/eyes.js"></script>
-  <script src="assets/js/skier.js"></script>
-  <script src="assets/js/ending.js"></script>
-  <script src="assets/js/landscape.js"></script>
+  <script defer src="components/home-content.js"></script>
+  <script defer src="assets/js/site-config.js"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/data/posts-data.js"></script>
+  <script defer src="assets/js/beehiiv.js"></script>
+  <script defer src="assets/js/home.js"></script>
+  <script defer src="assets/js/dots.js"></script>
+  <script defer src="assets/js/eyes.js"></script>
+  <script defer src="assets/js/snow.js"></script>
+  <script defer src="assets/js/ending.js"></script>
+  <script defer src="assets/js/landscape.js"></script>
 </body>
 </html>

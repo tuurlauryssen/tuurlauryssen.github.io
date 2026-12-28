@@ -5,7 +5,7 @@
   <canvas data-landscape>.
   The mountain, pines and clouds are detailed renders (assets/img/hero/, made with
   scripts/landscape/); this file layers them and adds everything that moves: clouds,
-  mist, sunlight and water. The tagline is written on top of it by skier.js.
+  mist, sunlight and water. The tagline is written on top of it by snow.js.
   The canvas is taller than the screen. As the reader scrolls, the picture slides up
   with the page, the word slides down in front of the mountain, behind the pines, and
   the lake fades into the page. Without WebGL a still picture is shown (style.css).
@@ -23,8 +23,8 @@ vec3 scene(vec2 p,float word){float y=max(p.y,0.);
  vec3 hor=vec3(.93,.97,1.);
  // the sky is the white of the page, with a breath of blue behind the mountain so that its snow stands out
  vec3 c=mix(vec3(1.),vec3(.62,.82,.95),exp(-pow(p.x/min(hw*.80,.72),2.))*exp(-pow((y-.20)/.20,2.)));
- // the word starts in the sky, just above the summit (at .42 of the mountain's scale z)
- float z=max(mix(.84,.96,tall),hw/1.18),base=.42*z+.012,wide=asp*mix(.58,.76,tall),th=min(wide*.172,K-base),tw=th/.172;
+ // the word starts in the sky, a little above the summit (at .42 of the mountain's scale z)
+ float z=max(mix(.84,.96,tall),hw/1.18),base=.42*z+.036,wide=asp*mix(.58,.76,tall),th=min(wide*.172,K-base),tw=th/.172;
  vec2 w=vec2(p.x/tw+.5,(p.y-base+S)/th);
  // clouds, thinner right behind the word and the menu so that both stay readable
  vec2 e=abs(w-.5);float behind=max((1.-smoothstep(.46,.56,e.x))*(1.-smoothstep(.40,.74,e.y)),smoothstep(.67,.75,y));
@@ -201,7 +201,7 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
     let swayTarget = 0;
     let look = [0, 0]; // where the eye in the word looks
     let lookTarget = [0, 0];
-    let pointed = -Infinity;
+    let pointed = false;
     let last = 0;
     let slow = 0;
     let frames = 0;
@@ -263,29 +263,28 @@ void main(){asp=R.x/R.y;hw=asp*.5;tall=step(asp,.8);vec2 p=vec2((gl_FragCoord.x-
     canvas.addEventListener('webglcontextlost', () => { running = false; fail(); });
     resize();
     canvas.classList.add('is-ready');
-    canvas.dispatchEvent(new CustomEvent('landscape:ready', { bubbles: true })); // starts skier.js
+    canvas.dispatchEvent(new CustomEvent('landscape:ready', { bubbles: true })); // starts snow.js
 
     if (still) {
       window.addEventListener('scroll', () => draw(0), { passive: true });
       return widen;
     }
 
-    // The eye in the word follows the skier (skier.js), and the mouse or a finger when that moves.
+    // The eye in the word glances at the tagline, then looks at the reader, and follows the mouse or a finger.
     function lookAt(x, y) {
       const box = canvas.getBoundingClientRect();
       const dx = x - box.left - box.width * (box.width < box.height ? 0.16 : 0.25);
-      const dy = y - box.top - box.height / SCREENS * 0.33;
+      const dy = y - box.top - box.height / SCREENS * 0.30;
       const far = Math.max(60, Math.hypot(dx, dy));
       lookTarget = [dx / far, dy / far];
     }
     window.addEventListener('pointermove', (event) => {
       swayTarget = event.clientX / window.innerWidth * 2 - 1;
-      pointed = event.timeStamp;
+      pointed = true;
       lookAt(event.clientX, event.clientY);
     }, { passive: true });
-    document.addEventListener('landscape:look', (event) => {
-      if (event.timeStamp - pointed > 1500) lookAt(event.detail.x, event.detail.y);
-    });
+    lookTarget = [0.35, 0.94];
+    setTimeout(() => { if (!pointed) lookTarget = [0, 0]; }, 1700);
     // Only animate while the canvas is on screen.
     new IntersectionObserver((entries) => {
       const visible = entries[entries.length - 1].isIntersecting;
