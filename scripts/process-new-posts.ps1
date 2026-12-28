@@ -861,7 +861,7 @@ function Write-PostFile {
 
   $pageConfigScriptHtml = ''
   if ($Language -eq 'nl') {
-    $pageConfigScriptHtml = '  <script src="' + $relativeNlPageConfigJs + '"></script>'
+    $pageConfigScriptHtml = '  <script defer src="' + $relativeNlPageConfigJs + '"></script>'
   }
 
   $bylineParts = @()
@@ -887,7 +887,7 @@ function Write-PostFile {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://jnhygvustbwwzfqrpklr.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://jnhygvustbwwzfqrpklr.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>$escapedTitle | INSPIRE</title>
   <meta name="description" content="$escapedExcerpt">
   <link rel="canonical" href="$canonicalUrl">
@@ -898,7 +898,7 @@ function Write-PostFile {
   <meta name="inspire:visibility" content="$Visibility">
   <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg">
   <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="../../../assets/fonts/schibsted-grotesk.woff2" crossorigin>
   <link rel="stylesheet" href="$relativeStylesheet">
 </head>
 <body>
@@ -956,8 +956,8 @@ $BodyHtml
   </div>
 
 ${pageConfigScriptHtml}
-  <script src="$relativeSiteConfigJs"></script>
-  <script src="$relativeMainJs"></script>
+  <script defer src="$relativeSiteConfigJs"></script>
+  <script defer src="$relativeMainJs"></script>
 </body>
 </html>
 "@

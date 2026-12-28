@@ -16,7 +16,7 @@ Public site for INSPIRE. This repo serves the homepage, archive, bilingual artic
 - `assets/css/style.css`: shared styles
 - `assets/js/site-config.js`: public backend endpoint URLs and other runtime config (`window.INSPIRE_SITE_CONFIG`) — public values only, no secrets
 - `assets/js/main.js`: shared UI, forms, analytics, contact, and article community behavior
-- `assets/js/skier.js`: the skier who writes the tagline (`hero.tagline` in the home content) in snow over the homepage opening; timing via `DOWN` and `ACROSS`, birds via `BIRDS` and `CROSSING`
+- `assets/js/snow.js`: the tagline (`hero.tagline` in the home content), formed by falling snow over the homepage opening; timing via `SPREAD` and `FALL`, birds via `BIRDS` and `CROSSING`
 - `assets/js/eyes.js`: the introduction, where a pair of eyes made of dots turns into words, line by line; text via `about` in the home content, picture `assets/img/about/eyes.webp`, timing via `HOLD` and `MOVE`
 - `assets/js/ending.js`: the end of the homepage and the stories page, where the attention counter rises from behind the mountain, drawn in dots; shares `assets/js/dots.js` with the eyes
 - Colours: one palette at the top of `assets/css/style.css` (`--ink`, `--soft`, `--morning`, `--evening`, `--white`, `--red`), which the scripts read too; `assets/img/dots.svg` is the dotted edge between two backgrounds
@@ -51,7 +51,7 @@ to rebuild the manifest from what's on disk.
 - The site is static and intended for GitHub Pages.
 - Public endpoints are read from `window.INSPIRE_SITE_CONFIG`.
 - Every page (and the article template in `scripts/process-new-posts.ps1`) carries a Content-Security-Policy `<meta>` tag. If you add a new third-party script, font, or API origin, add it to the policy on all pages, or the browser will block it.
-- The live pages' CSP forbids **inline scripts**: no `<script>` blocks without `src` and no `onclick=`/`onerror=` attributes. Put new JavaScript in a file under `assets/js/` (page-specific behavior: `home.js`, `eyes.js`, `ending.js`, `skier.js`, `landscape.js`; navigating buttons use `data-href`).
+- The live pages' CSP forbids **inline scripts**: no `<script>` blocks without `src` and no `onclick=`/`onerror=` attributes. Put new JavaScript in a file under `assets/js/` (page-specific behavior: `home.js`, `eyes.js`, `ending.js`, `snow.js`, `landscape.js`; navigating buttons use `data-href`).
 - Article pages render community likes and a private note form (routed to the contact backend) through the backend project. The backend also exposes public comment submission/listing endpoints, but no UI currently calls them.
 
 ## Backend

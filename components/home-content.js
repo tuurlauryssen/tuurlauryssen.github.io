@@ -21,6 +21,9 @@ window.INSPIRE_HOME_CONTENT = {
       'You get what’s worth knowing.'
     ]
   },
+  stories: {
+    title: 'Stories'
+  },
   subscribe: {
     title: 'Don’t miss the next one.'
   },

@@ -11,7 +11,6 @@
 | **Resend** | Sends alert emails (called by the backend, never by the site) | — |
 | **Beehiiv** | Where newsletter editions are written (publishing only; the site loads nothing from it) | `tuurlauryssen.beehiiv.com` |
 | **Google Analytics 4** | Cookie-free analytics | `G-06BN0LL37Q` |
-| **Google Fonts** | Schibsted Grotesk | `fonts.googleapis.com` |
 | **GitHub + `gh` CLI** | Used by the import script to push a branch and open a PR | — |
 
 ```mermaid
@@ -29,7 +28,6 @@ flowchart LR
   EF --> DB[("Postgres")]:::sb
   EF --> RS["Resend → inbox"]:::ext
   V -->|"events, no cookies"| GA["Google Analytics"]:::ext
-  V -->|"fonts"| GF["Google Fonts"]:::ext
   T -->|"write + export HTML"| BH["Beehiiv"]:::ext
   T -->|"process-new-posts → PR"| REPO
 ```
@@ -80,6 +78,6 @@ flowchart TB
 | Supabase | ✅ | ❌ error shown | ⚠️ counters hidden | ✅ |
 | Resend | ✅ | ✅ still saved | ✅ | ✅ |
 | Beehiiv | ✅ | ✅ | ✅ | ❌ |
-| Google Analytics / Fonts | ✅ (no stats / fallback font) | ✅ | ✅ | ✅ |
+| Google Analytics | ✅ (no stats) | ✅ | ✅ | ✅ |
 
 The core reading experience depends only on GitHub Pages. Everything from Supabase is an extra layer on top, so the site still works when the backend is down.

@@ -21,6 +21,9 @@ window.INSPIRE_HOME_CONTENT = {
       'Jij krijgt wat het weten waard is.'
     ]
   },
+  stories: {
+    title: 'Verhalen'
+  },
   subscribe: {
     title: 'Mis de volgende niet.'
   },
