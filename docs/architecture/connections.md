@@ -9,7 +9,6 @@
 | **GitHub Pages** | Hosts this repo | `tuurlauryssen.com` (from `CNAME`) |
 | **Supabase** | Backend API (Edge Functions) + database, in the private `inspire-backend` repo | Project ref `jnhygvustbwwzfqrpklr` |
 | **Resend** | Sends alert emails (called by the backend, never by the site) | — |
-| **Beehiiv** | Where newsletter editions are written (publishing only; the site loads nothing from it) | `tuurlauryssen.beehiiv.com` |
 | **Google Analytics 4** | Cookie-free analytics | `G-06BN0LL37Q` |
 | **GitHub + `gh` CLI** | Used by the import script to push a branch and open a PR | — |
 
@@ -28,8 +27,7 @@ flowchart LR
   EF --> DB[("Postgres")]:::sb
   EF --> RS["Resend → inbox"]:::ext
   V -->|"events, no cookies"| GA["Google Analytics"]:::ext
-  T -->|"write + export HTML"| BH["Beehiiv"]:::ext
-  T -->|"process-new-posts → PR"| REPO
+  T -->|"import-article → PR"| REPO
 ```
 
 ## Backend endpoints the site calls
@@ -40,12 +38,12 @@ All of them are in `assets/js/site-config.js`, under `https://jnhygvustbwwzfqrpk
 |------------|----------|-------------|------|
 | `subscribeEndpoint` | `subscribe` | `main.js` → subscribe forms | form submit |
 | `contactEndpoint` | `contact-message` | `main.js` → contact form, article "reply" form | form submit |
-| `communitySummaryEndpoint` | `article-community-summary` | `main.js` (article page), `beehiiv.js` (each post card) | page load |
-| `communityLikeEndpoint` | `article-like-toggle` | `main.js` 👍 button | click |
-| `readTrackEndpoint` | `article-read-track` | `main.js` article page | on open + after 10 s active |
-| `readSummaryEndpoint` | `article-read-summary` | `beehiiv.js` post cards | page load (one batch call) |
-| `communityCommentEndpoint` | `article-comment-submit` | *not called; no comment UI yet* | — |
-| `communityCommentsEndpoint` | `article-comments-list` | *not called; no comment UI yet* | — |
+| `communitySummaryEndpoint` | `article-community-summary` | `article.js`, `stories.js` (each card) | page load |
+| `communityLikeEndpoint` | `article-like-toggle` | `article.js` like button | click |
+| `readTrackEndpoint` | `article-read-track` | `article.js` | on open + after 10 s active |
+| `readSummaryEndpoint` | `article-read-summary` | `stories.js` | page load (one batch call) |
+
+The backend also has comment endpoints (`article-comment-submit`, `article-comments-list`). They have no key in `site-config.js`, because there is no comment UI yet.
 
 The backend also has two **token-protected admin endpoints** (subscriber export, weekly report). The site never calls them, and their tokens are never in this repo.
 
@@ -57,7 +55,7 @@ flowchart TB
   classDef be fill:#E7EEE7,stroke:#3F6B4A,color:#141210
 
   SC["site-config.js<br/>endpoint URLs"]:::site -- "① must match deployed functions" --> FN["backend functions"]:::be
-  MJ["main.js / beehiiv.js<br/>JSON field names"]:::site -- "② articleSlug, visitorToken, …" --> FN
+  MJ["main.js, article.js, stories.js<br/>JSON field names"]:::site -- "② articleSlug, visitorToken, …" --> FN
   URL["/posts/explained|ideas/…"]:::site -- "③ 'explained' / 'learned' types must be allowed" --> FN
   ORIG["site domain"]:::site -- "④ must be on the backend's CORS allow-list" --> FN
   CSS["style.css :root"]:::site -. "documented by" .-> DS["backend design-system/"]:::be
@@ -77,7 +75,6 @@ flowchart TB
 | GitHub Pages | ❌ | ❌ | ❌ | ⚠️ waits |
 | Supabase | ✅ | ❌ error shown | ⚠️ counters hidden | ✅ |
 | Resend | ✅ | ✅ still saved | ✅ | ✅ |
-| Beehiiv | ✅ | ✅ | ✅ | ❌ |
 | Google Analytics | ✅ (no stats) | ✅ | ✅ | ✅ |
 
 The core reading experience depends only on GitHub Pages. Everything from Supabase is an extra layer on top, so the site still works when the backend is down.

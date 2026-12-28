@@ -17,3 +17,6 @@ desktop.ini
 # Logs
 *.log
 npm-debug.log*
+
+# Everything for writing: templates, drafts, prompts and the style guide. It stays on the computer.
+/writing/

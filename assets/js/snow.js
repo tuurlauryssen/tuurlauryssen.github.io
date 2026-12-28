@@ -3,7 +3,7 @@
   shore and forms the line within a second; scrolling lets the wind take it away.
   Project relation: Used by index.html and nl/index.html on <canvas data-snow>, which
   lies over the picture of landscape.js and starts when that one is ready. The text
-  comes from the paragraph next to it, so it follows components/home-content(.nl).js.
+  comes from the paragraph next to it, in index.html and nl/index.html.
   With reduced motion the finished line is shown; without WebGL the plain text is.
 */
 

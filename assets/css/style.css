@@ -1,8 +1,7 @@
 /*
   File role: Main stylesheet for the whole site.
-  Project relation: Shared by the homepage, archive and article pages. The homepage
-  opens with a landscape (assets/js/landscape.js) whose lake fades into a white page.
-  Everything after that is type, thin lines and one 12-column grid.
+  Project relation: Shared by the homepage, stories page and articles. Colours are at the top; every
+  section has one of them as its ground, and one 12-column grid holds everything.
 */
 
 /* ---------- Base ---------- */
@@ -19,7 +18,6 @@
   --evening: #bfd9f2;
   --white: #fff;
   --red: #991e13; /* error messages */
-  --line: var(--ink);
   --gutter: clamp(20px, 3.2vw, 48px);
   /* Empty space beside everything below the menu; the content is at most 1240px wide. */
   --side: max(28px, 11vw, (100vw - 1240px) / 2);
@@ -41,18 +39,14 @@ button { cursor: pointer; }
 h1, h2 { margin: 0; font-weight: 500; letter-spacing: -0.045em; line-height: 0.98; }
 h2 { font-size: clamp(32px, 3.6vw, 56px); }
 
-/* One grid for everything: 12 columns, content in the last 8. */
-.wrap, .contact, .join { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
-.wrap > *, .contact > *, .join > * { grid-column: 1 / -1; }
 .wrap { padding: 0 var(--side) var(--space); }
 
 .link { font-weight: 500; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .link:hover, nav a:hover, footer a:hover { text-decoration: none; }
 .button { min-height: 52px; padding: 0 28px; border: 1px solid var(--ink); background: var(--ink); color: var(--white); font-weight: 500; white-space: nowrap; }
 .button:hover { background: var(--white); color: var(--ink); }
-.meta, .meta-stats { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 0; }
 .meta { color: var(--soft); }
-.meta strong { font-weight: 400; }
 
 .skip-link { position: fixed; z-index: 20; top: 0; left: 0; padding: 14px 20px; background: var(--ink); color: var(--white); transform: translateY(-110%); }
 .skip-link:focus { transform: none; }
@@ -62,6 +56,9 @@ h2 { font-size: clamp(32px, 3.6vw, 56px); }
 nav { display: flex; align-items: baseline; justify-content: space-between; padding: 14px var(--gutter); }
 nav a, footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 nav a { font-weight: 500; }
+/* Short links (NL, EN) are easy to tap: the area is wider than the word, the layout is not. */
+nav div { display: flex; gap: clamp(18px, 2.4vw, 36px); }
+nav div a { padding-inline: 9px; margin-inline: -9px; }
 /* The i of Inspire, with an eye for a dot that follows the reader (main.js) */
 nav .brand { align-items: baseline; gap: 2px; font-size: 25px; font-weight: 600; letter-spacing: -0.03em; }
 .logo { height: 27px; fill: currentColor; }
@@ -70,9 +67,9 @@ nav .brand { align-items: baseline; gap: 2px; font-size: 25px; font-weight: 600;
   nav .brand { font-size: 21px; }
   .logo { height: 23px; }
   nav div { gap: 12px; white-space: nowrap; }
+  nav div a { padding-inline: 6px; margin-inline: -6px; }
 }
 nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 5px; }
-nav div { display: flex; gap: clamp(18px, 2.4vw, 36px); }
 .scenic nav { position: absolute; z-index: 5; inset: 0 0 auto; }
 
 /* ---------- Opening of the homepage and the stories page ---------- */
@@ -97,12 +94,12 @@ nav div { display: flex; gap: clamp(18px, 2.4vw, 36px); }
 .format + .format::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--gap) * -1); border-left: 1px solid var(--hair); }
 .format header { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
 .format h2 { font-size: clamp(24px, 2.2vw, 34px); letter-spacing: -0.035em; line-height: 1; }
-.format h2 small { font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--soft); }
-.format header .link { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+.format h2 small { font-size: 16px; font-weight: 400; letter-spacing: 0; white-space: nowrap; color: var(--soft); }
+.format header .link, .article-more .link { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
 .format-stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) var(--gap); margin-top: clamp(16px, 1.8vw, 28px); }
 .format-empty { margin: 20px 0 0; color: var(--soft); }
 .story { text-decoration: none; }
-.story img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.picture img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .story h3 { margin: 12px 0 8px; font-size: clamp(18px, 1.4vw, 22px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.18; text-wrap: balance; }
 .story .meta { font-size: 15px; }
 /* An odd number of stories gives the newest one the full width */
@@ -111,11 +108,11 @@ nav div { display: flex; gap: clamp(18px, 2.4vw, 36px); }
 .story:hover h3, .card:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
 
 /* The idea in two sentences, right below the landscape */
-.concept { padding: clamp(40px, 7vw, 120px) var(--side) clamp(72px, 10vw, 160px); }
+.concept { padding: clamp(40px, 7vw, 120px) var(--side) 300px; }
 .concept h2 { max-width: 17em; font-size: clamp(30px, 3.7vw, 60px); line-height: 1.14; letter-spacing: -0.035em; text-wrap: pretty; }
 .concept h2 > :last-child { display: block; }
 
-.about { padding: 0 var(--side) clamp(72px, 10vw, 160px); }
+.about { padding: 0 var(--side); }
 .about canvas { display: none; width: 100%; height: min(clamp(200px, 26vw, 420px), 60vh); }
 .about h2, .about p { max-width: 20em; font-size: clamp(30px, 3.7vw, 60px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.14; }
 .about p { margin: 0; }
@@ -124,46 +121,59 @@ nav div { display: flex; gap: clamp(18px, 2.4vw, 36px); }
 .about.live h2, .about.live p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* ---------- Forms ---------- */
-input, textarea { width: 100%; padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); background: none; }
+input, textarea { width: 100%; padding: 14px 0; border: 0; border-bottom: 1px solid var(--ink); background: none; }
 input:focus, textarea:focus { outline: 0; box-shadow: 0 1px 0 var(--ink); }
 ::placeholder { color: var(--soft); opacity: 1; }
 .feedback { margin: 0; min-height: 1.5em; font-size: 16px; }
 .is-error { color: var(--red); }
 
-.contact { padding: 0 var(--side) var(--space); scroll-margin-top: 40px; grid-template-rows: auto 1fr; }
-.contact h2 { grid-column: 1 / span 4; }
-.contact-topics { grid-column: 1 / span 4; display: flex; flex-direction: column; align-items: flex-start; margin-top: 22px; }
-.contact-topics button { min-height: 44px; padding: 0; border: 0; background: none; font-size: clamp(20px, 1.6vw, 24px); font-weight: 500; letter-spacing: -0.02em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-.contact-topics button:hover { text-decoration: none; }
-.contact-form { grid-column: 5 / -1; grid-row: 1 / span 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px var(--gap); }
-.contact-form textarea { resize: vertical; }
+.contact h2, .join h2, #latest > h2 { font-size: clamp(38px, 5.2vw, 84px); line-height: 1; }
+
+/* Three big signs made of dots. Under the mouse, or once chosen, the dots grow until the sign is solid. */
+@property --dot { syntax: "<length>"; inherits: true; initial-value: 1.5px; }
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) clamp(190px, 25%, 300px); gap: clamp(28px, 3.4vw, 56px) clamp(32px, 7vw, 120px); }
+.contact h2 { grid-column: 1 / -1; }
+.topics { grid-area: 2 / 2; align-self: start; display: grid; }
+.contact-form { grid-area: 2 / 1; }
+.topics button { --dot: 1.5px; display: flex; align-items: center; gap: 14px; min-height: 88px; padding: 0; border: 0; border-top: 1px solid var(--hair); background: none; text-align: left; transition: --dot .45s ease-out; }
+.topics button:first-child { border: 0; }
+.topics :is(button:hover, button:focus-visible, [aria-pressed="true"]) { --dot: 4.4px; }
+.topics b { flex: none; width: 0.98em; font-size: 66px; font-weight: 700; letter-spacing: -0.05em; line-height: 1.24;
+  color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: radial-gradient(circle, var(--ink) calc(var(--dot) - 0.6px), transparent var(--dot)), radial-gradient(circle, var(--ink) calc(var(--dot) - 0.6px), transparent var(--dot));
+  background-size: 5px 8.66px; background-position: 0 0, 2.5px 4.33px; }
+/* The smiley lies on its side, and gets up when someone wants to say hello. */
+.topics .smile { transition: transform .45s ease-out; }
+.topics :is(button:hover, button:focus-visible, [aria-pressed="true"]) .smile { transform: rotate(90deg) scale(.86); }
+.topics span { font-size: clamp(17px, 1.5vw, 21px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+.topics [aria-pressed="true"] span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+
+.contact-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px var(--gap); scroll-margin: 40px; }
+.contact-form textarea { resize: vertical; field-sizing: content; min-height: 8.5em; }
 .wide { grid-column: 1 / -1; }
 .contact-form .feedback { align-self: center; }
 .contact-form .button { justify-self: end; margin-top: 14px; }
 
-.join { padding: clamp(28px, 3vw, 48px) 0 var(--space); margin: 0 var(--side); border-top: 1px solid var(--line); }
-#latest > h2, .home .contact h2, .join h2 { font-size: clamp(38px, 5.2vw, 84px); line-height: 1; letter-spacing: -0.045em; }
-.subscribe { grid-column: 5 / -1; margin-top: clamp(32px, 4vw, 64px); }
+.subscribe { width: calc((200% - var(--gap)) / 3); margin: clamp(32px, 4vw, 64px) 0 0 auto; }
 .subscribe-row { display: flex; align-items: stretch; }
 .subscribe input { flex: 1; min-width: 0; font-size: clamp(19px, 1.7vw, 26px); letter-spacing: -0.02em; }
 .subscribe .button { min-height: 64px; }
 .subscribe .feedback { margin-top: 12px; }
 
-/* Every section has its own ground: the stories are morning blue, the introduction is white, contact morning blue again and the sign-up evening blue. Each colour
-   starts as small dots that grow until they close (assets/img/dots.svg is the mask). */
-.home .concept { padding-bottom: 300px; }
-.home #latest, .home .contact, #stories { background: var(--morning); }
-.home .about { padding-top: 8px; padding-bottom: calc(170px + clamp(16px, 2vw, 32px)); background: var(--white); }
-.home #latest { padding-top: clamp(16px, 2vw, 32px); padding-bottom: calc(170px + clamp(24px, 3vw, 48px)); }
-.home .contact { padding-top: clamp(16px, 2vw, 32px); }
-.home .contact { padding-bottom: calc(260px + clamp(40px, 6vw, 96px)); }
-.scenic .join { margin: 0; padding: clamp(16px, 2vw, 32px) var(--side) clamp(72px, 9vw, 150px); border: 0; background: var(--evening); }
-.home #latest, .home .about, .home .contact, #stories, .scenic .join { position: relative; }
-.home #latest::before, .home .about::before, .home .contact::before, #stories::before, .scenic .join::before { content: ""; position: absolute; right: 0; bottom: calc(100% - 1px); left: 0; height: 260px; background: inherit; -webkit-mask: url("../img/dots.svg") 50% 100% repeat-x; mask: url("../img/dots.svg") 50% 100% repeat-x; pointer-events: none; }
-/* A shorter edge above and below the introduction, so that it stays compact. */
-.home .about::before, .home .contact::before { height: 170px; -webkit-mask-size: auto 100%; mask-size: auto 100%; }
+/* ---------- Grounds ---------- */
+/* Every section has its own colour, which starts as small dots that grow until they close
+   (assets/img/dots.svg is the mask). --edge is the height of those dots, and the section before
+   it leaves that much room at the bottom. */
+#latest, .about, #stories, .article-main, .contact, .join { --edge: 170px; position: relative; padding-top: clamp(16px, 2vw, 32px); background: var(--morning); }
+#latest::before, .about::before, #stories::before, .article-main::before, .contact::before, .join::before { content: ""; position: absolute; right: 0; bottom: calc(100% - 1px); left: 0; height: var(--edge); background: inherit; -webkit-mask: url("../img/dots.svg") 50% 100% / auto 100% repeat-x; mask: url("../img/dots.svg") 50% 100% / auto 100% repeat-x; pointer-events: none; }
+#latest { --edge: 260px; padding-bottom: calc(170px + clamp(24px, 3vw, 48px)); }
+.about { padding-top: 8px; padding-bottom: calc(170px + clamp(16px, 2vw, 32px)); background: var(--white); }
+#stories { --edge: 150px; margin-top: 96px; padding-bottom: calc(260px + clamp(40px, 6vw, 96px)); scroll-margin-top: 48px; }
+.article-main { background: var(--white); padding-bottom: calc(170px + clamp(40px, 5vw, 80px)); }
+.contact { padding: clamp(16px, 2vw, 32px) var(--side) calc(260px + clamp(40px, 6vw, 96px)); }
+.join { --edge: 260px; padding: clamp(16px, 2vw, 32px) var(--side) clamp(72px, 9vw, 150px); background: var(--evening); }
 
-/* The end: the mountain in dots, on black ground, with how long the reader has been here */
+/* ---------- The end: the mountain in dots, with how long the reader has been here ---------- */
 .ending { background: var(--ink); color: var(--white); }
 .ending canvas { display: none; width: 100%; height: min(clamp(320px, 48vw, 960px), 74vh); background: var(--evening); }
 .ending footer { border-top-color: rgba(191, 217, 242, 0.35); }
@@ -176,7 +186,7 @@ input:focus, textarea:focus { outline: 0; box-shadow: 0 1px 0 var(--ink); }
 .ending.live b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .ending.live .attention { justify-content: center; padding-top: clamp(4px, 1vw, 16px); text-align: center; }
 
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 28px; margin: 0 var(--gutter); padding: 14px 0 22px; border-top: 1px solid var(--line); font-size: 15px; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 28px; margin: 0 var(--gutter); padding: 14px 0 22px; border-top: 1px solid var(--ink); font-size: 15px; }
 footer div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
 .footer-updated { color: var(--soft); }
 
@@ -184,98 +194,104 @@ footer div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
 /* The same opening as on the homepage, but lower, so that the stories come soon. */
 .stories .stage { height: 74vh; height: 74svh; min-height: 400px; }
 .stories .stage h1 { font-size: 11vw; }
-#stories { margin-top: 96px; padding-top: clamp(16px, 2vw, 32px); padding-bottom: calc(260px + clamp(40px, 6vw, 96px)); scroll-margin-top: 48px; }
-#stories::before { height: 150px; }
 .filter-tabs { display: flex; gap: clamp(20px, 2.4vw, 36px); margin-bottom: clamp(16px, 1.8vw, 28px); }
-.ftab { min-height: 44px; padding: 0; border: 0; background: none; color: var(--soft); font-size: clamp(24px, 2.2vw, 34px); font-weight: 500; letter-spacing: -0.035em; }
+.ftab { min-height: 44px; padding: 0 9px; margin: 0 -9px; border: 0; background: none; color: var(--soft); font-size: clamp(24px, 2.2vw, 34px); font-weight: 500; letter-spacing: -0.035em; }
 .ftab:hover { color: var(--ink); }
-.ftab.active { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; }
+.ftab[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; }
 
 /* The newest story large, the others three in a row, all with the picture on top */
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(40px, 4.5vw, 72px) var(--gap); }
 .cards > :not(.card) { grid-column: 1 / -1; }
 .card { display: flex; flex-direction: column; text-decoration: none; }
-.card-image { order: -1; }
-.card-image img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.card h2 { order: 1; margin: 14px 0 8px; font-size: clamp(20px, 1.7vw, 26px); letter-spacing: -0.025em; line-height: 1.16; text-wrap: balance; }
-.card .meta { order: 2; font-size: 15px; }
+.card h2 { margin: 14px 0 8px; font-size: clamp(20px, 1.7vw, 26px); letter-spacing: -0.025em; line-height: 1.16; text-wrap: balance; }
+.card .meta { font-size: 15px; }
 .card:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr auto; column-gap: var(--gap); }
-.card:first-child .card-image { grid-column: 1 / span 2; grid-row: 1 / span 2; }
+.card:first-child .picture { grid-column: 1 / span 2; grid-row: 1 / span 2; }
 .card:first-child h2 { grid-column: 3; align-self: end; margin: 0 0 14px; font-size: clamp(28px, 3vw, 46px); letter-spacing: -0.04em; line-height: 1.06; }
 .card:first-child .meta { grid-column: 3; }
 .loading { color: var(--soft); }
 .no-posts { padding: 8px 0; }
 .no-posts p { margin: 0; color: var(--soft); }
 .no-posts .no-posts-title { margin-bottom: 8px; color: var(--ink); font-size: clamp(28px, 3.5vw, 56px); font-weight: 500; letter-spacing: -0.045em; line-height: 1; }
-.load-more-wrap { padding-top: 40px; }
+.load-more { padding-top: 40px; }
 
 /* ---------- Articles ---------- */
-.article-header { padding: clamp(56px, 8vw, 120px) var(--side) 0; }
-.article-page-title { max-width: 15em; font-size: clamp(36px, 4.8vw, 78px); line-height: 1.02; letter-spacing: -0.045em; }
-.article-page-excerpt, .article-type-label { display: none; }
-.article-byline { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: clamp(28px, 4vw, 60px); color: var(--soft); }
-.article-byline > .article-meta-separator, .article-author-visuals { display: none; }
-.article-author-names .article-meta-separator { margin-right: 0.25em; }
+.article nav, .article-head { background: var(--morning); }
+.article-head { padding: clamp(40px, 6vw, 96px) var(--side) calc(170px + clamp(28px, 4vw, 64px)); }
+.article-head h1 { max-width: 14em; font-size: clamp(38px, 5.2vw, 84px); line-height: 1; text-wrap: balance; }
+.subtitle { max-width: 28em; margin: clamp(20px, 2vw, 32px) 0 0; font-size: clamp(21px, 1.9vw, 30px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.25; text-wrap: pretty; }
+.article-head .meta { margin-top: clamp(20px, 2vw, 32px); }
 
-/* Text sits in the same last 8 columns as the rest of the site. */
-.article-shell { --start: calc((100vw - 2 * var(--side) + var(--gap)) / 3); padding: clamp(40px, 5vw, 80px) var(--side) 0; }
-.article-body, .article-community, .article-endcap, .article-contact-section { margin-left: var(--start); max-width: 680px; }
-.article-cover { margin: 0 0 clamp(40px, 6vw, 96px) var(--start); }
-.article-cover img { width: 100%; }
-
-/*
-  Beehiiv/Typedream imports bring their own fonts and sizes, in class names that
-  change between exports. Force text back onto the site's scale on the semantic
-  tags and let every inline wrapper inherit, so each post reads the same.
-*/
-.article-body { font-size: 20px; line-height: 1.6; overflow-wrap: break-word; }
-.article-body * { font-family: inherit !important; }
-.article-body p, .article-body li { font-size: 20px !important; line-height: 1.6 !important; }
-.article-body p { margin: 0 0 22px; }
-.article-body p *, .article-body li *, .article-body blockquote *, .article-body :is(h1, h2, h3, h4) * { font-size: inherit !important; line-height: inherit !important; font-weight: inherit; }
-.article-body p strong, .article-body li strong { font-weight: 600; }
-.article-body :is(h1, h2, h3, h4, h5, h6) { margin: 72px 0 18px; font-weight: 500; letter-spacing: -0.04em; line-height: 1.05 !important; }
-.article-body :is(h1, h2) { font-size: 44px !important; }
-.article-body h3 { font-size: 36px !important; }
-.article-body :is(h4, h5, h6) { font-size: 24px !important; margin-top: 44px; }
-.article-body :is(ul, ol) { padding-left: 24px; margin: 0 0 22px; }
-.article-body li + li { margin-top: 8px; }
-.article-body a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.article-body blockquote { margin: 60px 0; padding: 18px 0 0; border-top: 1px solid var(--line); }
-.article-body blockquote, .article-body blockquote p { font-size: clamp(26px, 2.5vw, 36px) !important; font-weight: 500; letter-spacing: -0.045em; line-height: 1.05 !important; }
-.article-body blockquote p { margin: 0; }
-.article-body blockquote em { font-style: normal; }
-.article-body img, .article-body picture { display: block; max-width: 100%; height: auto; margin: 36px 0; }
-
-.article-community__actions { display: flex; gap: 28px; margin-top: 48px; }
-.article-community button { display: inline-flex; align-items: center; gap: 10px; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; font-size: 20px; }
-.article-community svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.5; }
-.article-community button:hover svg { stroke-width: 2.2; }
-.article-community__like[data-liked="true"] svg { fill: currentColor; }
-.article-endcap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 24px; margin-top: 36px; margin-bottom: var(--space); padding-top: 10px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
-.article-endcap a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: 17px; font-weight: 500; text-underline-offset: 5px; }
-.article-contact-section { display: block; padding-inline: 0; }
-.article-contact-section .contact-topics { flex-direction: row; flex-wrap: wrap; gap: 0 24px; margin-bottom: 20px; }
+/* The cover lies half over the dots. The text stands in the last two thirds, like the forms. */
+.article-main { --start: calc((100vw - 2 * var(--side) + var(--gap)) / 3); padding-inline: var(--side); }
+.cover { position: relative; margin: -120px 0 clamp(48px, 6vw, 96px); }
+.cover img { width: 100%; max-height: min(70vw, 930px); object-fit: cover; }
+.text, .article-actions, .article-more { max-width: 680px; margin-left: var(--start); }
+.text { font-size: 20px; line-height: 1.6; overflow-wrap: break-word; }
+.text > :first-child { margin-top: 0; }
+.text p, .text ul, .text ol { margin: 0 0 22px; }
+.text > p:first-child { margin-bottom: 32px; font-size: clamp(22px, 1.9vw, 28px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.35; }
+.text strong { font-weight: 600; }
+.text h2 { margin: 72px 0 18px; font-size: 44px; letter-spacing: -0.04em; line-height: 1.05; }
+.text h3 { margin: 48px 0 14px; font-size: 28px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.12; }
+.text h2 + h3 { margin-top: 0; }
+.text :is(ul, ol) { padding-left: 24px; }
+.text li + li, .text li > :is(ul, ol) { margin-top: 8px; }
+.text li > :is(ul, ol) { margin-bottom: 0; }
+.text a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.text blockquote { margin: 60px 0; padding: 18px 0 0; border-top: 1px solid var(--ink); font-size: clamp(28px, 2.7vw, 40px); font-weight: 500; letter-spacing: -0.045em; line-height: 1.08; text-wrap: pretty; }
+.text blockquote p:last-child { margin: 0; }
+.text figure { margin: 44px 0; }
+.text figure img { width: 100%; }
+figcaption { margin-top: 10px; color: var(--soft); font-size: 15px; line-height: 1.4; }
+.text hr { width: 64px; margin: 56px 0; border: 0; border-top: 1px solid var(--ink); }
+.article-actions { display: flex; gap: 28px; margin-top: 48px; }
+.article-actions button { display: inline-flex; align-items: center; gap: 10px; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; font-size: 20px; }
+.article-actions svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.article-actions button:hover svg { stroke-width: 2.2; }
+.like[aria-pressed="true"] svg { fill: currentColor; }
+.article-more { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--ink); }
 
 /* ---------- Smaller screens ---------- */
+/* On a tablet the empty column beside the text would leave only 35 characters per line. */
+@media (max-width: 1000px) {
+  .article-main { --start: 0px; }
+}
+
 @media (max-width: 760px) {
   .about canvas { width: calc(100% + 2 * var(--side)); height: min(56vw, 60vh); margin: 0 calc(-1 * var(--side)); }
-  .subscribe,
-  .contact h2, .contact-topics, .contact-form { grid-column: 1 / -1; grid-row: auto; }
+  .subscribe { width: auto; }
+  /* The signs become a list: the sign on the left, the words beside it. */
+  .contact { grid-template-columns: minmax(0, 1fr); }
+  .topics, .contact-form { grid-area: auto; }
+  .topics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .topics button { flex-direction: column; align-items: flex-start; gap: 4px; border: 0; }
+  .topics span { font-size: 16px; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card:first-child { display: flex; }
   .card:first-child h2 { align-self: start; margin: 14px 0 8px; }
   .formats { grid-template-columns: minmax(0, 1fr); row-gap: 72px; }
-  .format + .format { padding-top: 20px; border-top: 1px solid var(--line); }
+  .format + .format { padding-top: 20px; border-top: 1px solid var(--ink); }
   .format + .format::before { display: none; }
-  .contact-topics { margin-bottom: 20px; }
   .contact-form { grid-template-columns: minmax(0, 1fr); }
   .contact-form .button { justify-self: stretch; }
-  .article-shell { --start: 0px; }
-  .article-body, .article-body p, .article-body li { font-size: 18px !important; }
-  .article-body h3 { font-size: 31px !important; }
+  .subscribe input { font-size: 17px; letter-spacing: -0.01em; }
+  .subscribe .button { padding: 0 16px; }
+  .cover { margin-inline: calc(-1 * var(--side)); }
+  .cover img { max-height: 90vw; }
+  .text { font-size: 18px; }
+  .text h2 { font-size: 34px; }
+  .text h3 { font-size: 25px; }
+}
+
+@media (max-width: 359px) {
+  .subscribe-row { flex-direction: column; }
+  .subscribe input { flex: none; }
+  .filter-tabs { gap: 18px; }
+  .ftab { font-size: 21px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .topics button, .topics .smile { transition: none; }
 }

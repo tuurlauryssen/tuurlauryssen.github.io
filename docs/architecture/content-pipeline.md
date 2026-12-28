@@ -1,57 +1,45 @@
-# Content pipeline: idea → live article
+# Content pipeline: Word document → live article
 
 [← back to the map](README.md)
 
-![Content pipeline](images/content-pipeline.svg)
-
-Step-by-step instructions are in [`POST_WORKFLOW.md`](../../POST_WORKFLOW.md), and the drafting prompts are in [`CONTENT_PROMPTS.md`](../../CONTENT_PROMPTS.md). This page shows how the pieces connect.
-
-## Inside `process-new-posts.ps1`
-
-```mermaid
-flowchart TB
-  classDef in fill:#F7ECDA,stroke:#B8752E,color:#141210
-  classDef step fill:#FFFFFF,stroke:#1B2C45,color:#141210
-  classDef out fill:#E4EAF3,stroke:#2B4C7E,color:#141210
-  classDef stop fill:#F5E2DF,stroke:#A23B3B,color:#141210
-
-  G{"git working tree clean?"} -- no --> X["stop: commit or stash first"]:::stop
-  G -- yes --> F["find files in posts/incoming/&lt;type&gt;/&lt;lang&gt;/"]:::in
-  F --> D{"Beehiiv draft preview?"}
-  D -- yes --> X2["stop: export the LIVE page"]:::stop
-  D -- no --> M["extract title, date, excerpt,<br/>author(s), images"]:::step
-  M --> C["clean HTML: drop script, noscript, form,<br/>button, header, footer, nav, comments,<br/>attributes, 'Keep reading' blocks"]:::step
-  C --> I["download images<br/>→ assets/img/posts/&lt;slug&gt;/"]:::out
-  C --> W["write posts/&lt;type&gt;/&lt;lang&gt;/&lt;slug&gt;.html<br/>(site header, fonts, site-config.js, main.js)"]:::out
-  M --> RAW["archive original<br/>→ posts/raw/&lt;type&gt;/&lt;lang&gt;/"]:::out
-  M --> AU["new authors → authors.json"]:::out
-  W --> MAN["sync manifest<br/>posts.json + posts-data.js"]:::out
-  MAN --> GIT["git: fetch main → new branch →<br/>commit → push"]:::step
-  GIT --> PR{"gh installed?"}
-  PR -- yes --> PR1["gh pr create"]:::out
-  PR -- no --> PR2["print a compare link"]:::out
-```
-
-## Folder → type → URL
-
-| Drop folder | `type` in manifest | Published at | Badge on cards |
-|-------------|-------------------|--------------|----------------|
-| `posts/incoming/explained/en` | `explained` | `/posts/explained/en/<slug>.html` | Explained |
-| `posts/incoming/explained/nl` | `explained` | `/posts/explained/nl/<slug>.html` | Uitgelegd |
-| `posts/incoming/ideas/en` | `learned` | `/posts/ideas/en/<slug>.html` | Columns |
-| `posts/incoming/ideas/nl` | `learned` | `/posts/ideas/nl/<slug>.html` | Columns |
-
-> The folder is called `ideas`, the type is `learned` (from the old name "Things I Learned"), and the label shown on the site is "Columns". It's the same thing under three names. The backend only accepts the types `explained`, `learned` and the legacy `interview`.
-
-## From manifest to homepage
-
 ```mermaid
 flowchart LR
-  P["posts.json"] -->|"sync script"| PD["posts-data.js<br/>window.INSPIRE_LOCAL_POSTS"]
-  PD --> B["beehiiv.js"]
-  B -->|"language = page lang<br/>visibility = public"| H["homepage: 2 + 2 latest"]
-  B --> A["archive: 9 per page + filters"]
-  P -. "visibility: hidden" .-> HID["direct URL only"]
+  classDef pc fill:#F7ECDA,stroke:#B8752E,color:#141210
+  classDef step fill:#FFFFFF,stroke:#1B2C45,color:#141210
+  classDef out fill:#E4EAF3,stroke:#2B4C7E,color:#141210
+
+  W["writing/articles/<br/>My article.docx<br/>My article.nl.md (translation)"]:::pc --> I["scripts/import-article.ps1"]:::step
+  T["scripts/article.html<br/>the layout"]:::out --> I
+  I --> P["posts/&lt;section&gt;/&lt;language&gt;/&lt;slug&gt;.html"]:::out
+  I --> F["assets/img/posts/&lt;slug&gt;/<br/>smaller photos, share picture"]:::out
+  I --> L["posts-data.js + sitemap.xml"]:::out
+  P --> PR["pull request → merge → live"]:::step
 ```
 
-After merging: add the new URL to `sitemap.xml` by hand, because the script doesn't do it.
+The script reads every document first and stops with a plain explanation if something is missing: the photo at the top, the section, the language, or example text from the template that was not replaced. Only then does it write files.
+
+| In Word (style) | In Markdown | On the page |
+|---|---|---|
+| Title | `# Title` on the first line | the title |
+| Subtitle | `Subtitle: ...` | the line below it, also shown when someone shares the link |
+| `Section:`, `Language:`, `Author:`, `Date:` below the title | the same | details and address of the page |
+| First photo | `![what you see](photo.jpg)` | the large photo at the top |
+| Heading 1, Heading 2 | `##`, `###` | headings |
+| Quote | `> ...` | large quote |
+| Caption below a photo | not available | caption |
+| Bold, italic, links, lists | the same | the same |
+
+A translation has the name of the original plus its language, such as `My article.nl.md`. It uses the photos of the original (`![what you see](1)` is the first one), and both pages link to each other.
+
+Importing an article with the same title, section and language again replaces the page and keeps its first date.
+
+## Section → type → address
+
+| Section | `type` in the list | Address | On the site |
+|---|---|---|---|
+| Explained | `explained` | `/posts/explained/<en or nl>/<slug>.html` | Explained |
+| Column | `learned` | `/posts/ideas/<en or nl>/<slug>.html` | Columns |
+
+> Columns have three names: the folder is `ideas`, the type is `learned` (from the old name "Things I Learned"), and readers see "Columns". The backend only accepts the types `explained`, `learned` and the old `interview`.
+
+To hide an article from the homepage and stories page, add `"visibility": "hidden"` to its line in `posts-data.js`. Its address keeps working.

@@ -34,13 +34,13 @@ flowchart LR
 
 | Protection | Where |
 |------------|-------|
-| No cookies at all. GA4 runs with `storage: "none"`, `anonymize_ip: true` and a new random ID per page load. | `assets/js/main.js` → `initializeAnalytics()` |
-| Nothing stored in the browser for likes/reads. The visitor token lives in memory only, and the backend stores only its SHA-256 hash. | `main.js` → `getVisitorToken()` |
-| Post titles, links and excerpts are HTML-escaped before rendering; counters use `textContent`. | `assets/js/beehiiv.js`, `main.js` |
-| Imported Beehiiv HTML is sanitized: scripts, forms, frames, styles, event handlers and `javascript:` URLs are stripped, and only raster images are downloaded. | `scripts/process-new-posts.ps1` |
+| No cookies at all. GA4 runs with `storage: "none"`, `anonymize_ip: true` and a new random ID per page load. | `assets/js/main.js` |
+| Nothing stored in the browser for likes/reads. The visitor token lives in memory only, and the backend stores only its SHA-256 hash. | `article.js` |
+| Post titles, links and excerpts are HTML-escaped before rendering; counters use `textContent`. | `assets/js/stories.js`, `main.js` |
+| The article import escapes all text, only accepts web and email links, and redraws photos, which removes hidden data such as where they were taken. | `scripts/import-article.ps1` |
 | A Content-Security-Policy `<meta>` tag on every page limits where scripts may load from and where data may be sent, and forbids inline scripts on all live pages, so injected markup can't run code. | every page + the article template |
-| Raw Beehiiv exports, import scripts and internal docs are kept off the published site. | `_config.yml` |
-| External links open with `rel="noopener noreferrer"`. | `main.js` → `initExternalLinks()` |
+| Import scripts and internal docs are kept off the published site. Drafts and prompts (`writing/`) are not in the repo at all. | `_config.yml`, `.gitignore` |
+| External links open with `rel="noopener noreferrer"`. | `main.js` |
 | No public email address on the site, only the contact form. | homepage contact section |
 | Every content change goes through a pull request you merge yourself. | import script |
 | HTTPS on the custom domain via GitHub Pages. | Pages settings |

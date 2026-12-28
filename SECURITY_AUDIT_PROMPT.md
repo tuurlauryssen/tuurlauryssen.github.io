@@ -15,8 +15,8 @@ site (see `_config.yml`).
 > - Frontend: static site on GitHub Pages (`tuurlauryssen.github.io`, public
 >   repo, custom domain `tuurlauryssen.com`). Plain HTML/CSS/JS, no build step
 >   apart from GitHub Pages' default Jekyll pass. Articles are imported from
->   Beehiiv HTML exports by `scripts/process-new-posts.ps1`, which sanitizes
->   the export and writes the article page.
+>   Word or Markdown files by `scripts/import-article.ps1`, which escapes all
+>   text and writes the article page.
 > - Backend: Supabase (`inspire-backend`, private repo). Deno edge functions
 >   with `verify_jwt = false` (public endpoints), Postgres with RLS, Resend
 >   for outbound email, GitHub Actions for backups and a keepalive.
@@ -26,7 +26,7 @@ site (see `_config.yml`).
 >
 > **Threat model.** Anonymous internet attackers who can call every public
 > endpoint directly (curl, scripts, spoofed headers), bots, someone with read
-> access to either repo, and a malicious or compromised Beehiiv export.
+> access to either repo, and a malicious Word document.
 >
 > **Check at minimum**
 > 1. *Secrets and data leaks.* Working tree and full git history of both repos
@@ -35,10 +35,9 @@ site (see `_config.yml`).
 >    scripts, internal docs). PII in committed files. What backups and
 >    workflow artifacts contain and who can download them.
 > 2. *Frontend.* XSS sinks (`innerHTML`, `insertAdjacentHTML`, attribute
->    interpolation, `href`/`src` scheme checks), the import sanitizer
->    (try to bypass it: unquoted/spaced/slash-separated handlers, entity-
->    encoded `javascript:` URLs, unclosed tags, `<base>`, `<meta refresh>`,
->    `<iframe>`, `<svg>`), Content-Security-Policy coverage on every page and
+>    interpolation, `href`/`src` scheme checks), the article import
+>    (try to get markup or a `javascript:` link through a title, link, photo
+>    description or caption), Content-Security-Policy coverage on every page and
 >    in the article template, third-party scripts, tabnabbing.
 > 3. *Backend.* For every edge function: authentication, input validation and
 >    size limits, rate limiting (which header does the client IP come from,
