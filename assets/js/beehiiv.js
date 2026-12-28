@@ -582,11 +582,18 @@ function cleanHTML(html) {
 // FORMAT DATE
 // =========================================
 
+// A bare "2026-03-15" is read as UTC midnight, which is the day before west of
+// Greenwich, so build that calendar day in the reader's own timezone instead.
+function parsePostDate(dateString) {
+  const day = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateString);
+  return day ? new Date(Number(day[1]), Number(day[2]) - 1, Number(day[3])) : new Date(dateString);
+}
+
 function formatDate(dateString) {
-  const date = new Date(dateString);
-  const now = new Date();
-  const diffTime = Math.abs(now - date);
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  const date = parsePostDate(dateString);
+  const startOfDay = (value) => new Date(value.getFullYear(), value.getMonth(), value.getDate());
+  // Whole calendar days, rounded because a day with a clock change is 23 or 25 hours.
+  const diffDays = Math.round((startOfDay(new Date()) - startOfDay(date)) / (1000 * 60 * 60 * 24));
 
   if (diffDays === 0) {
     return PAGE_STRINGS.today;
@@ -596,7 +603,7 @@ function formatDate(dateString) {
     return PAGE_STRINGS.yesterday;
   }
 
-  if (diffDays < 7) {
+  if (diffDays > 1 && diffDays < 7) {
     return PAGE_STRINGS.daysAgo.replace('{count}', diffDays);
   }
 
