@@ -45,6 +45,7 @@ window.INSPIRE_TEXTS = {
       like: 'Like this article',
       liked: 'Liked',
       comment: 'Comment',
+      contents: 'In this story',
       likeError: 'Unable to update your like right now.',
     },
     stories: {
@@ -104,6 +105,7 @@ window.INSPIRE_TEXTS = {
       like: 'Like dit artikel',
       liked: 'Geliked',
       comment: 'Reageer',
+      contents: 'In dit verhaal',
       likeError: 'Je like kon nu niet worden bijgewerkt.',
     },
     stories: {
