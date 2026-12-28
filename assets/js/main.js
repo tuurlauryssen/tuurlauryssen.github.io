@@ -57,6 +57,7 @@ function getPageStrings() {
     meta: {
       locale: "en-US",
       lastUpdatedPrefix: "Last updated at",
+      skipToContent: "Skip to main content",
     },
     community: {
       like: "Like this article",
@@ -322,6 +323,8 @@ function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
+// Errors carry a message only when the server sent one meant for the reader. Otherwise it
+// stays empty and the caller shows its own text, in the language of the page.
 async function postJson(url, payload) {
   const response = await fetch(url, {
     method: "POST",
@@ -330,6 +333,8 @@ async function postJson(url, payload) {
       "Accept": "application/json",
     },
     body: JSON.stringify(payload),
+  }).catch((error) => {
+    throw new Error("", { cause: error });
   });
 
   let data = {};
@@ -340,7 +345,7 @@ async function postJson(url, payload) {
   }
 
   if (!response.ok) {
-    throw new Error(data && data.error ? data.error : "Request failed");
+    throw new Error(data && data.error ? data.error : "", { cause: `HTTP ${response.status}` });
   }
 
   return data;
@@ -478,7 +483,7 @@ async function initArticleCommunity() {
 
   if (commentButton && contactSection) {
     commentButton.addEventListener("click", () => {
-      contactSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      contactSection.scrollIntoView({ behavior: "auto", block: "start" });
       const messageField = contactSection.querySelector('textarea[name="message"]');
       if (messageField) {
         window.setTimeout(() => messageField.focus(), 250);
@@ -625,6 +630,8 @@ function initScrollProgress() {
   }, { passive: true });
 }
 
+// Every scrollIntoView here uses behavior "auto", so that style.css decides: smooth, or at once
+// for readers who prefer reduced motion.
 function initSmoothScroll() {
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", function onAnchorClick(e) {
@@ -637,7 +644,7 @@ function initSmoothScroll() {
       if (target) {
         e.preventDefault();
         target.scrollIntoView({
-          behavior: "smooth",
+          behavior: "auto",
           block: "start",
         });
         history.pushState(null, null, href);
@@ -697,7 +704,7 @@ function initKeyboardNav() {
     const skipLink = document.createElement("a");
     skipLink.href = "#main";
     skipLink.className = "skip-link";
-    skipLink.textContent = "Skip to main content";
+    skipLink.textContent = getPageStrings().meta.skipToContent;
     document.body.insertBefore(skipLink, document.body.firstChild);
   }
 
@@ -846,7 +853,7 @@ function initContactForm() {
         messageInput.value = trigger.dataset.contactPrompt.replace(/%0A/g, "\n");
       }
 
-      form.scrollIntoView({ behavior: "smooth", block: "center" });
+      form.scrollIntoView({ behavior: "auto", block: "center" });
       if (nameInput) nameInput.focus();
     });
   });

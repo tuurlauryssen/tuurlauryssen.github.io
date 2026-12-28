@@ -29,7 +29,8 @@ window.INSPIRE_PAGE_CONFIG = {
     },
     meta: {
       locale: 'nl-BE',
-      lastUpdatedPrefix: 'Laatst bijgewerkt op'
+      lastUpdatedPrefix: 'Laatst bijgewerkt op',
+      skipToContent: 'Naar de inhoud'
     },
     community: {
       like: 'Like dit artikel',
