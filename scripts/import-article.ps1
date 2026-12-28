@@ -539,7 +539,11 @@ function Get-BodyHtml($article) {
     while ($open.Count) { [void]$html.Add("</li></$($open.Pop())>") }
 
     switch ($block.Kind) {
-      { $_ -in 'p', 'subtitle', 'title' } { [void]$html.Add("<p>$($block.Html)</p>") }
+      { $_ -in 'p', 'subtitle', 'title' } {
+        # A last paragraph that is all italic is a note about the article, not part of the story.
+        $note = $i -eq $blocks.Count - 1 -and $block.Html -match '^<em>((?!</em>).)*</em>$'
+        [void]$html.Add($(if ($note) { '<p class="note">' } else { '<p>' }) + "$($block.Html)</p>")
+      }
       'h' { $tag = 'h' + [Math]::Min(3, $block.Level - $top + 2); [void]$html.Add("<$tag>$($block.Html -replace '</?strong>', '')</$tag>") }
       'line' { [void]$html.Add('<hr>') }
       'quote' {

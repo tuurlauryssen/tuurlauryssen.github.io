@@ -138,7 +138,7 @@
     const steps = [...text].map((letter) => (letter === ':' ? 0.30 : 0.62));
     const total = steps.reduce((sum, step) => sum + step, 0);
     // As large as fits between the top and the summit; digits are 0.72 of their size tall.
-    const size = Math.min((stage.top - Math.max(14, stage.height * 0.035)) / 0.665, stage.width * 0.90 / Math.max(total, 1.24));
+    const size = Math.min((stage.top - Math.max(14, stage.height * 0.035)) / 0.735, stage.width * 0.90 / Math.max(total, 1.24));
     const same = text.length === shown.length;
     let x = stage.width / 2 - total * size / 2;
     slots = [...text].map((letter, i) => {
@@ -156,13 +156,13 @@
     drawn = '';
   }
 
-  // Comes up while the end of the page scrolls into view.
+  // Comes up as soon as the end of the page scrolls into view, so that the whole number is there early.
   function risen() {
     if (calm) {
       return 1;
     }
     const box = ending.getBoundingClientRect();
-    return smooth(0.42, 0.97, (window.innerHeight - box.top) / Math.min(box.height, window.innerHeight * 1.15));
+    return smooth(0.16, 0.56, (window.innerHeight - box.top) / Math.min(box.height, window.innerHeight * 1.15));
   }
 
   function draw(now) {
@@ -176,8 +176,8 @@
     const { width, height, top, size, picture } = stage;
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = INK;
-    // At the top the summit just covers the foot of the number.
-    const foot = top + size * mix(0.95, 0.055, up);
+    // At the end the number stands on the summit.
+    const foot = top + size * mix(0.95, -0.015, up);
     ctx.beginPath();
     slots.forEach((slot) => {
       const count = Math.max(slot.from.length, slot.to.length);

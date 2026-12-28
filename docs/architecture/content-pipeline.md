@@ -27,6 +27,7 @@ The script reads every document first and stops with a plain explanation if some
 | Heading 1, Heading 2 | `##`, `###` | headings |
 | Quote | `> ...` | large quote |
 | Caption below a photo | not available | caption |
+| A last paragraph in italics | the same | a small note below the story |
 | Bold, italic, links, lists | the same | the same |
 
 A translation has the name of the original plus its language, such as `My article.nl.md`. It uses the photos of the original (`![what you see](1)` is the first one), and both pages link to each other.

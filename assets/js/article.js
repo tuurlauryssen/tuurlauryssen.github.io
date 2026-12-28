@@ -23,6 +23,34 @@
     source: 'website-article',
   };
 
+  /* ---------- The parts of the article, beside the text ---------- */
+
+  const text = document.querySelector('.text');
+  const headings = [...text.querySelectorAll('h2')];
+  if (headings.length > 2) {
+    const contents = document.createElement('div');
+    contents.className = 'contents';
+    contents.setAttribute('role', 'navigation');
+    contents.setAttribute('aria-label', words.contents);
+    const links = headings.map((heading, i) => {
+      heading.id = `part-${i + 1}`;
+      const link = document.createElement('a');
+      link.href = `#${heading.id}`;
+      link.textContent = heading.textContent;
+      return link;
+    });
+    contents.append(...links);
+    text.before(contents);
+
+    // The current part is the last one whose heading has passed the upper third of the screen.
+    const showCurrent = () => {
+      const passed = headings.filter((heading) => heading.getBoundingClientRect().top < window.innerHeight / 3).length;
+      links.forEach((link, i) => (i === passed - 1 ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current')));
+    };
+    window.addEventListener('scroll', showCurrent, { passive: true });
+    showCurrent();
+  }
+
   /* ---------- Like and comment ---------- */
 
   actions.innerHTML = `
