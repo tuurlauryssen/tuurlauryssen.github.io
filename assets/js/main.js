@@ -210,7 +210,7 @@
 
     const form = section.querySelector('form');
     const { name, subject, message } = form.elements;
-    const reply = article ? `Reply to article: ${article.title}`.slice(0, 200) : '';
+    const reply = article ? `${words.replySubject}: ${article.title}`.slice(0, 200) : '';
     // defaultValue, so that it comes back after the form has been sent.
     subject.defaultValue = reply;
 

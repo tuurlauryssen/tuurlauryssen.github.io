@@ -57,7 +57,8 @@ nav { display: flex; align-items: baseline; justify-content: space-between; padd
 nav a, footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 nav a { font-weight: 500; }
 /* Short links (NL, EN) are easy to tap: the area is wider than the word, the layout is not. */
-nav div a { padding-inline: 11px; margin-inline: -11px; }
+nav div { display: flex; gap: clamp(18px, 2.4vw, 36px); }
+nav div a { padding-inline: 9px; margin-inline: -9px; }
 /* The i of Inspire, with an eye for a dot that follows the reader (main.js) */
 nav .brand { align-items: baseline; gap: 2px; font-size: 25px; font-weight: 600; letter-spacing: -0.03em; }
 .logo { height: 27px; fill: currentColor; }
@@ -66,9 +67,9 @@ nav .brand { align-items: baseline; gap: 2px; font-size: 25px; font-weight: 600;
   nav .brand { font-size: 21px; }
   .logo { height: 23px; }
   nav div { gap: 12px; white-space: nowrap; }
+  nav div a { padding-inline: 6px; margin-inline: -6px; }
 }
 nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 5px; }
-nav div { display: flex; gap: clamp(18px, 2.4vw, 36px); }
 .scenic nav { position: absolute; z-index: 5; inset: 0 0 auto; }
 
 /* ---------- Opening of the homepage and the stories page ---------- */
@@ -94,7 +95,7 @@ nav div { display: flex; gap: clamp(18px, 2.4vw, 36px); }
 .format header { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
 .format h2 { font-size: clamp(24px, 2.2vw, 34px); letter-spacing: -0.035em; line-height: 1; }
 .format h2 small { font-size: 16px; font-weight: 400; letter-spacing: 0; white-space: nowrap; color: var(--soft); }
-.format header .link { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+.format header .link, .article-more .link { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
 .format-stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) var(--gap); margin-top: clamp(16px, 1.8vw, 28px); }
 .format-empty { margin: 20px 0 0; color: var(--soft); }
 .story { text-decoration: none; }
@@ -129,19 +130,22 @@ input:focus, textarea:focus { outline: 0; box-shadow: 0 1px 0 var(--ink); }
 .contact h2, .join h2, #latest > h2 { font-size: clamp(38px, 5.2vw, 84px); line-height: 1; }
 
 /* Three big signs made of dots. Under the mouse, or once chosen, the dots grow until the sign is solid. */
-@property --dot { syntax: "<length>"; inherits: true; initial-value: 2.5px; }
-.topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: clamp(24px, 3vw, 48px) 0 clamp(40px, 5vw, 80px); }
-.topics button { --dot: 2.5px; display: flex; flex-direction: column; justify-content: space-between; padding: 0 var(--gap) 4px; border: 0; border-left: 1px solid var(--hair); background: none; text-align: left; transition: --dot .45s ease-out; }
-.topics button:first-child { padding-left: 0; border: 0; }
-.topics :is(button:hover, button:focus-visible, [aria-pressed="true"]) { --dot: 6px; }
-.topics b { width: fit-content; margin: -0.1em 0; padding: 0.16em 0.12em 0.2em 0; font-size: clamp(150px, 19vw, 300px); font-weight: 700; letter-spacing: -0.05em; line-height: 0.92;
+@property --dot { syntax: "<length>"; inherits: true; initial-value: 1.5px; }
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) clamp(190px, 25%, 300px); gap: clamp(28px, 3.4vw, 56px) clamp(32px, 7vw, 120px); }
+.contact h2 { grid-column: 1 / -1; }
+.topics { grid-area: 2 / 2; align-self: start; display: grid; }
+.contact-form { grid-area: 2 / 1; }
+.topics button { --dot: 1.5px; display: flex; align-items: center; gap: 14px; min-height: 88px; padding: 0; border: 0; border-top: 1px solid var(--hair); background: none; text-align: left; transition: --dot .45s ease-out; }
+.topics button:first-child { border: 0; }
+.topics :is(button:hover, button:focus-visible, [aria-pressed="true"]) { --dot: 4.4px; }
+.topics b { flex: none; width: 0.98em; font-size: 66px; font-weight: 700; letter-spacing: -0.05em; line-height: 1.24;
   color: transparent; -webkit-background-clip: text; background-clip: text;
   background-image: radial-gradient(circle, var(--ink) calc(var(--dot) - 0.6px), transparent var(--dot)), radial-gradient(circle, var(--ink) calc(var(--dot) - 0.6px), transparent var(--dot));
-  background-size: 8px 13.86px; background-position: 0 0, 4px 6.93px; }
+  background-size: 5px 8.66px; background-position: 0 0, 2.5px 4.33px; }
 /* The smiley lies on its side, and gets up when someone wants to say hello. */
 .topics .smile { transition: transform .45s ease-out; }
 .topics :is(button:hover, button:focus-visible, [aria-pressed="true"]) .smile { transform: rotate(90deg) scale(.86); }
-.topics span { font-size: clamp(20px, 2.2vw, 34px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.1; }
+.topics span { font-size: clamp(17px, 1.5vw, 21px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
 .topics [aria-pressed="true"] span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 
 .contact-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px var(--gap); scroll-margin: 40px; }
@@ -258,12 +262,11 @@ figcaption { margin-top: 10px; color: var(--soft); font-size: 15px; line-height:
   .about canvas { width: calc(100% + 2 * var(--side)); height: min(56vw, 60vh); margin: 0 calc(-1 * var(--side)); }
   .subscribe { width: auto; }
   /* The signs become a list: the sign on the left, the words beside it. */
-  .topics { grid-template-columns: minmax(0, 1fr); }
-  .topics button, .topics button:first-child { flex-direction: row; align-items: center; justify-content: flex-start; gap: 20px; min-height: 104px; padding: 0; border: 0; border-top: 1px solid var(--hair); }
-  .topics b { flex: none; width: 1.05em; margin: 0; padding: 0; font-size: 84px; line-height: 1.24; background-size: 6px 10.39px; background-position: 0 0, 3px 5.2px; }
-  .topics button { --dot: 1.9px; }
-  .topics :is(button:focus-visible, [aria-pressed="true"]) { --dot: 5px; }
-  .topics span { font-size: 24px; }
+  .contact { grid-template-columns: minmax(0, 1fr); }
+  .topics, .contact-form { grid-area: auto; }
+  .topics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .topics button { flex-direction: column; align-items: flex-start; gap: 4px; border: 0; }
+  .topics span { font-size: 16px; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card:first-child { display: flex; }
   .card:first-child h2 { align-self: start; margin: 14px 0 8px; }

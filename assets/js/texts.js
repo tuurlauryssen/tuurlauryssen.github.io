@@ -20,6 +20,7 @@ window.INSPIRE_TEXTS = {
     contact: {
       title: 'Contact',
       articleTitle: 'What do you think?',
+      replySubject: 'Reply to article',
       name: 'Your name',
       email: 'Your email address',
       subject: 'Subject',
@@ -79,6 +80,7 @@ window.INSPIRE_TEXTS = {
     contact: {
       title: 'Contact',
       articleTitle: 'Wat denk jij?',
+      replySubject: 'Reactie op artikel',
       name: 'Je naam',
       email: 'Je e-mailadres',
       subject: 'Onderwerp',
