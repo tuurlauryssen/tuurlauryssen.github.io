@@ -58,7 +58,6 @@ flowchart TB
   MJ["main.js, article.js, stories.js<br/>JSON field names"]:::site -- "② articleSlug, visitorToken, …" --> FN
   URL["/posts/explained|ideas/…"]:::site -- "③ 'explained' / 'learned' types must be allowed" --> FN
   ORIG["site domain"]:::site -- "④ must be on the backend's CORS allow-list" --> FN
-  CSS["style.css :root"]:::site -. "documented by" .-> DS["backend design-system/"]:::be
 ```
 
 | Coupling | If it drifts… |
